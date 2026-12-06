@@ -1,0 +1,28 @@
+Private local beta prepared from user-supplied addon sources.
+
+Carbonite 3.34c9: Carbon Based Creations, LLC, 2007-2010.
+Original copyright and license text is retained in the legacy engine,
+original README and the adjacent license copy. No license grant for
+those original components is changed or asserted by this package.
+
+Questie-335 9.9.4-335: Aldori and the original Questie Team.
+The quest metadata and primary resource spawns derive from the exact supplied
+database and its own correction modules. Missing quest targets can use
+labelled Carbonite same-quest/entity fallbacks. Source SHA-256 hashes appear
+in Database-Import-Report.json and Gather-Import-Report.json. The localized
+faction identifiers derive from the supplied compatibility module.
+
+GatherMate v1.25: kagaro, xinhuan, nevcairiel, ammo, 2008; GPL v2 or later.
+GatherMate_Data v2.25: supplied historical node-reference tables.
+Catalogue, locale names, Artwork and merged resource snapshot derive
+from the supplied addons. The license and catalogue/locale source files
+are included alongside the conversion script. Original sources remain
+unchanged. CarboniteNodes is also merged into Revisited's built-in resource
+snapshot. These are possible locations, not a live Warmane database.
+
+Ackis Recipe List: supplied static recipe-output relations are read during
+the data build to identify crafting requirements, with source hashes in
+the quest research report. No Ackis runtime or initialization code is used.
+Reviewed event references and source URLs are in reviewed_target_rules.json.
+
+This is a personal test build, not a finalized public redistribution.

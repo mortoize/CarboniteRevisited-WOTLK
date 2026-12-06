@@ -1,0 +1,15 @@
+# Carbonite 0.3.7-beta1 – punkablak geometria és egyszerű konfiguráció
+
+A felhasználó screenshotján a névsor a keret fölött kezdődött és a keret alján üres rész maradt. A 0.3.6 tényleges ApplyHUDLayout függvényével reprodukálva: GCO() pozitív topmargóját pozitív TOPLEFT-y eltolásként adta át, ami a tartalmat felfelé vitte. Ez saját layout-hiba volt, nem javítandó személyes mentés.
+
+Javítás: explicit TOPLEFT horgony minden gombnál a saját ablakframe-hez; x=bal margó+2, y=-(címsor+felső keret)-2. A szöveg explicit módon a saját sorhoz horgonyzott, sortörés nélkül. A keret szélessége és magassága a sorok mellett/alatt is két-két egység paddinggel számol. A cím-/keretmargó változását layoutkulcs észleli és újrahorgonyozza a tartalmat. Ugyanaz a skála érvényesül keretre és sorokra, nincs önálló screen-koordinátás korrekció.
+
+A mentett ablakpozíciót, skálát, támadólistát és kézi jegyzeteket nem reseteli. Harcban továbbra sincs secure gombgeometria- vagy célbind-változtatás; függőben marad és harcon kívül alkalmazódik. Méret/sorszám állítása továbbra is reload nélkül működik a már betöltött javított addonon belül. A kódcseréhez a játékot zárd be és lépj be újra.
+
+A felhasználó pontosítása szerint az Advanced/Legacy kapcsoló TELJESEN KIKERÜLT. A korábbi haladó módra utaló dokumentáció történeti. Minden támogatott beállítás normál témacsoportban elérhető: Map and minimap (térkép/minimap/követő HUD), Quests and tracker, Gathering, Punk detection, Fonts and window style, Social and sharing, General, Tools and maintenance, valamint Súgó / Help. A stílus- és fontkontrollok továbbra is az ElvUI tulajdonlását tükrözik, a felesleges/ellentmondó vezérlők nincsenek a felületen. Nincs rejtett advanced lap vagy kapcsolótól függő menüpont.
+
+A parancsok és régi Carbonite-menük a témacsoport megfelelő fülét nyitják, az ElvUI saját AceConfig-forkjával. A magyar és angol súgó az új elrendezést írja le. A korábbi minimap-integráció, rendezés, GUID-class, sanctuary teszt, SW működés, BG-tiltás és helyi RW/támadómentés változatlan. Ez a javítócsomag csak a Carbonite főaddonmappáját cseréli; az előző SpecializedAbsorbs libraryjavítás megmaradhat.
+
+Ellenőrzés: valódi Carbonite GCO/SeS méretfüggvényekkel 27 geometriai eset (1/10/30 sor, változó címsor és keret, 0.5/1/2 skála), minden látható gomb teljes határolótéglalapja a keret tartalmi területén belül. Külön eredeti 0.3.6 layout-reprodukció, dinamikus keretváltás és harci halasztás. A négy korábbi Carbonite suite, a közös modulsuite és a tényleges ElvUI-fork fa-/fülválasztása is ellenőrzött. A régi egyetlen string útvonal helyett a natív fa- és fülállapotot külön vizsgáljuk.
+
+Élő WoW-renderelés nem történt: a screenshot hibáját kódból és geometriai regresszióval javítottuk, a kliensbeli megjelenítést frissítés után kell megerősíteni. A pozíció- és SavedVariables-reset nem része a javításnak. Bezárt játék mellett a ZIP ElvUI_CarboniteRevisited mappájával írd felül az azonos nevű mappát az Interface/AddOns alatt; WTF-et ne törölj.

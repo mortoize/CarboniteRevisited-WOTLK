@@ -1,0 +1,133 @@
+MORTOIZE'S CARBONITE REVISITED — QUESTKUTATÁS
+0.3.1-beta1 | 2026-11-09
+
+ÖNÁLLÓ ADATBÁZIS
+A questek, célpontok, feltételek és helyszínek a Revisited saját
+Database/QuestieSnapshot.lua fájljában vannak. Ez fordításkor elkészített
+snapshot; játék közben sem Questie, sem eredeti Carbonite, sem Ackis
+Recipe List, sem internetes adatlekérés nem szükséges. ElvUI a kötelező
+addonfüggőség. A külön item/node/transfer kiegészítők nem a questadatbázis
+külső szolgáltatói. A craftinghivatkozás is előre beépített adat.
+
+MIT JELENTETT A 441?
+A 0.3.0 gépi jelentésében 441 objective nem tartalmazott koordinátát.
+Ezek objective-rekordok, nem 441 külön, játékban biztosan elérhető quest.
+A lista teljes, egymást kizáró bontása a korábbi állapotban:
+  205  a Questie által rejtettként jelölt rekord
+  168  nem rejtett reputációs feltétel
+   52  nem rejtett tárgyas feltétel
+   16  nem rejtett NPC-/objektumcél
+Összesen 441. A rejtett csoport tartalmaz további reputációs és craft
+referenciákat is, ezért a későbbi 179/65 darabszám nem adható ehhez hozzá.
+Reputáció vagy készítendő tárgy nem feltétlenül jelent fix world spawn-t.
+
+ÚJ TÉRKÉPI ESEMÉNYHIVATKOZÁSOK
+10584 Picking Up Some Power Converters, 2 objective:
+  Electromental és Encased Electromental -> a Power Converter objektumai.
+  Az objektumok koordinátái a bemásolt, korrigált Questie-ból származnak.
+  A kapcsolatot a quest saját extraObjectives hivatkozása és korabeli
+  WoW-Pro guide támasztja alá. Az ellenfél az interakcióból keletkezik.
+10879 The Skettis Offensive, 2 objective:
+  Avatar és Minion of Terokk -> Defender Grashna eseményindító Shattrathban.
+  A jelölő az esemény kezdetét mutatja; a hullámok a környezetben jelennek meg.
+12308 és 13524 Escape from Silverbrook, egy-egy objective:
+  A credit NPC helyett Ducal's Horse indulóhelye. A 12308 saját extra
+  hivatkozása és a korabeli útmutató igazolja az eseményt. A 13524 ugyanazt
+  a 28019-es credit entity-t használja; az összekapcsolás ezen alapul.
+
+Hat objective kapott használható eseményhelyet; a nyers koordináta nélküli
+darabszám 441-ről 435-re csökkent. Ezt nem nevezzük hat állandó NPC-spawn
+megtalálásának. Az új rekordok locationStatus=event-anchor jelölésűek,
+és a tooltip/diagnosztika leírja a szükséges interakciót.
+
+KÖVETELMÉNYEK ÉS ÚTMUTATÓK
+65 koordináta nélküli tárgyas objective-hez azonosítható recept a helyi
+Ackis Recipe List adatfájljaiban. Spell ID, előállított item ID, szakma
+és minimum szakmaszint alapján épül az útmutató. Példák:
+  Copper Bar -> Mining / Smelting, 1
+  Heavy Mageweave Bandage -> First Aid, 240
+  Imperial Plate Chest -> Blacksmithing, 300
+  Volcanic Hammer -> Blacksmithing, 290
+A craft feltétel nem kap kitalált lelőhelyet vagy szakmatrénerhez vezető
+hamis objective-pontot. A recept megtanulása és a kész tárgy megszerzése
+külön feladat. Az eredeti item-/questadatok nem változnak.
+
+179 hely nélküli reputációs objective külön követelményként azonosított.
+Ezekből 168 nem rejtett. Az elvárt standing teljesítéséhez nem létezik
+egyetlen általános célpont; a szerver questnaplója dönti el a teljesítést.
+
+További 19 objective ellenőrzött szöveges útmutatót kapott:
+  idézési események: Dreadsteed, Theldren, Atiesh;
+  inventory használat: Prepared Field Duty Papers;
+  disenchant: Large Radiant Shard;
+  questes javítás: Necklace Repair;
+  encounter-láda: Freya/Thorim Sigil;
+  difficulty-változatból hiányzó spawnhivatkozás: ICC boss blood / essence;
+  raid egészében gyűjtött credit: A Feast of Souls;
+  meglévő, de nem leképezett instance-floor: Rookery Egg.
+A /mcr quest QUEST_ID kiírja a beszerzési/eseményútmutatót. A source nélküli
+követelmény szöveges native leírása is hordozhatja a megfelelő útmutatót.
+
+A 435 MARADÉK RÉSZLETES BONTÁSA
+  205 rejtettként jelölt referencia
+  168 reputációs követelmény
+   39 craft feltétel
+    6 instance-en belüli idézési esemény
+    3 dinamikus raid-láda
+    3 difficulty-specifikus loot NPC-hivatkozás
+    2 inventory itemhasználat
+    2 disenchant forrás
+    1 questhez kötött crafting/javítás
+    1 instance-floor adapterhiány
+    1 raid egészére vonatkozó credit
+    4 nincs ellenőrzött helyszínfeloldás
+Összesen 435. A négy utolsó eset: AV assault orders (6846, 6901), valamint
+ELM/placeholder leírású 13997 és 25306. Ezekhez nem igazoltunk Warmane-en
+használható helyet. A név vagy placeholder leírás önmagában nem bizonyítja,
+hogy egy privát szerveren soha nem lehetnek használva, ezért nem töröltük őket.
+
+TOVÁBBI MUNKA IRÁNYAI
+Az instance-floor adapter fejlesztése külön munka: például a Rookery Egg
+pontos pontjai már benne vannak a forrásban, csak az adott floor térképe
+nem fordítható le a mostani Carbonite-koordinátákra. Egy újabb adatbázis
+beolvasása ezt önmagában nem oldja meg.
+Az ICC difficulty entry-ket és a dinamikus raid-ládák tulajdonosait külön
+kell összekötni az encounterrel és a megfelelő floorral. A boss elérhető
+helye nem bizonyítja a quest adott nehézségi szintjének lootját.
+Warmane event/gossip megfigyelés erősebb helyi bizonyíték lehet az AV
+küldetésekhez, mint egy másik szerver implementációja.
+
+FORRÁSOK
+Elsődleges helyi adat: a bemásolt Questie-335 9.9.4-335 korrekciókkal,
+Carbonite 3.34c9, valamint az Ackis Recipe List statikus recept-adattáblái.
+A pontos inputhash-ek a Database-Import-Report.json target_research ágában.
+
+Korabeli guide saját forráskódja:
+https://www.wow-pro.com/source-code-blades-edge-mountains-alliance/
+https://www.wow-pro.com/source-code-terokkar-forest-alliance/
+https://www.wow-pro.com/source-code-terokkar-forest-horde/
+https://www.wow-pro.com/source-code-grizzly-hills-alliance/
+
+Szerverforrás és dokumentáció:
+https://github.com/azerothcore/azerothcore-wotlk/issues/19875
+https://www.azerothcore.org/wiki/creature_template
+https://github.com/azerothcore/azerothcore-wotlk/blob/master/src/server/scripts/Northrend/Ulduar/Ulduar/boss_freya.cpp
+https://github.com/azerothcore/azerothcore-wotlk/issues/15518
+https://github.com/cmangos/wotlk-db
+
+3.3.5 questleírások összevetéséhez:
+https://wotlkdb.com/?quest=9015
+https://wotlk.evowow.com/?quest=13148
+https://wowgaming.altervista.org/aowow/?quest=8507
+
+Nem történt teljes új szerveradatbázis letöltése vagy vak importja.
+A beépített új kapcsolatok felülvizsgáltak, és a saját Questie-pontokat
+használják; meglévő, helyszínes objective nem lett lecserélve.
+
+ELLENŐRZÉS
+Research-Verification.json: 8315 korábban térképezett objective változatlan;
+minden korábbi questheader és feltétel-metaadat változatlan; pontosan hat
+új event-anchor; crafting/reputáció útmutatók és külső addon nélküli működés.
+Verification.json: teljes quest- és integrációs ellenőrzés Lua 5.1 alatt.
+A WoW renderelés és a Warmane valós event/gossip viselkedése külön
+játékbeli ellenőrzést igényel.

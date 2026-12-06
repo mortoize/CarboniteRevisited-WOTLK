@@ -1,0 +1,3 @@
+FarmSites.lua and FishingAreas.lua use the AzerothCore WotLK world database at revision a4b1f8a040fa82782b34578bc37293f215d0e908.
+https://github.com/azerothcore/azerothcore-wotlk/tree/a4b1f8a040fa82782b34578bc37293f215d0e908/data/sql/base/db_world
+See THIRD_PARTY_AZEROTHCORE_LICENSE.txt. Fishing shoreline samples are derived from WotLK client terrain.

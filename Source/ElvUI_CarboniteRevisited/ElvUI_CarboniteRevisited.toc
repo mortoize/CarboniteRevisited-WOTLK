@@ -1,0 +1,61 @@
+## Interface: 30300
+## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dCarbonite|r |cff76b8e7Revisited|r
+## Version: 0.4.5-RC2
+## Author: Mortoize; original Carbonite by Carbon Based Creations, LLC; Questie database by Aldori and Questie Team
+## Notes: Carbonite Revisited: Questie data, ElvUI-only configuration, validated gathering and realm observations.
+## Dependencies: ElvUI
+## SavedVariables: MCRLegacyData, MCRCombatOpts, MCRMapOpts, MCRGatherDB
+## SavedVariablesPerCharacter: MCRCharacterData, MCRPunkAttackers
+
+Bootstrap.lua
+Legacy\Localization.lua
+Legacy\Engine.lua
+Database\QuestieSnapshot.lua
+Database\QuestGiverSnapshot.lua
+Database\GatherSnapshot.lua
+Compat\FactionIds.lua
+Database\Provider.lua
+Database\MapDimensions.lua
+CoreFixes.lua
+FeaturePolicy.lua
+MapRuntime.lua
+Travel.lua
+Database\IndoorPaths.lua
+Indoor.lua
+Database\FarmSites.lua
+Database\FishingAreas.lua
+Gathering\FarmAtlas.lua
+Gathering\FarmNavigation.lua
+Gathering\Store.lua
+Gathering\Collector.lua
+Gathering\Display.lua
+Gathering\Resources.lua
+UIStyle.lua
+Pagination.lua
+ListQuery.lua
+Integration.lua
+MinimapDock.lua
+SocialWindow.lua
+SocialPanels.lua
+SocialData.lua
+SocialViews.lua
+LegacyUI.lua
+QuestGivers.lua
+CharacterBridge.lua
+Database\GuideVendors.lua
+GuideVendors.lua
+Guide.lua
+ListViews.lua
+Favorites.lua
+FavoritesWindow.lua
+Spellbook.lua
+SpellbookWindow.lua
+SpellbookOptions.lua
+CombatGraph.lua
+Punks.lua
+PunkAttackers.lua
+PunkPresentation.lua
+Help.lua
+Gathering\Options.lua
+Legacy\Frames.xml
+Legacy\Waypoint.lua

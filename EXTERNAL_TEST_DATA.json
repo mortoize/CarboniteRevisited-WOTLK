@@ -1,0 +1,274 @@
+{
+  "description": "Local-only inputs excluded from Git; hashes identify existing fixtures, not download permissions. Existing research scripts and provenance documents describe origins.",
+  "files": [
+    {
+      "path": "Development/IndoorRouting/nav_query.exe",
+      "bytes": 327680,
+      "sha256": "94fcbb5e0f48d4e1f82c5d610945394854e8b802f710b4cbdaf38c31d0eabc95"
+    },
+    {
+      "path": "Development/__pycache__/test_travel.cpython-314.pyc",
+      "bytes": 15541,
+      "sha256": "700df9997f8aed6648a81139a55f61097256d29ebd7a69965895a861c665b6ec"
+    },
+    {
+      "path": "Development/IndoorRouting/__pycache__/mpq_readonly.cpython-314.pyc",
+      "bytes": 13297,
+      "sha256": "a2588d05a5faf87c334f89a63c034d9b7db115d1a05247a639d39fe84f640152"
+    },
+    {
+      "path": "Development/IndoorRouting/__pycache__/references.cpython-314.pyc",
+      "bytes": 8149,
+      "sha256": "1663f33d9996f161264f6ab751dc778deed0ea34d652a3b10fbef28623bf9cbf"
+    },
+    {
+      "path": "Development/FarmAtlas/__pycache__/farm_terrain.cpython-314.pyc",
+      "bytes": 6242,
+      "sha256": "4d4ff9fbd5e5a9a58d32388a19aaf1a8a76b1f3ccdf39dde43ca5fc9c21b5a74"
+    },
+    {
+      "path": "Development/FarmAtlas/__pycache__/import_farms.cpython-314.pyc",
+      "bytes": 24959,
+      "sha256": "c7cce63fb46e1699a92b0fbf9813a8e4225b54c14326aba50b0f9775e3f6eb22"
+    },
+    {
+      "path": "Development/FarmAtlas/__pycache__/import_fishing.cpython-314.pyc",
+      "bytes": 11609,
+      "sha256": "8bbbc351d973ce075c005b5bfeb7c5c6931756d1d826a0f4e909da6f04d0beca"
+    },
+    {
+      "path": "Development/Revamp_20261127/BASELINE_0.3.20-beta3.zip",
+      "bytes": 9350155,
+      "sha256": "caf7afc6dcb23ed8f045e61c731427d63c3617b4d3f918595265b55a2b9eb872"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta4.zip",
+      "bytes": 9241600,
+      "sha256": "608aa8a19904c08f4ee1fe3ffc47e02410fd7c1d0ef43616f8d8b939af54a1f7",
+      "purpose": "Immutable beta4 native Guild show/update recursion baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta5.zip",
+      "bytes": 9243684,
+      "sha256": "b7a65ebbafe070c7ec0c82f9af4430933bda95e0ccc95d44a7cdfe87230cac20",
+      "purpose": "Immutable beta5 control font initial-state regression baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta6.zip",
+      "bytes": 9246687,
+      "sha256": "7113eaab8a702c4f24c33a9faa484513605d88fa62835349d17b9724599c6137",
+      "purpose": "Immutable beta6 launcher spacing/first-icon margin baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta7.zip",
+      "bytes": 9249454,
+      "sha256": "69ce3bd47ec5c1faef68828d4009b522a592c1bf0900b68c74631b169edcce2b",
+      "purpose": "Immutable beta7 baseline for full legacy UI/mover release and unchanged engine verification"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta8.zip",
+      "bytes": 9261465,
+      "sha256": "3959f6cfd2e428b7e33fd5ba2f624a720f0a86f1d9135a48151f51a812869253",
+      "purpose": "Immutable beta8 cold Graph behavior and exact five-call engine substitution baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta9.zip",
+      "bytes": 9267212,
+      "sha256": "d9ae640243d05ee0efec498941ec9e8c2d3e09936a9dbd15da8572cd9248edd9",
+      "purpose": "Immutable beta9 native Guide empty service pane and unchanged engine baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta10.zip",
+      "bytes": 9272014,
+      "sha256": "8affedbb96327060a4ed80328d3ae58bb6c368d4247208bacfb69e081edc68bf",
+      "purpose": "Immutable beta10 disabled Gather leaf/resource category navigation baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta11.zip",
+      "bytes": 9280621,
+      "sha256": "ceea72d77e5122ea7109df1427f5e963ed10d88034c87028f495262b768c865e",
+      "purpose": "Immutable beta11 empty Quest Givers Guide baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta12.zip",
+      "bytes": 9359741,
+      "sha256": "5ad7f7259529e4c511a912d8a6f271b4e7e7cb601454a1ccf16410a153cfd9d3",
+      "purpose": "Immutable beta12 unpaged/full-route-estimation Guide baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta13.zip",
+      "bytes": 9365623,
+      "sha256": "94360ffbdb16a21117ee76631839f9649b3153a06d4bd7014c053d92612cbd22",
+      "purpose": "Immutable beta13 hover/query/favorite identity research baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta14.zip",
+      "bytes": 9379674,
+      "sha256": "6b3384edc5173a2043133a86c452f1204b0dbc1ea2e303dd99a0fc558b805976",
+      "purpose": "Immutable beta14 Resources global-MCR startup failure baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta15.zip",
+      "bytes": 9380353,
+      "sha256": "d814f757d401bf3a4c4be7516bc49d27fc4231563147575ae5a953010a6aae9d",
+      "purpose": "Immutable beta15 Guild reopening, footer mouse stacking and query baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta16.zip",
+      "bytes": 9383892,
+      "sha256": "052437e251d3c56eb4f27f1550907b5332851be6a084fef5c0ea55c8123c1db7",
+      "purpose": "Immutable beta16 non-user text-change empty Guild Info draft baseline"
+    },
+    {
+      "path": "Package/Mortoizes_Carbonite_Revisited_v0.4.0_beta17.zip",
+      "bytes": 9390453,
+      "sha256": "4fc4076a1ced927e708c0347ca6bc49304398a1bcd7bd48932698ed6b1e8696a",
+      "purpose": "Immutable beta17 Info HUD menu and inherited body-font color baseline"
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/AzerothCore-LICENSE",
+      "bytes": 18091,
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/BattlefieldHandler.cpp",
+      "bytes": 4504,
+      "sha256": "79cc7a6b71aa7983bd2be19fe4848b5c6e59d4fbabe988e3ddc89e8b7599bee2",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/BattlefieldWG.cpp",
+      "bytes": 50102,
+      "sha256": "d0c403e0ad8a89f4b925a945aba020ccbf06ff9a3b76f5942290dabbf110b173",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/BattlefieldWG.h",
+      "bytes": 66563,
+      "sha256": "1048b3bb4b9cecaaf4b49466f1fde40cfba41ffd39d8b93d15268279ad235357",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/BattlegroundAV.cpp",
+      "bytes": 88665,
+      "sha256": "3d79bec4fff08edcdecd0700978cde1f0ecb185e919075d5010b4cb069d1ab30",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/BattlegroundAV.h",
+      "bytes": 94138,
+      "sha256": "0937051d8bf428c52798cbcc3925cba2c3fac01b63e528097b7b8675c8c8dbcd",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/brewfest.cpp",
+      "bytes": 63797,
+      "sha256": "0e432d1e4cc4b4027cd7389409910ce6f6e6d8c19be0be112db314df553b0570",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/code_paths.json",
+      "bytes": 476,
+      "sha256": "a0179816adda63b3a6399a1c3285d722ce908807cad71ee8989ecfc4d345e74d",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/conditions.sql",
+      "bytes": 1213953,
+      "sha256": "1a40806e454211118e0b459e09eb70e0e09807987ead6b321bbd371b93ffeb7d",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/game_event.sql",
+      "bytes": 21578,
+      "sha256": "8758276915fd2a1dbdb6d688ca03c9b7ddb79b2c2387ca2fb03c01cb63c09cd0",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/game_event_creature.sql",
+      "bytes": 150498,
+      "sha256": "cd1325ab9497ad3012360a938bbb5d50555831b55df40699d0be85c44bd00cc4",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/game_event_npc_vendor.sql",
+      "bytes": 5880,
+      "sha256": "239248f6a23a12248e704a7a3d52b7ceff6cf07a82d67be5300a6a964ad4efad",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/gossip_menu_option.sql",
+      "bytes": 351666,
+      "sha256": "1310ab8ae38bafd52e30b1cfa027e45714f9e340c172d1be286a3ba37c7766b5",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/ItemHandler.cpp",
+      "bytes": 54654,
+      "sha256": "8e1d4a13a1856c2737b9be2a88bcf01bc1846eb4f391d99f4ade2d21b2954ef0",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/ItemTemplate.h",
+      "bytes": 35553,
+      "sha256": "b4c0e0da5df1a90ba3cf31e3962f6b183010d6688ec3cae78a550c9d21a363f4",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/noblegarden.cpp",
+      "bytes": 2981,
+      "sha256": "291f7cd3d9ec4f52c5341dac3fee0befc012a5607e5848337b48c844e681962d",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/npcs_special.cpp",
+      "bytes": 95639,
+      "sha256": "48a5b2dfdb412697961766df52060d3b68dbc20b4a145418f434532904d46a17",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    },
+    {
+      "path": "Development/GuideVendors_20261204/raw/zone_icecrown.cpp",
+      "bytes": 98709,
+      "sha256": "a83014038cb7f3f7dc18f4284b102756ae08510c6c3e3d2de60ed437b3e28652",
+      "purpose": "Pinned, Git-ignored vendor research input; runtime compiler uses reviewed JSON catalog."
+    }
+  ],
+  "release_baselines": [
+    {
+      "path": "<external-local-fixture>/Mortoizes_Carbonite_Revisited_v0.4.0_beta18.zip",
+      "sha256": "bd1d3dfa1efa9f5790662183ab13a42ed0bbab30f6dbfec799940bc9a430f2fa",
+      "purpose": "Immutable beta18 scroll failure conditions and data/runtime comparison"
+    },
+    {
+      "path": "<external-local-fixture>/Mortoizes_Carbonite_Revisited_v0.4.0_beta19.zip",
+      "sha256": "9fba2d5ceb6b4d48d6f5e1c08c5edea44d51866635774cb80138565059e36e5e",
+      "purpose": "Immutable beta19 fixed-size/inline-footer characterization and release comparison"
+    },
+    {
+      "path": "<external-local-fixture>/Mortoizes_Carbonite_Revisited_v0.4.0_beta20.zip",
+      "sha256": "7d87e28c5df865ea003a5a7c35145f7383f69fd035952277a376434573d08d75",
+      "purpose": "Immutable beta20 instance projection/centering/stale-floor baseline"
+    },
+    {
+      "path": "<external-local-fixture>/Mortoizes_Carbonite_Revisited_v0.4.0_beta21.zip",
+      "sha256": "82103b9f914d6b37e714781449e3461d866c3890b9b3c1b2c9cc1b39d23b7380",
+      "purpose": "Immutable beta21 missing Carbonite input focus feedback baseline"
+    },
+    {
+      "path": "<external-local-fixture>/Mortoizes_Carbonite_Revisited_v0.4.0_beta22.zip",
+      "sha256": "650db4c09f81d345636fbd5a37594c29d4e4ce2b49b92e8cf50f84d406a49030",
+      "purpose": "Immutable beta22 launcher registration/saved-order priority baseline"
+    },
+    {
+      "path": "<external-local-fixture>/Mortoizes_Carbonite_Revisited_v0.4.0_beta23.zip",
+      "sha256": "5335430604fd8f40f177bc1718d26219a88f3b811ffee0b4f468787628b69311",
+      "purpose": "Immutable beta23 missing Map launcher priority baseline"
+    }
+  ],
+  "standard_aceconfig_fixture": {
+    "client_addons": "<external-local-fixture>/AddOns",
+    "selected": "Omen/Libs/AceConfig-3.0",
+    "source_sha256": {}
+  }
+}

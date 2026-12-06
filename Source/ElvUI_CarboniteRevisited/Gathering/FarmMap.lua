@@ -1,0 +1,1 @@
+-- Retained for clients using the beta2 TOC. Gathering/Display.lua now owns the map renderer.

@@ -1,0 +1,5 @@
+ElvUI_CarboniteRevisited 0.4.5-RC1 – 2026-12-06
+
+Indoor polygon-bounding box előszűrés a drága geometriai Contains előtt. Az eredeti edge/barycentric toleranciákat befogadó konzervatív határok; az emeletbizonytalanság és a sorrend változatlan. A valódi Dalaran-geometria mintái és a Social/MOTD/note/rang/fókusz regressziói külön ellenőrzöttek. A nagy statikus adatfájlok fizikai szétbontása natív méréshez kötött további lépés.
+
+Csak forrás és javítócsomag. Nincs élő telepítés vagy külső WTF-írás. Offline Lua5.1/widget ellenőrzés; natív Dalaran/ICC/egér/kurzor elfogadás külön szükséges. Teljes kliensrestart az új TOC-modulokhoz.

@@ -1,0 +1,10 @@
+Guide mount and companion vendors: Vanilla + BC + Wrath, original 3.3.5a.
+AzerothCore Project and contributors, database/spawn/condition reference.
+Pinned commit: a4b1f8a040fa82782b34578bc37293f215d0e908
+https://github.com/azerothcore/azerothcore-wotlk/tree/a4b1f8a040fa82782b34578bc37293f215d0e908
+License supplied verbatim in AzerothCore-GPL-2.0.txt (GPL version 2; retain upstream file-specific notices).
+Client DBC reference: https://github.com/wowgaming/client-data/releases/tag/v20.0
+Research: Development/GuideVendors_20261204/guide_vendor_catalog.json
+Rebuild: Development/GuideVendors_20261204/build_runtime.py
+The runtime catalog is a reviewed transformation of factual vendor records and requirements.
+Existing Carbonite and other component licenses are unchanged. Static records do not establish live realm availability.

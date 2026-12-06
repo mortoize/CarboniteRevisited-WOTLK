@@ -1,0 +1,1 @@
+-- Retained for clients using the beta2 TOC. Database/FarmSites.lua now includes the map index.
