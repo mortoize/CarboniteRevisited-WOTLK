@@ -1,9 +1,10 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 -- Mortoize's Carbonite Revisited. Original Carbonite notices remain in Legacy/.
 local addonName, private = ...
 MortoizeCarboniteRevisited = private
 private.name = addonName
 private.title = "Mortoize's Carbonite Revisited"
-private.version = "0.4.5-RC2"
+private.version = "0.4.6-RC4"
 private.databaseVersion = "Questie-335 9.9.4-335"
 private.E = ElvUI and ElvUI[1]
 private.blocked = IsAddOnLoaded("Carbonite") or not private.E
@@ -17,11 +18,11 @@ end
 --- Opens the ElvUI configuration section or reports a load conflict.
 function private:OpenOptions(page)
     if self.blocked then
-        self:Print("Disable the original Carbonite, enable ElvUI, then reload the UI.")
+        self:Print(__m("Disable the original Carbonite, enable ElvUI, then reload the UI."))
         return
     end
     if not self.ready then
-        self:Print("Initialization has not finished. Check the first Lua error.")
+        self:Print(__m("Initialization has not finished. Check the first Lua error."))
         return
     end
     if InCombatLockdown() then self.pendingOptions=true;self.pendingOptionsPage=page;return end
@@ -48,32 +49,32 @@ function private:PrintStatus()
     if Nx and Nx.Que and Nx.Que.ITQ and not self.blocked then
         for id in pairs(Nx.Que.ITQ) do if id > 0 then count = count + 1 end end
     end
-    self:Print(self.version .. "; " .. self.databaseVersion .. "; loaded quests: " .. count
-        .. "; ready: " .. tostring(self.ready == true)
-        .. "; server completion history: " .. tostring(self.Database and self.Database.completionReady == true))
+    self:Print(self.version .. "; " .. self.databaseVersion .. __m("; loaded quests: ") .. count
+        .. __m("; ready: ") .. tostring(self.ready == true)
+        .. __m("; server completion history: ") .. tostring(self.Database and self.Database.completionReady == true))
     local map=Nx and Nx.Map and Nx.Map.Map1 and Nx.Map:GeM(1)
     if map then
-        self:Print('Map: real='..tostring(map.RMI)..'; view='..tostring(map.MaI)..'; sample='..tostring(map.MCRSampleMap)
-            ..'; floor='..tostring(map.MCRSampleFloor)..'; ready='..tostring(map.MCRPositionReady)..'; issue='..tostring(map.MCRPositionIssue or 'none'))
+        self:Print(__m('Map: real=')..tostring(map.RMI)..__m('; view=')..tostring(map.MaI)..__m('; sample=')..tostring(map.MCRSampleMap)
+            ..__m('; floor=')..tostring(map.MCRSampleFloor)..__m('; ready=')..tostring(map.MCRPositionReady)..__m('; issue=')..tostring(map.MCRPositionIssue or 'none'))
         if map.InI then
-            self:Print('Instance: native='..tostring(GetMapInfo())..'; selected floor='..tostring(GetCurrentMapDungeonLevel())
-                ..'; artwork='..tostring(map.IMI)..'; follow='..tostring(map.CuO and map.CuO.NXPlyrFollow)
-                ..'; auto zoom='..tostring(map.LOp and map.LOp.NXAutoScaleOn))
+            self:Print(__m('Instance: native=')..tostring(GetMapInfo())..__m('; selected floor=')..tostring(GetCurrentMapDungeonLevel())
+                ..__m('; artwork=')..tostring(map.IMI)..__m('; follow=')..tostring(map.CuO and map.CuO.NXPlyrFollow)
+                ..__m('; auto zoom=')..tostring(map.LOp and map.LOp.NXAutoScaleOn))
         end
     end
     local social=self.SocialViews
     if social and social.root then
-        self:Print('Social: mode='..tostring(social.mode)..'; last='..tostring(social.lastPage)..'; tab='..tostring(Nx.Soc.TaS1)..'; native visible='..tostring(FriendsFrame:IsVisible())
-            ..'; content visible='..tostring(social.root:IsVisible())..'; layer='..social.root:GetFrameStrata()..'/'..social.root:GetFrameLevel())
+        self:Print(__m('Social: mode=')..tostring(social.mode)..__m('; last=')..tostring(social.lastPage)..__m('; tab=')..tostring(Nx.Soc.TaS1)..__m('; native visible=')..tostring(FriendsFrame:IsVisible())
+            ..__m('; content visible=')..tostring(social.root:IsVisible())..__m('; layer=')..social.root:GetFrameStrata()..'/'..social.root:GetFrameLevel())
     end
     local dock=self.MinimapDock
     if dock and dock.frame then
         local icon=_G.MCR_NXMiniMapBut
-        self:Print('Launchers: enabled='..tostring(dock.enabled)..'; visible='..tostring(dock.frame:IsVisible())
-            ..'; tray='..tostring(dock.tray and dock.tray:IsVisible())..'; count='..tostring(dock.visibleCount)..'; registered='..#dock.ordered..'; Carbonite visible='..tostring(icon and icon:IsVisible()))
+        self:Print(__m('Launchers: enabled=')..tostring(dock.enabled)..__m('; visible=')..tostring(dock.frame:IsVisible())
+            ..__m('; tray=')..tostring(dock.tray and dock.tray:IsVisible())..__m('; count=')..tostring(dock.visibleCount)..__m('; registered=')..#dock.ordered..__m('; Carbonite visible=')..tostring(icon and icon:IsVisible()))
         if dock.Value then
-            self:Print('Buttons: layout='..dock:LayoutMode()..'; size='..dock:Value('dockIconSize')..'; gap='..dock:Value('dockGap')
-                ..'; below Carbonite='..dock:Value('dockTrayGap')..'; Carbonite size='..dock:Value('dockMainSize'))
+            self:Print(__m('Buttons: layout=')..dock:LayoutMode()..__m('; size=')..dock:Value('dockIconSize')..__m('; gap=')..dock:Value('dockGap')
+                ..__m('; below Carbonite=')..dock:Value('dockTrayGap')..__m('; Carbonite size=')..dock:Value('dockMainSize'))
         end
     end
 end
@@ -95,7 +96,7 @@ SlashCmdList.MCR = function(message)
     elseif (command=='spellbook' or command=='spells')and private.Spellbook then
         local sub=(message or ''):match('^%s*%S+%s+(%S+)')
         local book=private.Spellbook
-        if sub=='status'then private:Print('Spellbook: replacement=true; book='..book.book..'; records='..#book.records..'; results='..#book.results..'; builds='..(book.buildCount or 0)..'; dirty='..tostring(book.dirty))
+        if sub=='status'then private:Print(__m('Spellbook: replacement=true; book=')..book.book..__m('; records=')..#book.records..__m('; results=')..#book.results..__m('; builds=')..(book.buildCount or 0)..__m('; dirty=')..tostring(book.dirty))
         elseif private.ready then book:Open(sub=='pet'and 'pet'or 'spell')end
     elseif (command=='favorites' or command=='favourites' or command=='fav') and private.FavoritesWindow then private.FavoritesWindow:Open()
     elseif command == "quests" and Nx and Nx.Que and Nx.Que.Lis then ShowUIPanel(QuestLogFrame)
@@ -104,7 +105,7 @@ SlashCmdList.MCR = function(message)
     elseif command == "buttons" then private:OpenOptions("Buttons")
     elseif command == "quest" and private.ready then
         local id=tonumber((message or ""):match("^%s*%S+%s+(%d+)"))
-        if id then private.Database:PrintTargets(id) else private:Print("Usage: /mcr quest <quest ID>") end
+        if id then private.Database:PrintTargets(id) else private:Print(__m("Usage: /mcr quest <quest ID>")) end
     elseif command == "refresh" and private.ready then
         private.Database:RefreshLocations()
         if Nx.Que.Lis and Nx.Que.Lis.Upd then Nx.Que.Lis:Upd() end
@@ -122,8 +123,8 @@ eventFrame:SetScript("OnEvent", function(_,event)
         return
     end
     if private.blocked then
-        private:Print("Original Carbonite is active or ElvUI is missing. Revisited has not started.")
+        private:Print(__m("Original Carbonite is active or ElvUI is missing. Revisited has not started."))
     elseif IsAddOnLoaded("Questie-335") then
-        private:Print("Questie is also enabled. Disable it for testing; Revisited already embeds its database.")
+        private:Print(__m("Questie is also enabled. Disable it for testing; Revisited already embeds its database."))
     end
 end)

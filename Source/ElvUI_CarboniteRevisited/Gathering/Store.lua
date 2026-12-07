@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR = MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local G = { indexes=setmetatable({}, {__mode="k"}), names={}, stats={inserted=0,merged=0,rejected=0,comparisons=0} }
@@ -212,5 +213,5 @@ Nx.MNTI=function(self,name) local entry=G:Lookup("M",name);return entry and entr
 Nx.GIC=function()
     MCR:GatherSettings().builtin=true
     G:ScheduleDisplay()
-    MCR:Print("Revisited's resource database is built in. /mcr gather opens its settings.")
+    MCR:Print(__m("Revisited's resource database is built in. /mcr gather opens its settings."))
 end

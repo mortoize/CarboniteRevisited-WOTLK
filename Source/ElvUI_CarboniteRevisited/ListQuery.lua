@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local Q={states=setmetatable({},{__mode='k'})};MCR.ListQuery=Q
@@ -256,8 +257,8 @@ function Q:Open(owner)
                 end
             end)
             local skin=MCR.E.GetModule and MCR.E:GetModule('Skins',true);if skin and skin.HandleDropDownBox then skin:HandleDropDownBox(slot.dropdown) end
-            slot.ascending=U:NewButton(frame,'^',function()editor.sort={key=target.field.key};editor.message:SetText('Sort: '..target.field.label..' (ascending)')end)
-            slot.descending=U:NewButton(frame,'v',function()editor.sort={key=target.field.key,descending=true};editor.message:SetText('Sort: '..target.field.label..' (descending)')end)
+            slot.ascending=U:NewButton(frame,'^',function()editor.sort={key=target.field.key};editor.message:SetText(__m('Sort: ')..target.field.label..__m(' (ascending)'))end)
+            slot.descending=U:NewButton(frame,'v',function()editor.sort={key=target.field.key,descending=true};editor.message:SetText(__m('Sort: ')..target.field.label..__m(' (descending)'))end)
         end
         slot.field=field;slot.label:SetText(field.label);local y=39+(index-1)*33
         rectangle(slot.label,frame,10,y+4,labelWidth,24);rectangle(slot.first,frame,inputX,y,half,24);rectangle(slot.second,frame,inputX+half+7,y,half,24)
@@ -281,7 +282,7 @@ function Q:Open(owner)
     end
     for index=#state.schema+1,#editor.rows do local slot=editor.rows[index];for _,name in ipairs({'label','first','second','dropdown','ascending','descending'}) do slot[name]:Hide() end end
     local y=43+#state.schema*33;editor.height=y+68
-    rectangle(editor.message,frame,10,y,width-22,24);editor.message:SetText('Numbers: minimum / maximum. Dates: YYYY-MM-DD HH:MM.')
+    rectangle(editor.message,frame,10,y,width-22,24);editor.message:SetText(__m('Numbers: minimum / maximum. Dates: YYYY-MM-DD HH:MM.'))
     local actionWidth=math.min(145,math.floor((width-30)/2))
     rectangle(editor.clear,frame,10,y+30,actionWidth,26);rectangle(editor.apply,frame,width-12-actionWidth,y+30,actionWidth,26)
     self:PositionEditor();frame:Show()
@@ -304,7 +305,7 @@ function Q:ApplyEditor()
         if field.kind=='enum' or field.kind=='boolean' then if next(slot.values) then filters[field.key]={values=slot.values} end
         elseif field.kind=='number' or field.kind=='time' or field.kind=='range' then
             local minimum=self:ParseNumber(slot.first:GetText(),field.kind);local maximum=self:ParseNumber(slot.second:GetText(),field.kind)
-            if minimum==false or maximum==false then editor.message:SetText('Invalid value: '..field.label);return end
+            if minimum==false or maximum==false then editor.message:SetText(__m('Invalid value: ')..field.label);return end
             if minimum or maximum then filters[field.key]={min=minimum,max=maximum} end
         else local text=slot.first:GetText();if text~='' then filters[field.key]={text=text} end end
     end

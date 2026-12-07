@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local P={};MCR.Punks=P
@@ -123,12 +124,12 @@ function P:Initialize()
 end
 function MCR:PunkOptions()
     local function setting(key,value) P:Settings()[key]=value;P:Tick();P.hudDirty=true end
-    return {type="group",name="Punk detection",order=4,args={
-        info={type="description",order=1,name="Opposing players observed through target, mouseover and combat log. Sanctuary areas (including Dalaran) are excluded by default; enable the sanctuary toggle to test there. Friendly cities such as Stormwind are not excluded. Dungeon and raid instances, battlegrounds, arenas and combat PvP zones are always disabled. Detection resumes after leaving according to your settings; party or raid membership in the open world does not disable it. Pins are approximate detection locations. No inspect or GS/GLS requests. No hidden-player radar or exact distance scan. Visible rows, width and row height apply outside combat without reload."},
-        enabled={type="toggle",name="Enable detection",order=2,get=function() return P:Settings().enabled end,set=function(_,v) setting("enabled",v) end},
-        sanctuary={type="toggle",name="Detect in sanctuary areas too / Sanctuary teszt",order=2.5,get=function() return P:Settings().sanctuary end,set=function(_,v) setting("sanctuary",v) end},
-        maximum={type="range",name="Maximum tracked players",order=3,min=1,max=50,step=1,get=function() return P:Settings().max end,set=function(_,v) setting("max",v) end},
-        lifetime={type="range",name="Expire after inactivity (seconds)",order=4,min=10,max=180,step=5,get=function() return P:Settings().ttl end,set=function(_,v) setting("ttl",v) end},
+    return {type="group",name=function() return __m("Punk detection") end,order=4,args={
+        info={type="description",order=1,name=function() return __m("Opposing players observed through target, mouseover and combat log. Sanctuary areas (including Dalaran) are excluded by default; enable the sanctuary toggle to test there. Friendly cities such as Stormwind are not excluded. Dungeon and raid instances, battlegrounds, arenas and combat PvP zones are always disabled. Detection resumes after leaving according to your settings; party or raid membership in the open world does not disable it. Pins are approximate detection locations. No inspect or GS/GLS requests. No hidden-player radar or exact distance scan. Visible rows, width and row height apply outside combat without reload.") end},
+        enabled={type="toggle",name=function() return __m("Enable detection") end,order=2,get=function() return P:Settings().enabled end,set=function(_,v) setting("enabled",v) end},
+        sanctuary={type="toggle",name=function() return __m("Detect in sanctuary areas too / Sanctuary teszt") end,order=2.5,get=function() return P:Settings().sanctuary end,set=function(_,v) setting("sanctuary",v) end},
+        maximum={type="range",name=function() return __m("Maximum tracked players") end,order=3,min=1,max=50,step=1,get=function() return P:Settings().max end,set=function(_,v) setting("max",v) end},
+        lifetime={type="range",name=function() return __m("Expire after inactivity (seconds)") end,order=4,min=10,max=180,step=5,get=function() return P:Settings().ttl end,set=function(_,v) setting("ttl",v) end},
     }}
 end
 local frame=CreateFrame("Frame");P.frame=frame

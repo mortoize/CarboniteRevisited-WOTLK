@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR = MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local E, P = MCR.E, ElvUI[4]
@@ -116,7 +117,7 @@ local function optionFor(entry, order)
     local key, descriptor = entry.V, entry.V and Nx.OpV[entry.V]
     if not descriptor then return end
     local scope, kind, default, lower, upper = strsplit("~", descriptor)
-    local option = { name = optionLabel(key,entry.N ~= "" and entry.N or key), order = order, width = "full", arg=key }
+    local option = { name = function()return __m(optionLabel(key,entry.N ~= "" and entry.N or key))end, order = order, width = "full", arg=key }
     if entry.VF=="NXCmdReload" then option.desc="Changing this option requires /reload." end
     local function get()
         if kind == "W" then local _, value = Nx.Opt:PaV(key); return value end
@@ -182,50 +183,50 @@ function MCR:CharacterImportOptions()
         return out
     end
     return {
-        source={type='select',name='Source character / Forráskarakter',order=1,values=values,
+        source={type='select',name=function() return __m('Source character / Forráskarakter') end,order=1,values=values,
             sorting=function() local keys={};for key in pairs(values()) do keys[#keys+1]=key end;table.sort(keys);return keys end,
             get=function() return self.importCharacter end,set=function(_,v) self.importCharacter=v end},
-        import={type='execute',name='Import window layout / Ablakelrendezés importálása',order=2,
+        import={type='execute',name=function() return __m('Import window layout / Ablakelrendezés importálása') end,order=2,
             disabled=function() return not self.ready or InCombatLockdown() or not values()[self.importCharacter] end,
-            confirm='Import the selected character window layout and reload? RoleUISync can reapply its template. / A kiválasztott karakter ablakelrendezésének importálása és reload? A RoleUISync újra alkalmazhatja az etalont.',
+            confirm=function() return __m('Import the selected character window layout and reload? RoleUISync can reapply its template. / A kiválasztott karakter ablakelrendezésének importálása és reload? A RoleUISync újra alkalmazhatja az etalont.') end,
             func=function()
                 if InCombatLockdown() or not values()[self.importCharacter] then return end
                 local target
                 for key,record in pairs(MCRLegacyData.Characters) do if record==Nx.CuC then target=key;break end end
                 if target and Nx:CCD(self.importCharacter,target) then ReloadUI() end
             end},
-        help={type='description',order=3,name='Copies window/list/toolbar layout only. Quest progress, travel, gathered nodes and attacker history stay local. For RUIS followers, capture on the role source instead. / Csak ablak-, lista- és eszköztárelrendezést másol. A quest, utazás, gyűjtés és támadólista helyi marad. RUIS-követőnél a szerepkör masterén mentsd az etalont.'}}
+        help={type='description',order=3,name=function() return __m('Copies window/list/toolbar layout only. Quest progress, travel, gathered nodes and attacker history stay local. For RUIS followers, capture on the role source instead. / Csak ablak-, lista- és eszköztárelrendezést másol. A quest, utazás, gyűjtés és támadólista helyi marad. RUIS-követőnél a szerepkör masterén mentsd az etalont.') end}}
 end
 function MCR:MinimapButtonOptions()
     local dock=self.MinimapDock
     if not dock then return end
     local args={
-        intro={type='description',order=1,name='Move buttons opens the ElvUI anchor. Drag Carbonite buttons, then use the ElvUI lock button. Position, sizes and spacing are saved in the ElvUI profile. Clock stays below Carbonite; tray order: Calendar, Map, Mail, Dungeon Finder, Mortoize addons, other launchers. Hidden indicators leave no gaps; existing order is kept within each group.'},
-        move={type='execute',name='Move buttons',order=1.5,
+        intro={type='description',order=1,name=function() return __m('Move buttons opens the ElvUI anchor. Drag Carbonite buttons, then use the ElvUI lock button. Position, sizes and spacing are saved in the ElvUI profile. Clock stays below Carbonite; tray order: Calendar, Map, Mail, Dungeon Finder, Mortoize addons, other launchers. Hidden indicators leave no gaps; existing order is kept within each group.') end},
+        move={type='execute',name=function() return __m('Move buttons') end,order=1.5,
             disabled=function() return InCombatLockdown() or not Nx:GGO().MapMMButOwn or not E.CreateMover end,
             func=function() dock:MoveButtons() end},
-        dockLayout={type='select',name='Launcher layout',order=2,
-            desc='Starts below Carbonite. Vertical grows down; Horizontal grows left. Layouts wrap at the screen edge.',
+        dockLayout={type='select',name=function() return __m('Launcher layout') end,order=2,
+            desc=function() return __m('Starts below Carbonite. Vertical grows down; Horizontal grows left. Layouts wrap at the screen edge.') end,
             values={vertical='Vertical (down)',horizontal='Horizontal (left)',grid='Grid'},sorting={'vertical','horizontal','grid'},
             get=function() return dock:LayoutMode() end,set=function(_,value) dock:SetSetting('dockLayout',value);self:RefreshConfig() end},
-        dockColumns={type='select',name='Launcher grid columns',order=3,values={[1]='1',[2]='2',[3]='3',[4]='4',[5]='5',[6]='6'},
+        dockColumns={type='select',name=function() return __m('Launcher grid columns') end,order=3,values={[1]='1',[2]='2',[3]='3',[4]='4',[5]='5',[6]='6'},
             disabled=function() return dock:LayoutMode()~='grid' end,
             get=function() return dock:GridColumns() end,set=function(_,value) dock:SetSetting('dockColumns',value) end},
-        reset={type='execute',name='Reset button layout',order=8,
-            desc='Restores vertical layout, default sizes and zero gaps. Button visibility and order are retained.',
+        reset={type='execute',name=function() return __m('Reset button layout') end,order=8,
+            desc=function() return __m('Restores vertical layout, default sizes and zero gaps. Button visibility and order are retained.') end,
             func=function() dock:ResetLayout();self:RefreshConfig() end},
-        resetPosition={type='execute',name='Reset button position',order=8.5,
-            desc='Returns the Carbonite button group to the top-right corner. Sizes, spacing and icon order are retained.',
+        resetPosition={type='execute',name=function() return __m('Reset button position') end,order=8.5,
+            desc=function() return __m('Returns the Carbonite button group to the top-right corner. Sizes, spacing and icon order are retained.') end,
             disabled=function() return InCombatLockdown() or not Nx:GGO().MapMMButOwn or not E.CreateMover end,
             func=function() dock:ResetPosition() end},
-        help={type='execute',name='Help',order=9,func=function() if self.OpenHelp then self:OpenHelp('minimapDock') end end},
+        help={type='execute',name=function() return __m('Help') end,order=9,func=function() if self.OpenHelp then self:OpenHelp('minimapDock') end end},
     }
     for key,option in pairs(dock.geometryOptions) do
         local setting=key
         args[setting]={type='range',name=option.name,desc=option.desc,order=option.order,min=option.min,max=option.max,step=1,
             get=function() return dock:Value(setting) end,set=function(_,value) dock:SetSetting(setting,value) end}
     end
-    return {type='group',name='Minimap buttons',order=3,args=args}
+    return {type='group',name=function() return __m('Minimap buttons') end,order=3,args=args}
 end
 --- Exposes the original option categories inside the standard ElvUI configuration.
 function MCR:BuildOptions()
@@ -234,20 +235,20 @@ function MCR:BuildOptions()
         intro = {type="description",order=1,fontSize="medium",name=self.title .. "\n"
             .. self.version .. " | " .. self.databaseVersion
             .. "\nMaps, quests, gathering and social tools."},
-        appearance = {type="group",name="ElvUI",order=2,inline=true,args={
-            theme={type='description',order=1,name='Uses the active ElvUI profile theme, fonts and controls.'},
-            status={type="execute",name="Print diagnostic status",order=4,func=function() self:PrintStatus() end},
+        appearance = {type="group",name=function() return __m("ElvUI") end,order=2,inline=true,args={
+            theme={type='description',order=1,name=function() return __m('Uses the active ElvUI profile theme, fonts and controls.') end},
+            status={type="execute",name=function() return __m("Print diagnostic status") end,order=4,func=function() self:PrintStatus() end},
         }},
     }
     args.minimapButtons=self:MinimapButtonOptions()
     if self.ListOptions then args.lists=self:ListOptions() end
     args.gathering=self:GatherOptions()
-    args.favorites={type='group',name='Favourites',order=58,args={
-        open={type='execute',name='Open Favourites / Kedvencek megnyitása',order=1,func=function()if MCR.FavoritesWindow then MCR.FavoritesWindow:Open()end end},
-        language={type='select',name='Interface language / Felület nyelve',order=2,values={en='English',hu='Magyar'},sorting={'en','hu'},
+    args.favorites={type='group',name=function() return __m('Favourites') end,order=58,args={
+        open={type='execute',name=function() return __m('Open Favourites / Kedvencek megnyitása') end,order=1,func=function()if MCR.FavoritesWindow then MCR.FavoritesWindow:Open()end end},
+        language={type='select',name=function() return __m('Interface language / Felület nyelve') end,order=2,values={en='English',hu='Magyar'},sorting={'en','hu'},
             get=function()return MCR:Settings().favoritesLanguage or 'en'end,
             set=function(_,value)MCR:Settings().favoritesLanguage=value;if MCR.FavoritesWindow then MCR.FavoritesWindow:LanguageChanged()end end},
-        help={type='description',order=3,name='Add a place, route or comment to a collection. Selection opens details; Navigate starts tracking. / Hely, útvonal vagy megjegyzés menthető gyűjteménybe. A kijelölés részleteket mutat; a navigáció külön indul.'}}}
+        help={type='description',order=3,name=function() return __m('Add a place, route or comment to a collection. Selection opens details; Navigate starts tracking. / Hely, útvonal vagy megjegyzés menthető gyűjteménybe. A kijelölés részleteket mutat; a navigáció külön indul.') end}}}
     if self.PunkOptions then args.punks=self:PunkOptions() end
     if self.SpellbookOptions then args.spellbook=self:SpellbookOptions() end
     if self.HelpOptions then args.help=self:HelpOptions() end
@@ -263,23 +264,23 @@ function MCR:BuildOptions()
                 if option then
                     controls[name] = option; controlCount = controlCount + 1;actions=actions+1
                 elseif entry.F=="NXCmdImportCharSettings" then
-                    controls[name]={type="group",name="Import character layout / Karakterelrendezés",order=entryIndex,inline=true,args=self:CharacterImportOptions()}
+                    controls[name]={type="group",name=function() return __m("Import character layout / Karakterelrendezés") end,order=entryIndex,inline=true,args=self:CharacterImportOptions()}
                     controlCount=controlCount+2;actions=actions+1
                 elseif entry.F and type(Nx.Opt[entry.F]) == "function" then
-                    controls[name] = {type="execute",name=entry.N,order=entryIndex,
+                    controls[name] = {type="execute",name=function()return __m(entry.N)end,order=entryIndex,
                         confirm=entry.N:find("Delete") ~= nil or entry.N:find("Reset") ~= nil,
                         disabled=function() return InCombatLockdown() or entry.F=="NXCmdSkin" and MCR:Settings().elvSkin end,
                         func=function() Nx.Opt[entry.F](Nx.Opt,entry,Nx.Opt:GeV(entry.V)) end}
                     controlCount = controlCount + 1;actions=actions+1
                 end
             elseif type(entry) == "string" and entry ~= "" and entry~='Warehouse Item Font' then
-                controls[name] = {type="description",name=entry,order=entryIndex}
+                controls[name] = {type="description",name=function()return __m(entry)end,order=entryIndex}
             end
         end
         if actions>0 then
             if categoryName=='Font' then
                 controls.profileFonts={type='description',order=0,
-                    name='Font face and size follow the ElvUI profile. The old face/size values below are read-only; line spacing remains available for legacy lists.'}
+                    name=function() return __m('Font face and size follow the ElvUI profile. The old face/size values below are read-only; line spacing remains available for legacy lists.') end}
             end
             if categoryName=="Social & Punks" and args.punks then
                 local social,punk={},{}
@@ -288,7 +289,7 @@ function MCR:BuildOptions()
                     if type(entry)=="table" and (entry.V=="MapShowPunks" or type(entry.V)=="string" and entry.V:match("^Punk")) then punk[key]=option
                     else social[key]=option end
                 end
-                args.punks.args.legacyStyle={type="group",name="Map appearance and manual alerts",order=99,args=punk}
+                args.punks.args.legacyStyle={type="group",name=function() return __m("Map appearance and manual alerts") end,order=99,args=punk}
                 controls=social
             end
             args["category" .. categoryIndex] = {type="group",name=categoryName,order=categoryIndex+10,args=controls,
@@ -315,13 +316,15 @@ function MCR:BuildOptions()
         local destination=destinations[item.node.name]
         if destination then
             local group=args[destination.key]
-            if not group then group={type="group",name=destination.name,order=destination.order,childGroups="tab",args={}};args[destination.key]=group end
+            if not group then group={type="group",name=function()return __m(destination.name)end,order=destination.order,childGroups="tab",args={}};args[destination.key]=group end
             group.args[item.key]=item.node;args[item.key]=nil
             self.optionPages[item.node.name]={destination.key,item.key}
             if item.node.name=="Social & Punks" then item.node.name="Social and team windows" end
+            local sourceCaption=item.node.name;item.node.name=function()return __m(sourceCaption)end
         end
     end
-    E.Options.args.carboniteRevisited = {type="group",name="|cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r",
+    for _,item in ipairs(move)do if type(item.node.name)=="string"then local caption=item.node.name;item.node.name=function()return __m(caption)end end end
+    E.Options.args.carboniteRevisited = {type="group",name=function() return __m("|cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r") end,
         order=99,childGroups="tree",args=args}
     if self.UI then self.UI:InputOptions(E.Options.args.carboniteRevisited) end
     self.stats.options, self.stats.categories = controlCount, categoryCount
@@ -369,7 +372,7 @@ frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function()
     if MCR.ready then
         MCR:ApplyAppearance(); MCR:BuildOptions()
-        MCR:Print(MCR.version .. " loaded. /mcr opens ElvUI options; /mcr status shows diagnostics.")
+        MCR:Print(MCR.version .. __m(" loaded. /mcr opens ElvUI options; /mcr status shows diagnostics."))
     end
 end)
 local plugin = LibStub and LibStub("LibElvUIPlugin-1.0", true)

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local S={};MCR.SocialWindow=S
@@ -139,7 +140,7 @@ function S:CreateResizeGrip(win)
         if button.resizing then button.resizing=nil;S:FinishResize(win) end
     end)
     grip:SetScript('OnEnter',function(button)
-        if GameTooltip then GameTooltip:SetOwner(button,'ANCHOR_TOPLEFT');GameTooltip:SetText('Drag to resize / Húzd az átméretezéshez');GameTooltip:Show() end
+        if GameTooltip then GameTooltip:SetOwner(button,'ANCHOR_TOPLEFT');GameTooltip:SetText(__m('Drag to resize / Húzd az átméretezéshez'));GameTooltip:Show() end
     end)
     grip:SetScript('OnLeave',function() if GameTooltip then GameTooltip:Hide() end end)
 end
@@ -266,7 +267,7 @@ function Nx.Soc:HideUIPanel(...)
 end
 function S:Open()
     if not MCR.ready or not Nx:GGO().SocialEnable then
-        MCR:Print('Enable "Use enhanced social window" under Social and sharing, then reload. / Kapcsold be az enhanced social ablakot a Social and sharing oldalon, majd reload.');return
+        MCR:Print(__m('Enable "Use enhanced social window" under Social and sharing, then reload. / Kapcsold be az enhanced social ablakot a Social and sharing oldalon, majd reload.'));return
     end
     Nx.Soc:Show(true)
 end
@@ -289,10 +290,10 @@ function MCR:BuildOptions()
     build(self)
     local root=self.E.Options and self.E.Options.args and self.E.Options.args.carboniteRevisited
     if root and root.args.social then
-        root.args.social.args.window={type='group',name='Social window / Közösségi ablak',inline=true,order=1,args={
-            help={type='description',order=1,name='Each bottom tab remembers its own size. Drag the title bar to move and the corner to resize. Tab sizes are character-local; RUIS imports the active window layout. / Minden alsó tab külön méretet jegyez meg. A címsor mozgat, a sarok átméretez. A tabméretek karakterhelyiek; RUIS az aktív ablakelrendezést tölti be.'},
-            open={type='execute',name='Open / Megnyitás',order=2,func=function() S:Open() end,disabled=function() return combat() or not Nx:GGO().SocialEnable end},
-            reset={type='execute',name='Reset window layout / Ablakelrendezés alaphelyzetbe',order=3,confirm=true,func=function() S:Reset() end,disabled=function() return combat() or not Nx:GGO().SocialEnable end}}}
+        root.args.social.args.window={type='group',name=function() return __m('Social window / Közösségi ablak') end,inline=true,order=1,args={
+            help={type='description',order=1,name=function() return __m('Each bottom tab remembers its own size. Drag the title bar to move and the corner to resize. Tab sizes are character-local; RUIS imports the active window layout. / Minden alsó tab külön méretet jegyez meg. A címsor mozgat, a sarok átméretez. A tabméretek karakterhelyiek; RUIS az aktív ablakelrendezést tölti be.') end},
+            open={type='execute',name=function() return __m('Open / Megnyitás') end,order=2,func=function() S:Open() end,disabled=function() return combat() or not Nx:GGO().SocialEnable end},
+            reset={type='execute',name=function() return __m('Reset window layout / Ablakelrendezés alaphelyzetbe') end,order=3,confirm=true,func=function() S:Reset() end,disabled=function() return combat() or not Nx:GGO().SocialEnable end}}}
     end
 end
 local events=CreateFrame('Frame')

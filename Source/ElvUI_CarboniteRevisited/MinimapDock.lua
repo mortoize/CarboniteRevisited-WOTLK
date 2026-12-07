@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local D={items={},ordered={},expanded=true};MCR.MinimapDock=D
@@ -132,8 +133,8 @@ function D:Create(map)
     self.toggle:SetFrameStrata('HIGH');self.toggle:SetFrameLevel(102)
     self.toggle:SetWidth(25);self.toggle:SetHeight(25);self.toggle:SetPoint('TOPRIGHT',frame,'TOPLEFT',-3,0)
     self.toggle:SetScript('OnEnter',function(button)
-        GameTooltip:SetOwner(button,'ANCHOR_LEFT');GameTooltip:SetText('Addon buttons / Addongombok')
-        GameTooltip:AddLine('Click to expand or collapse the launcher tray.');GameTooltip:Show()
+        GameTooltip:SetOwner(button,'ANCHOR_LEFT');GameTooltip:SetText(__m('Addon buttons / Addongombok'))
+        GameTooltip:AddLine(__m('Click to expand or collapse the launcher tray.'));GameTooltip:Show()
     end)
     self.toggle:SetScript('OnLeave',function() GameTooltip:Hide() end)
     self.tray:Hide()

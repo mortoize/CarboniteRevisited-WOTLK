@@ -4,9 +4,9 @@ Existing source headers, author credits, license texts and provenance documents 
 
 ## Existing license files
 
-- [ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](Source/ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)
-- [ThirdParty/Carbonite-License-as-supplied.txt](Source/ThirdParty/Carbonite-License-as-supplied.txt)
-- [ThirdParty/GatherMate-License-as-supplied.txt](Source/ThirdParty/GatherMate-License-as-supplied.txt)
+- [ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](https://github.com/mortoize/CarboniteRevisited-WOTLK/blob/main/Source/ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)
+- [ThirdParty/Carbonite-License-as-supplied.txt](https://github.com/mortoize/CarboniteRevisited-WOTLK/blob/main/Source/ThirdParty/Carbonite-License-as-supplied.txt)
+- [ThirdParty/GatherMate-License-as-supplied.txt](https://github.com/mortoize/CarboniteRevisited-WOTLK/blob/main/Source/ThirdParty/GatherMate-License-as-supplied.txt)
 
 Retain these notices and any file-specific attribution when redistributing the corresponding source or assets.
 
@@ -19,6 +19,6 @@ The Vanilla/BC/Wrath vendor catalog derives from AzerothCore commit `a4b1f8a040f
 The root MIT grant covers original Mortoize work only. Existing component headers, author credits and supplied license texts remain authoritative for their files. Separate runtime dependencies are not claimed as Mortoize code.
 
 Component notice files:
-- [Source/ThirdParty/Carbonite-License-as-supplied.txt](Source/ThirdParty/Carbonite-License-as-supplied.txt)
-- [Source/ThirdParty/GatherMate-License-as-supplied.txt](Source/ThirdParty/GatherMate-License-as-supplied.txt)
-- [Source/ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](Source/ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)
+- [Source/ThirdParty/Carbonite-License-as-supplied.txt](https://github.com/mortoize/CarboniteRevisited-WOTLK/blob/main/Source/ThirdParty/Carbonite-License-as-supplied.txt)
+- [Source/ThirdParty/GatherMate-License-as-supplied.txt](https://github.com/mortoize/CarboniteRevisited-WOTLK/blob/main/Source/ThirdParty/GatherMate-License-as-supplied.txt)
+- [Source/ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](https://github.com/mortoize/CarboniteRevisited-WOTLK/blob/main/Source/ElvUI_CarboniteRevisited/Database/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)

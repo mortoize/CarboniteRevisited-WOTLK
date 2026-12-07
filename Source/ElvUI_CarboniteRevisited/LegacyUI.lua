@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local U,E=MCR.UI,MCR.E
@@ -357,5 +358,5 @@ function Nx.AuA.AuctionFrameBrowse_Update()
             end
         end
     end
-    if lowest then lowest:SetText(lowestName..' * low') end
+    if lowest then lowest:SetText(lowestName..__m(' * low')) end
 end

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local P=MCR.Punks
@@ -87,16 +88,16 @@ end
 local previousOptions=MCR.PunkOptions
 function MCR:PunkOptions()
     local options=previousOptions(self)
-    options.args.warnings={type="toggle",name="Raid Warning for saved attackers",order=5,
+    options.args.warnings={type="toggle",name=function() return __m("Raid Warning for saved attackers") end,order=5,
         get=function() return P:Settings().attackerWarnings end,set=function(_,v) P:Settings().attackerWarnings=v end}
-    options.args.cooldown={type="range",name="Attacker warning cooldown (seconds)",order=6,min=30,max=300,step=10,
+    options.args.cooldown={type="range",name=function() return __m("Attacker warning cooldown (seconds)") end,order=6,min=30,max=300,step=10,
         get=function() return P:Settings().warningCooldown end,set=function(_,v) P:Settings().warningCooldown=v end}
-    options.args.history={type="range",name="Maximum saved attackers",order=7,min=20,max=500,step=10,
+    options.args.history={type="range",name=function() return __m("Maximum saved attackers") end,order=7,min=20,max=500,step=10,
         get=function() return P:Settings().historyMax end,set=function(_,v) P:Settings().historyMax=v;P:PruneHistory() end}
-    options.args.saved={type="select",name="Saved attackers / Mentett támadók",order=8,
+    options.args.saved={type="select",name=function() return __m("Saved attackers / Mentett támadók") end,order=8,
         values=function() local values={};for guid,r in pairs(P:History()) do values[guid]=r.name.." ("..(r.attacks or 1)..")" end;return values end,
         get=function() return P.selectedAttacker end,set=function(_,v) P.selectedAttacker=v end}
-    options.args.forget={type="execute",name="Forget selected attacker",order=9,
+    options.args.forget={type="execute",name=function() return __m("Forget selected attacker") end,order=9,
         disabled=function() return not P.selectedAttacker or not P:History()[P.selectedAttacker] end,
         func=function() if P.selectedAttacker then P:History()[P.selectedAttacker]=nil;warnings[P.selectedAttacker]=nil;P.selectedAttacker=nil end end}
     return options

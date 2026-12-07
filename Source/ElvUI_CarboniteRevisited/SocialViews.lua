@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local S,U,D=MCR.SocialWindow,MCR.UI,MCR.SocialData
@@ -150,11 +151,11 @@ function V:GuildRows()
     for index,column in ipairs(self.columns) do
         local key=column[2]=='online' and 'status' or column[2]
         local sorted=state and state.sort
-        self.headings[index]:SetText(column[1]..(sorted and sorted.key==key and (sorted.descending and ' v' or ' ^') or ''))
+        self.headings[index]:SetText(column[1]..(sorted and sorted.key==key and (sorted.descending and __m(' v') or ' ^') or ''))
     end
     if not D.guildByKey[D.selectedGuild] then D.selectedGuild=list[1] and list[1].key end
-    self.guildTitle:SetText(GetGuildInfo('player') or 'No guild')
-    self.offlineButton:SetText(self.offline and 'Offline: On' or 'Offline: Off')
+    self.guildTitle:SetText(GetGuildInfo('player') or __m('No guild'))
+    self.offlineButton:SetText(self.offline and __m('Offline: On') or __m('Offline: Off'))
     local first,last=1,#list
     if self.guildPager then
         first,last=MCR.Pagination:Range(self.guildPager,#list,table.concat({self.query,tostring(self.offline),self.sort,tostring(self.descending)},'|'))
@@ -176,11 +177,11 @@ function V:GuildRows()
         else row:Hide() end
     end
     local online=0;for _,p in ipairs(D.guild) do if p.online then online=online+1 end end
-    self.guildCount:SetText(#list..' shown / '..online..' online / '..#D.guild..' members')
+    self.guildCount:SetText(#list..__m(' shown / ')..online..__m(' online / ')..#D.guild..__m(' members'))
     local p=D.guildByKey[D.selectedGuild]
     enable(self.memberButton,p~=nil)
-    self.memberTitle:SetText(p and (p.name..' / '..className(p)..' / '..p.level) or 'Select a guild member')
-    self.memberDetails:SetText(p and ('Rank: '..p.rank..'\nZone: '..p.zone..(p.online and '' or ' (last known)')..'\n'..(p.online and 'Online' or p.last or 'Offline')) or '')
+    self.memberTitle:SetText(p and (p.name..' / '..className(p)..' / '..p.level) or __m('Select a guild member'))
+    self.memberDetails:SetText(p and (__m('Rank: ')..p.rank..__m('\nZone: ')..p.zone..(p.online and '' or __m(' (last known)'))..'\n'..(p.online and 'Online' or p.last or __m('Offline'))) or '')
     local me=UnitName('player');enable(self.whisper,p and p.online and p.name~=me);enable(self.invite,p and p.online and p.name~=me)
     self:RefreshFields()
 end
@@ -188,11 +189,11 @@ function V:RefreshRaid()
     if not self.root or combat() then return end
     local inRaid=GetNumRaidMembers()>0
     local allowed=inRaid and self.editRaid and D:CanEditRaid() and not D.pendingRaid
-    self.raidTitle:SetText(inRaid and ('Raid / '..#D.raid..' / 40'..(D:CanEditRaid() and '' or ' / View only')) or 'Party / convert to Raid to edit groups')
-    self.editButton:SetText(self.editRaid and 'Edit groups: On' or 'Edit groups: Off');enable(self.editButton,inRaid and D:CanEditRaid())
+    self.raidTitle:SetText(inRaid and (__m('Raid / ')..#D.raid..' / 40'..(D:CanEditRaid() and '' or __m(' / View only'))) or __m('Party / convert to Raid to edit groups'))
+    self.editButton:SetText(self.editRaid and __m('Edit groups: On') or __m('Edit groups: Off'));enable(self.editButton,inRaid and D:CanEditRaid())
     for group=1,8 do
         local members=D.groups and D.groups[group] or {}
-        self.groupLabels[group]:SetText('Group '..group..' / '..#members..'/5')
+        self.groupLabels[group]:SetText(__m('Group ')..group..' / '..#members..'/5')
         for slot=1,5 do
             local button=self.raidSlots[(group-1)*5+slot];local p=members[slot];button.key=p and p.key
             button.name:SetText(p and p.name or '-');button.meta:SetText(p and (p.rank==2 and 'L ' or p.rank==1 and 'A ' or p.role=='MAINTANK' and 'MT ' or p.role=='MAINASSIST' and 'MA ' or '') or '')
@@ -208,12 +209,12 @@ function V:RefreshRaid()
         end
     end
     local p=D.raidByKey[D.selectedRaid]
-    self.raidSelected:SetText(p and (p.name..' / '..className(p)..' / Group '..p.group..(p.online and '' or ' / Offline')) or 'Select a raid member. Drag onto an empty slot to move; onto another member to swap.')
+    self.raidSelected:SetText(p and (p.name..' / '..className(p)..__m(' / Group ')..p.group..(p.online and '' or __m(' / Offline'))) or __m('Select a raid member. Drag onto an empty slot to move; onto another member to swap.'))
     local full=#(D.groups and D.groups[self.target] or {})>=5
     visible(self.groupSelect,inRaid);visible(self.swapSelect,inRaid and full)
     UIDropDownMenu_SetText(self.groupSelect,'Group '..self.target)
     local other=self.swap and D.raidByKey[self.swap];UIDropDownMenu_SetText(self.swapSelect,other and other.name or 'Swap with...')
-    visible(self.move,inRaid);self.move:SetText(full and 'Swap' or 'Move')
+    visible(self.move,inRaid);self.move:SetText(full and __m('Swap') or __m('Move'))
     enable(self.move,allowed and p and p.group~=self.target and (not full or other and other.group==self.target))
     visible(self.convert,not inRaid);enable(self.convert,not inRaid and IsPartyLeader() and GetNumPartyMembers()>0 and UnitLevel('player')>=10 and not (HasLFGRestrictions and HasLFGRestrictions()))
     enable(self.ready,inRaid and D:CanEditRaid())
@@ -302,7 +303,7 @@ events:SetScript('OnUpdate',function(_,elapsed)
     if V.guildDirty then
         D:ReadGuild();V.guildDirty=nil
         if V.root and not D:Permissions().viewOfficer then
-            local field=V.fields.officer;field.loading=true;field.box:SetText('');field.value:SetText('No permission to view Officer Note.');field.loading=nil
+            local field=V.fields.officer;field.loading=true;field.box:SetText('');field.value:SetText(__m('No permission to view Officer Note.'));field.loading=nil
         end
         if V.mode=='guild' then V:GuildRows() end
         if V.logOpen then V:RefreshLog() end
@@ -429,7 +430,7 @@ function V:FieldState(field)
         field.box:ClearFocus();field.box:Hide();field.save:Hide();field.cancel:Hide();field.counter:Hide()
         if field.inputSurface then field.inputSurface:Hide() end
         if field.edit then field.edit:Show();enable(field.edit,false) end
-        field.value:Show();field.value:SetText('No permission to view Officer Note.');return
+        field.value:Show();field.value:SetText(__m('No permission to view Officer Note.'));return
     end
     if draft or field.inline then
         if field.edit then field.edit:Hide() end
@@ -681,7 +682,7 @@ function V:RefreshLog()
     if combat() then self.dirty=true;return end
     local rows=D.guildLog or {};local waiting=D.logRequestedAt and GetTime()-D.logRequestedAt<8
     local timeout=D.logRequestedAt and not waiting
-    self.logStatus:SetText(not D.guildIdentity and 'No guild.' or timeout and 'No server response. Use Refresh.' or waiting and 'Loading Guild Log...' or not D.logReady and 'Use Refresh to load Guild Log.' or #rows==0 and 'No guild events.' or #rows..' guild events')
+    self.logStatus:SetText(not D.guildIdentity and 'No guild.' or timeout and 'No server response. Use Refresh.' or waiting and 'Loading Guild Log...' or not D.logReady and 'Use Refresh to load Guild Log.' or #rows==0 and 'No guild events.' or #rows..__m(' guild events'))
     local first,last=MCR.Pagination:Range(self.logPager,#rows,D.guildIdentity)
     local text={};for i=first,last do local row=rows[i];text[#text+1]=row.message..'\n|cff76b8e7'..row.ago..'|r' end
     local content=table.concat(text,'\n\n')
@@ -819,7 +820,7 @@ function V:Create(host)
         end)
         slot:SetScript('OnEnter',function(button)
             if self.dragKey then self.drop={group=button.group,key=button.key};U:Select(button,true,true) end
-            if button.key then local p=D.raidByKey[button.key];if p then GameTooltip:SetOwner(button,'ANCHOR_RIGHT');GameTooltip:SetText(p.name..' / '..className(p));GameTooltip:AddLine('Group '..p.group..(p.online and '' or ' / Offline'));GameTooltip:Show() end end
+            if button.key then local p=D.raidByKey[button.key];if p then GameTooltip:SetOwner(button,'ANCHOR_RIGHT');GameTooltip:SetText(p.name..' / '..className(p));GameTooltip:AddLine(__m('Group ')..p.group..(p.online and '' or __m(' / Offline')));GameTooltip:Show() end end
         end)
         slot:SetScript('OnLeave',function(button)
             if self.drop and self.drop.group==button.group and self.drop.key==button.key then self.drop=nil end

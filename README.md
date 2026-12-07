@@ -1,17 +1,17 @@
 # CarboniteRevisited-WOTLK
 
-> Documentation for local development candidate `0.4.6-RC3`. The published installer remains `0.4.5-RC2`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.4.6-RC4` (RC prerelease).
 
 
 Carbonite Revisited maps, travel, quests, gathering and guild views.
 
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
-Current version: **0.4.5-RC2** (prerelease).
+Current version: **0.4.6-RC4** (prerelease).
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [CarboniteRevisited-WOTLK-0.4.5-RC2.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.5-RC2/CarboniteRevisited-WOTLK-0.4.5-RC2.zip)
+**Download the installable ZIP:** [CarboniteRevisited-WOTLK-0.4.6-RC4.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.6-RC4/CarboniteRevisited-WOTLK-0.4.6-RC4.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.5-RC2). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
+[Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.6-RC4). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
 <!-- installer-download:end -->
 
 ## Install and update

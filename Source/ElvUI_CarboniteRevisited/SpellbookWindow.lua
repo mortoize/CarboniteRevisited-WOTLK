@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizeCarboniteRevisited
 if not M or M.blocked then return end
 local S,U,E=M.Spellbook,M.UI,M.E
@@ -246,14 +247,14 @@ function W:Effect(row,record)
     visible(row.icon.active,IsSelectedSpell(record.slot,record.book))
     local allowed,active=GetSpellAutocast(record.slot,record.book);visible(row.icon.autocast,allowed)
     if active then row.icon.shine:Show();AutoCastShine_AutoCastStart(row.icon.shine)else AutoCastShine_AutoCastStop(row.icon.shine);row.icon.shine:Hide()end
-    if record.book=='pet'and allowed then row.meta:SetText('Autocast: '..(active and t('On','Be')or t('Off','Ki')))end
+    if record.book=='pet'and allowed then row.meta:SetText(__m('Autocast: ')..(active and t('On','Be')or t('Off','Ki')))end
 end
 function W:Render(preparing)
     local S=self.model or M.Spellbook
     if InCombatLockdown()or not self.root or not preparing and not self.root:IsShown()then return end
     self.rendering=true
     local name=UnitName('player')or '';local class=select(2,UnitClass('player'))or ''
-    self.character:SetText(name..' / '..(LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class]or class)..' / '..UnitLevel('player'))
+    self.character:SetText(name..' / '..(M.DocumentationLocale and M.DocumentationLocale:ClassName(class)or LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class]or class)..' / '..UnitLevel('player'))
     self.searchLabel:SetText(t('Spell name, rank, category or ID','Spell neve, rank, kategória vagy ID'))
     if self.search:GetText()~=S.query then self.search:SetText(S.query)end
     self.scope:SetText(S.scope=='all'and t('Search: all categories','Keresés: minden kategória')or t('Search: selected category','Keresés: kijelölt kategória'))

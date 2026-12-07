@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local G={owner={}}
@@ -253,7 +254,7 @@ function G:Render(guide)
                 or quests and 'No available quests with a mapped giver match this character and continent.\nCompleted, accepted and unmet requirements are excluded.'
                 or folder.MCRResourceKey and 'No locations match the current source and skill filters.\n/mcr gather changes these filters.'
                 or guide.SAC==false and 'No verified destinations on this continent.\nEnable Show On All Continents in the Guide menu.'
-                or 'No verified destinations in this category.')
+                or __m('No verified destinations in this category.'))
             ui.empty:Show()
         end
         if selected then ui.selected:Enable() else ui.selected:Disable() end
@@ -282,7 +283,7 @@ function G:Complete(guide,result)
     end
     if result.state~='active' then
         self:Status(guide,result.message or 'No verified route to this destination.')
-        MCR:Print('Guide: '..guide.MCRGuideStatus)
+        MCR:Print(__m('Guide: ')..guide.MCRGuideStatus)
         if guide.MCRGuideUI then guide.MCRGuideUI.nearest:Enable() end
         return false
     end
@@ -584,7 +585,7 @@ function MCR:OpenGuide(toggle,guide)
     local map=Nx.Map:GeM(1)
     guide=guide or map and map.Gui
     if not self.ready or not guide or not guide.Win1 then
-        self:Print('Guide is not ready. Check the first Lua error.');return false
+        self:Print(__m('Guide is not ready. Check the first Lua error.'));return false
     end
     local show=not (toggle and guide.Win1:IsShown())
     if show then guide:Upd() end

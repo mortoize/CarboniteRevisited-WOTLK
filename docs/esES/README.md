@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — Español (España)
 
-> Documentación de la versión de desarrollo local `0.4.6-RC3`. El instalador publicado sigue siendo `0.4.5-RC2`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `0.4.6-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Spellbook — 0.4.0-beta30: reemplazo completo](chapter-1.md)

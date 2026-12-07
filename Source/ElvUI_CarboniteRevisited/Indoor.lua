@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 -- Local walkable corridors from pinned AzerothCore v20 navigation geometry.
 -- Only the active destination is decoded. No game movement or input is automated.
 local MCR=MortoizeCarboniteRevisited
@@ -172,7 +173,7 @@ function I:Next(map,target)
         if z=='floor' then
             state.active=true;state.uncertain=true;state.arrived=false
             if not state.warned then
-                MCR:Print('Several walkable floors overlap here. Start the route on the street outside the building.')
+                MCR:Print(__m('Several walkable floors overlap here. Start the route on the street outside the building.'))
                 state.warned=true
             end
             return nil,true
@@ -182,7 +183,7 @@ function I:Next(map,target)
         if state.poly then
             state.active=true;state.unavailable=true;state.arrived=false
             if not state.warned then
-                MCR:Print('No connected walkable passage from this position to '..r.name..'.')
+                MCR:Print(__m('No connected walkable passage from this position to ')..r.name..'.')
                 state.warned=true
             end
             return nil,true
@@ -195,7 +196,7 @@ function I:Next(map,target)
         state.arrived=false
         state.unavailable=true
         if not state.warned then
-            MCR:Print('No connected walkable passage from this position to '..r.name..'.')
+            MCR:Print(__m('No connected walkable passage from this position to ')..r.name..'.')
             state.warned=true
         end
         return nil,true

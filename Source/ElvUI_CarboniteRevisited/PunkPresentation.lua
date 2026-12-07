@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local P=MCR.Punks
@@ -127,13 +128,13 @@ Nx.Soc.PHUD.Cre=function(self) previousCreate(self);P:ApplyHUDLayout() end
 local previousOptions=MCR.PunkOptions
 function MCR:PunkOptions()
     local options=previousOptions(self)
-    options.args.showHUD={type="toggle",name="Show detection window",order=2.6,
+    options.args.showHUD={type="toggle",name=function() return __m("Show detection window") end,order=2.6,
         get=function() return P:Settings().hudEnabled end,set=function(_,v) P:Settings().hudEnabled=v;P.hudDirty=true end}
-    options.args.lockHUD={type="toggle",name="Lock window",order=2.7,
+    options.args.lockHUD={type="toggle",name=function() return __m("Lock window") end,order=2.7,
         disabled=function() return combat() end,
         get=function() return Nx.Soc.PHUD.Win1 and Nx.Soc.PHUD.Win1:IsL() end,
         set=function(_,v) if not combat() and Nx.Soc.PHUD.Win1 then Nx.Soc.PHUD.Win1:Loc1(v) end end}
-    options.args.rows={type="range",name="Visible rows",order=3.1,min=1,max=30,step=1,
+    options.args.rows={type="range",name=function() return __m("Visible rows") end,order=3.1,min=1,max=30,step=1,
         get=function() return Nx:GGO().PunkTWinMaxButs or 5 end,
         set=function(_,v) Nx:GGO().PunkTWinMaxButs=v;P:ApplyHUDLayout() end}
     for _,field in ipairs({{"hudWidth","Window width",100,400},{"hudRowHeight","Row height",12,28}}) do
@@ -141,7 +142,7 @@ function MCR:PunkOptions()
         options.args[key]={type="range",name=label,order=3.2+(key=="hudRowHeight" and .1 or 0),min=lower,max=upper,step=1,
             get=function() return P:Settings()[key] end,set=function(_,v) P:Settings()[key]=v;P:ApplyHUDLayout() end}
     end
-    options.args.sortInfo={type="description",order=3.5,name="Nearest available range bracket first, then name (ABC), then first detection time. Unknown distances are last. Class resolves from observed GUIDs without clicks or inspection. Layout changes apply outside combat without reload."}
+    options.args.sortInfo={type="description",order=3.5,name=function() return __m("Nearest available range bracket first, then name (ABC), then first detection time. Unknown distances are last. Class resolves from observed GUIDs without clicks or inspection. Layout changes apply outside combat without reload.") end}
     return options
 end
 

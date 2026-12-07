@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizeCarboniteRevisited
 if not M or M.blocked then return end
 local S=M.Spellbook
@@ -54,25 +55,25 @@ function M:SpellbookOptions()
         args.sectionBorder={type='description',name=' ',order=0,width='full',dialogControl='MCRSpellbookSection'}
         return {type='group',name='|cffd7b56d'..name..'|r',order=order,inline=true,args=args}
     end
-    return {type='group',name='Spellbook',order=57,childGroups='tree',disabled=function()return InCombatLockdown()end,args={
+    return {type='group',name=function() return __m('Spellbook') end,order=57,childGroups='tree',disabled=function()return InCombatLockdown()end,args={
         general=group('Általános / General',1,{
-            open={type='execute',order=2,name='Megnyitás / Open',func=function()S:Open('spell')end},
-            language={type='select',order=4,name='Felület nyelve / Interface language',values={hu='Magyar',en='English'},sorting={'hu','en'},get=function()return S:Settings().language or 'hu'end,set=function(_,v)set('language',v)end},
-            combat={type='description',order=5,width='full',name='A saját Spellbook harcban is nyitható/zárható és Pet könyvre váltható. A rögzített oldal ikonjai használhatók; keresés, szűrés, lapozás és átméretezés harc után folytatható. / The replacement opens, closes and switches to the Pet book in combat. Prepared page icons remain usable; search/filter/paging/resize resume outside combat.'},
+            open={type='execute',order=2,name=function() return __m('Megnyitás / Open') end,func=function()S:Open('spell')end},
+            language={type='select',order=4,name=function() return __m('Felület nyelve / Interface language') end,values={hu='Magyar',en='English'},sorting={'hu','en'},get=function()return S:Settings().language or 'hu'end,set=function(_,v)set('language',v)end},
+            combat={type='description',order=5,width='full',name=function() return __m('A saját Spellbook harcban is nyitható/zárható és Pet könyvre váltható. A rögzített oldal ikonjai használhatók; keresés, szűrés, lapozás és átméretezés harc után folytatható. / The replacement opens, closes and switches to the Pet book in combat. Prepared page icons remain usable; search/filter/paging/resize resume outside combat.') end},
         }),
         appearance=group('Megjelenés / Appearance',2,{
-            compact={type='toggle',order=1,name='Kompakt, egyoszlopos lista / Compact single column',get=function()return S:Settings().compact==true end,set=function(_,v)S:Settings().width=nil;S:Settings().height=nil;set('compact',v)end},
-            mover={type='execute',order=2,name='ElvUI mozgatók / ElvUI movers',func=function()M.SpellbookWindow:Create();M.E:ToggleMovers(true,'GENERAL')end},
-            reset={type='execute',order=3,name='Alapméret / Default size',func=function()S:Settings().width=nil;S:Settings().height=nil;local W=M.SpellbookWindow;if W.root then W:Layout();S:Refresh()end end},
-            theme={type='description',order=4,name='A profil saját ElvUI fontjait, médiáját és vezérlőit használja; arany szakaszok, kék kijelölés/fókusz, natív villogó kurzor. A fejléc húzható, a jobb alsó sarok méretezhető. / Uses profile fonts/media and native ElvUI controls, gold sections, blue selection/focus and the native caret. Drag the header or resize the lower right corner.'},
+            compact={type='toggle',order=1,name=function() return __m('Kompakt, egyoszlopos lista / Compact single column') end,get=function()return S:Settings().compact==true end,set=function(_,v)S:Settings().width=nil;S:Settings().height=nil;set('compact',v)end},
+            mover={type='execute',order=2,name=function() return __m('ElvUI mozgatók / ElvUI movers') end,func=function()M.SpellbookWindow:Create();M.E:ToggleMovers(true,'GENERAL')end},
+            reset={type='execute',order=3,name=function() return __m('Alapméret / Default size') end,func=function()S:Settings().width=nil;S:Settings().height=nil;local W=M.SpellbookWindow;if W.root then W:Layout();S:Refresh()end end},
+            theme={type='description',order=4,name=function() return __m('A profil saját ElvUI fontjait, médiáját és vezérlőit használja; arany szakaszok, kék kijelölés/fókusz, natív villogó kurzor. A fejléc húzható, a jobb alsó sarok méretezhető. / Uses profile fonts/media and native ElvUI controls, gold sections, blue selection/focus and the native caret. Drag the header or resize the lower right corner.') end},
         }),
         search=group('Keresés és listák / Search and lists',3,{
-            remember={type='toggle',order=1,name='Kereső megjegyzése karakterenként / Remember search per character',get=function()return S:Settings().rememberSearch~=false end,set=function(_,v)set('rememberSearch',v)end},
-            scope={type='select',order=2,name='Alap keresési hatókör / Default search scope',values={all='Minden kategória / All categories',category='Kijelölt kategória / Selected category'},get=function()return S:Settings().scope or 'all'end,set=function(_,v)set('scope',v)end},
-            sort={type='select',order=3,name='Alap rendezés / Default order',values={native='Gyári / Native',name='Név / Name'},get=function()return S:Settings().sort or 'native'end,set=function(_,v)set('sort',v)end},
-            rules={type='description',order=4,name='12 bejegyzés oldalanként. A keresés/rendezés/szűrés a teljes találathalmazon fut. Az Összes rank a gyári ShowAllSpellRanks beállítást követi. / 12 entries per page; search/sort/filter operate on all results. All ranks follows the native ShowAllSpellRanks preference.'},
+            remember={type='toggle',order=1,name=function() return __m('Kereső megjegyzése karakterenként / Remember search per character') end,get=function()return S:Settings().rememberSearch~=false end,set=function(_,v)set('rememberSearch',v)end},
+            scope={type='select',order=2,name=function() return __m('Alap keresési hatókör / Default search scope') end,values={all='Minden kategória / All categories',category='Kijelölt kategória / Selected category'},get=function()return S:Settings().scope or 'all'end,set=function(_,v)set('scope',v)end},
+            sort={type='select',order=3,name=function() return __m('Alap rendezés / Default order') end,values={native='Gyári / Native',name='Név / Name'},get=function()return S:Settings().sort or 'native'end,set=function(_,v)set('sort',v)end},
+            rules={type='description',order=4,name=function() return __m('12 bejegyzés oldalanként. A keresés/rendezés/szűrés a teljes találathalmazon fut. Az Összes rank a gyári ShowAllSpellRanks beállítást követi. / 12 entries per page; search/sort/filter operate on all results. All ranks follows the native ShowAllSpellRanks preference.') end},
         }),
-        help={type='execute',order=4,name='Súgó / Help',func=function()M:OpenHelp('spellbookSearch')end},
+        help={type='execute',order=4,name=function() return __m('Súgó / Help') end,func=function()M:OpenHelp('spellbookSearch')end},
     }}
 end
 function M:SpellbookHelpTopics()

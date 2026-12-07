@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local U,E=MCR.UI,MCR.E
@@ -11,16 +12,16 @@ function G:Refresh()
     local last=graph.Val and graph.Val.Nex and graph.Val[-(graph.Val.Nex-1)] or 0
     local duration=math.max(.001,C.InC and GetTime()-(C.TiS or GetTime()) or self.lastDamage or last or 0)
     local total=C.HiT or 0
-    self.summary:SetText(string.format('Total %.0f  |  DPS %.1f\nPeak hit %.0f  |  Time %.1fs',total,total/duration,self.damageCount>0 and C.HiP or 0,duration))
+    self.summary:SetText(string.format(__m('Total %.0f  |  DPS %.1f\nPeak hit %.0f  |  Time %.1fs'),total,total/duration,self.damageCount>0 and C.HiP or 0,duration))
     self.status:SetText(self.damageCount==0 and 'Waiting for damage (player + pet).'
         or C.InC and 'Recording player + pet. Hover for details.'
-        or 'Last combat. Slider: time scale.')
-    self.empty:SetText('No damage recorded\nDeal damage to start the graph.')
+        or __m('Last combat. Slider: time scale.'))
+    self.empty:SetText(__m('No damage recorded\nDeal damage to start the graph.'))
     if self.damageCount==0 then self.empty:Show() else self.empty:Hide() end
-    self.peak:SetText(string.format('%.0f',graph.Pea or 1));self.zero:SetText('0')
+    self.peak:SetText(string.format(__m('%.0f'),graph.Pea or 1));self.zero:SetText('0')
     local start=graph.mcrViewStart or 0
-    self.from:SetText(string.format('%.0fs',start))
-    self.to:SetText(string.format('%.0fs',start+math.max(1,graph.Wid-2)/math.max(.1,graph.ScX1)))
+    self.from:SetText(string.format(__m('%.0fs'),start))
+    self.to:SetText(string.format(__m('%.0fs'),start+math.max(1,graph.Wid-2)/math.max(.1,graph.ScX1)))
 end
 
 function G:Attach()

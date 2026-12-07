@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — Français
 
-> Documentation de la version de développement locale `0.4.6-RC3`. Le programme publié reste `0.4.5-RC2` ; les nouvelles fonctions de langue et d’aide décrites ici ne sont pas encore incluses dans ce téléchargement.
+> Documentation de la version `0.4.6-RC4` (préversion RC).
 
 - [Installation et mises à jour](installation.md)
 - [Livre d'orfèvre — 0,4.0-beta30: remplacement complet](chapter-1.md)

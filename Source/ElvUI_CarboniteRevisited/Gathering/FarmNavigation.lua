@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local M = MortoizeCarboniteRevisited
 local atlas = M.FarmAtlas
 if not atlas then return end
@@ -360,7 +361,7 @@ end
 function nav:FarmCommand(message)
     local arg,mode=message:match('^%s*%S+%s+(%S+)%s*(%S*)%s*$')
     if arg=='stop' then self:Stop(atlas);return end
-    if not tonumber(arg) then M:Print('Usage: /mcr farm <itemID> [nearest|schools]');return end
+    if not tonumber(arg) then M:Print(__m('Usage: /mcr farm <itemID> [nearest|schools]'));return end
     local result=self:Farm(arg,{owner=atlas,fishingMode=mode~='' and mode or nil})
     if result.state=='failed' then
         M:Print(result.message)

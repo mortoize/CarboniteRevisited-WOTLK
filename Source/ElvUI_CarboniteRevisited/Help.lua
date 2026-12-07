@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local topics={
@@ -114,7 +115,7 @@ function MCR:HelpOptions()
     local function chapter(id,order,isParent)
         local function current() return byId[isParent and MCR:HelpTopic() or id] end
         local args={
-            language={type='select',order=1,name='Nyelv / Language',width='normal',values={hu='Magyar',en='English'},sorting={'hu','en'},get=language,
+            language={type='select',order=1,name=function() return __m('Nyelv / Language') end,width='normal',values={hu='Magyar',en='English'},sorting={'hu','en'},get=language,
                 set=function(_,value) MCR:Settings().helpLanguage=value;select() end},
             search={type='input',order=2,width='double',name=function() return language()=='hu' and 'Keresés a súgóban' or 'Search help' end,
                 get=function() return reader.query end,set=function(_,value) reader.query=tostring(value or ''):sub(1,200);select() end},
@@ -139,6 +140,6 @@ function MCR:HelpOptions()
     groups.noResults=chapter('noResults',999)
     -- The native AceConfig parent is a real reader page, not an empty tree node.
     for key,option in pairs(chapter(topics[1].id,0,true).args) do groups['reader_'..key]=option end
-    return {type='group',name='Súgó / Help',childGroups='tree',order=98,args=groups}
+    return {type='group',name=function() return __m('Súgó / Help') end,childGroups='tree',order=98,args=groups}
 end
 MCR.helpTopics=topics

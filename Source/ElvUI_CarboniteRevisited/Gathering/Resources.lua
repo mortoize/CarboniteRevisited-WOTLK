@@ -1,3 +1,4 @@
+local function __m(value)local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizeCarboniteRevisited
 if not M or M.blocked then return end
 local A,G=M.FarmAtlas,M.Gathering
@@ -36,7 +37,7 @@ function R:Catalog()
     for id,area in pairs(A.fishingAreas or {}) do
         local row=spec('W',area[1],1);row.farm[id]=row.farm[id] or {id,1,''};self.byFarm.W[id]=row
     end
-    local ever=spec('T','Everfrost Chip',0);ever.legacy.Everfrost=true
+    local ever=spec('T',__m('Everfrost Chip'),0);ever.legacy.Everfrost=true
     return self.catalog
 end
 function R:Match(kind,key,id,farm)

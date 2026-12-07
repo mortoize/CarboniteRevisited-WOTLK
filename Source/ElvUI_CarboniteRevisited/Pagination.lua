@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local P={lists=setmetatable({},{__mode='k'}),sizes={10,25,50,100}}
@@ -48,7 +49,7 @@ function P:Controls(parent,change)
     end)
     local function layout()
         local width=frame:GetWidth();local button=width<220 and 22 or 38
-        state.previous:SetText(width<220 and '<' or 'Prev');state.next:SetText(width<220 and '>' or 'Next')
+        state.previous:SetText(width<220 and '<' or __m('Prev'));state.next:SetText(width<220 and '>' or __m('Next'))
         local function place(f,x,w) f:ClearAllPoints();f:SetPoint('TOPLEFT',frame,'TOPLEFT',x,-2);f:SetWidth(w);f:SetHeight(24) end
         place(state.previous,0,button);place(state.next,button+3,button)
         place(state.sizeButton,math.max(button*2+6,width-30),30)
@@ -77,7 +78,7 @@ function P:RefreshControls(state)
     state.frame:Show()
     if state.filter then
         local query=MCR.ListQuery and MCR.ListQuery.states[state.list or state.owner]
-        state.filter:SetText(query and MCR.ListQuery:Count(query)>0 and ('F:'..MCR.ListQuery:Count(query)) or 'Filter')
+        state.filter:SetText(query and MCR.ListQuery:Count(query)>0 and (__m('F:')..MCR.ListQuery:Count(query)) or __m('Filter'))
     end
 end
 function P:Attach(list,force)
@@ -188,10 +189,10 @@ function Nx.Lis:CoS2(...)
     return sort(self,...)
 end
 function MCR:ListOptions()
-    return {type='group',name='Lists and paging',order=4,args={
-        size={type='select',name='Rows per page',order=1,values={[10]='10',[25]='25',[50]='50',[100]='100'},
+    return {type='group',name=function() return __m('Lists and paging') end,order=4,args={
+        size={type='select',name=function() return __m('Rows per page') end,order=1,values={[10]='10',[25]='25',[50]='50',[100]='100'},
             get=function()return P:Size()end,set=function(_,value)P:SetSize(value)end},
-        help={type='description',order=2,name='Prev / Next pages apply to browsing lists. The number button cycles page size. Filter opens context-specific column controls. Headings cycle ascending / descending / source order; right-click opens filters, Shift-drag resizes columns. Queries cover every page; Navigate nearest searches all filtered results. Quest watch and Info HUD stay compact.'}}}
+        help={type='description',order=2,name=function() return __m('Prev / Next pages apply to browsing lists. The number button cycles page size. Filter opens context-specific column controls. Headings cycle ascending / descending / source order; right-click opens filters, Shift-drag resizes columns. Queries cover every page; Navigate nearest searches all filtered results. Quest watch and Info HUD stay compact.') end}}}
 end
 local events=CreateFrame('Frame');events:RegisterEvent('PLAYER_REGEN_ENABLED')
 events:SetScript('OnEvent',function()

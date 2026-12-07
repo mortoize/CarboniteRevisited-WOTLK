@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 -- WoW 3.3.5a. Carbonite map IDs and world coordinates throughout.
 local MCR = MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
@@ -415,7 +416,7 @@ local issueText={
 
 local function routeIssue(map,target,reason)
     if map.MCRUnavailableTarget~=target or map.MCRLastIssue~=reason then
-        MCR:Print(issueText[reason] or ("No known route to "..(target.TaN1 or "target").." from this map."))
+        MCR:Print(issueText[reason] or (__m("No known route to ")..(target.TaN1 or __m("target"))..__m(" from this map.")))
     end
     map.MCRUnavailableTarget,map.MCRLastIssue=target,reason
     map.MCRRouteIssue=reason
@@ -441,7 +442,7 @@ function Map:CaT1()
         for i,t in ipairs(self.Tar) do
             local there=Map.MWI[t.MaI]
             if self.RMI~=t.MaI and here and there and (here.L1I or there.L1I or differentFloors(self.RMI,t.MaI)) then
-                if i==1 then routeIssue(self,target,"routing_disabled") end
+                if i==1 then routeIssue(self,target,__m("routing_disabled")) end
                 break
             end
             self.Tra1[i]=t
@@ -460,7 +461,7 @@ function Map:CaT1()
     end
     local actions,goal=Travel:Plan(self.RMI,self.PlX,self.PlY,target.MaI,target.TMX,target.TMY)
     if not actions then
-        routeIssue(self,target,goal or "unreachable")
+        routeIssue(self,target,goal or __m("unreachable"))
         return
     end
     self.MCRUnavailableTarget=nil
@@ -500,7 +501,7 @@ function Map:UpT1()
         local inside=MCR.Areas:AtTarget(self,target)
         if inside~=target.MCRFarmArrived then
             target.MCRFarmArrived=inside;self.UTD1=0
-            if inside then MCR:Print("Arrived at farm area: "..(target.TaN1 or "")) end
+            if inside then MCR:Print(__m("Arrived at farm area: ")..(target.TaN1 or "")) end
         end
     end
     if self.MCRTravelMap~=self.RMI or self.MCRTravelTaxi~=taxi or self.MCRTravelIssue~=self.MCRPositionIssue
@@ -525,23 +526,23 @@ end
 function Travel:PrintRoute()
     local map=Map:GeM(1)
     local target=map and map.Tar and map.Tar[1]
-    if not target then MCR:Print("Set a Carbonite destination first."); return end
-    if not Nx.Tra.GOp or not Nx.Tra.GOp.MapRouteUse then MCR:Print("Travel routing is disabled in Map options."); return end
-    if UnitOnTaxi("player") then MCR:Print("Flight in progress. The route updates after landing."); return end
+    if not target then MCR:Print(__m("Set a Carbonite destination first.")); return end
+    if not Nx.Tra.GOp or not Nx.Tra.GOp.MapRouteUse then MCR:Print(__m("Travel routing is disabled in Map options.")); return end
+    if UnitOnTaxi("player") then MCR:Print(__m("Flight in progress. The route updates after landing.")); return end
     if map.MCRPositionIssue then MCR:Print(issueText[map.MCRPositionIssue]); return end
-    if not map.MCRPositionReady then MCR:Print("Waiting for player position."); return end
+    if not map.MCRPositionReady then MCR:Print(__m("Waiting for player position.")); return end
     map:CaT1()
     if map.MCRIndoor and map.MCRIndoor.active then
         MCR:Print(map.MCRIndoor.uncertain and 'Indoor floor is not identified.'
             or map.MCRIndoor.unavailable and 'No connected walkable passage from this position.'
-            or ('Follow building passages to '..map.MCRIndoor.record.name))
+            or (__m('Follow building passages to ')..map.MCRIndoor.record.name))
     end
     local trip=map.MCRTrip
     if not trip and map.MCRRouteIssue and issueText[map.MCRRouteIssue] then MCR:Print(issueText[map.MCRRouteIssue]);return end
-    if not trip then MCR:Print("No known connection from this map."); return end
+    if not trip then MCR:Print(__m("No known connection from this map.")); return end
     for i,e in ipairs(trip) do
         local x,y=Map:GZP(e.a.map,e.a.x,e.a.y)
-        MCR:Print(format("%d. %s (%s %.1f, %.1f)",i,e.label,Map:ITN(e.a.map),x,y))
+        MCR:Print(format(__m("%d. %s (%s %.1f, %.1f)"),i,e.label,Map:ITN(e.a.map),x,y))
     end
-    MCR:Print("Destination: "..(target.TaN1 or Map:ITN(target.MaI)))
+    MCR:Print(__m("Destination: ")..(target.TaN1 or Map:ITN(target.MaI)))
 end

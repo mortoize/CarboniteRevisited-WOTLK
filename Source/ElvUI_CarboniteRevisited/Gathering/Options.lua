@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local categories={
@@ -36,22 +37,22 @@ function MCR:GatherOptions()
             set=function(_,value) set(key,value) end}
     end
     local args={
-        display={type="header",order=1,name="Map display"},
-        mode={type="select",order=2,name="Resources to show",width="double",
+        display={type="header",order=1,name=function() return __m("Map display") end},
+        mode={type="select",order=2,name=function() return __m("Resources to show") end,width="double",
             values={professions="My professions",all="All resources",custom="Choose categories"},
             get=function() return self:GatherSettings().mode end,
             set=function(_,value) set("mode",value) end},
-        filters={type="header",order=3,name="Sources and filters"},
-        builtin=toggle("builtin",4,"Built-in locations","Include Carbonite reference locations on the map."),
-        observedOnly=toggle("observedOnly",5,"My observations only","Show gathering locations you have personally confirmed on this realm."),
-        skillFilter=toggle("skillFilter",6,"Within my skill level","Show locations within your current gathering skill. For Skinning, use the highest creature level at that spawn."),
-        allCreatures=toggle("allCreatures",7,"Every creature spawn","Show individual Skinning and material-drop spawns in addition to possible spawn areas. Separate camps remain separate; areas do not guarantee a live spawn."),
-        fishingMode={type="select",order=8,width="full",name="Horgászcél / Fishing destination",
+        filters={type="header",order=3,name=function() return __m("Sources and filters") end},
+        builtin=toggle("builtin",4,__m("Built-in locations"),__m("Include Carbonite reference locations on the map.")),
+        observedOnly=toggle("observedOnly",5,__m("My observations only"),__m("Show gathering locations you have personally confirmed on this realm.")),
+        skillFilter=toggle("skillFilter",6,__m("Within my skill level"),__m("Show locations within your current gathering skill. For Skinning, use the highest creature level at that spawn.")),
+        allCreatures=toggle("allCreatures",7,__m("Every creature spawn"),__m("Show individual Skinning and material-drop spawns in addition to possible spawn areas. Separate camps remain separate; areas do not guarantee a live spawn.")),
+        fishingMode={type="select",order=8,width="full",name=function() return __m("Horgászcél / Fishing destination") end,
             values={nearest="Legközelebbi horgászhely / Nearest fishing spot",schools="Csak halraj / Schools only"},
-            desc="/mcr farm <itemID> [nearest|schools]",
+            desc=function() return __m("/mcr farm <itemID> [nearest|schools]") end,
             get=function() return self:GatherSettings().fishingMode end,
             set=function(_,value) self:GatherSettings().fishingMode=value end},
-        kinds={type="header",order=9,name="Resource categories"},
+        kinds={type="header",order=9,name=function() return __m("Resource categories") end},
     }
     for i,entry in ipairs(categories) do
         local kind=entry[1]
@@ -60,8 +61,8 @@ function MCR:GatherOptions()
         option.get=function() return self.Gathering:Enabled(kind,self:GatherSettings()) and true or false end
         args["show"..kind]=option
     end
-    args.guide={type="description",order=25,width="full",name="Choose categories to edit these switches. Fishing waters include mapped shorelines. Material drops mark creatures that drop crafting supplies. Herbs and ore selected individually in the Carbonite Guide can also appear."}
-    return {type="group",name="Gathering",order=3,args=args}
+    args.guide={type="description",order=25,width="full",name=function() return __m("Choose categories to edit these switches. Fishing waters include mapped shorelines. Material drops mark creatures that drop crafting supplies. Herbs and ore selected individually in the Carbonite Guide can also appear.") end}
+    return {type="group",name=function() return __m("Gathering") end,order=3,args=args}
 end
 
 -- The Guide and ElvUI edit the same profile switches. Native Herb and Ore

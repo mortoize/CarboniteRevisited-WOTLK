@@ -1,6 +1,6 @@
 # CarboniteRevisited-WOTLK
 
-> A helyi `0.4.6-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.4.5-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.4.6-RC4` verzió dokumentációja (RC előkiadás).
 
 Carbonite Revisited maps, travel, quests, gathering and guild views.
 

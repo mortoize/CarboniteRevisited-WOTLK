@@ -1,3 +1,4 @@
+local function __m(value)local L=_G.ElvUI_CarboniteRevisited_DocumentationLocale;return L and L:Source(value)or value end
 -- Private compatibility engine; retained from the supplied Carbonite 3.34c9.
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
@@ -4802,9 +4803,9 @@ end
 if lch then
 local win=self.Win1
 if loD then
-win:SeT("|cffff2020Team:")
+win:SeT(__m("|cffff2020Team:"))
 else
-win:SeT("Team:")
+win:SeT(__m("Team:"))
 end
 end
 end
@@ -8634,7 +8635,7 @@ local taI1=soc.TaS1
 win:SeT("")
 lis:Emp()
 if taI1==1 then
-lis:CSN(1,"Person")
+lis:CSN(1,__m("Person"))
 local dat={}
 local f2p={}
 local fCo={}
@@ -8719,7 +8720,7 @@ end
 lis:ItS(6,s)
 end
 elseif taI1==2 then
-lis:CSN(1,"Status")
+lis:CSN(1,__m("Status"))
 local pun=soc.Pun
 local puA=soc.PuA
 local tm=GetTime()
@@ -10288,7 +10289,7 @@ self:UpI2(format("  %s - ",slo),nam,1,0,0,lin,true)
 end
 end
 else
-lis:CSN(3,"All Items")
+lis:CSN(3,__m("All Items"))
 end
 for cn=cn1,cn2 do
 local rc=Nx.ReC1[cn]
@@ -10563,7 +10564,7 @@ lis:SMS(124,1)
 lis.Frm:EnableMouse(false)
 end
 lis:CoA("",1,14)
-lis:CoA("Name",2,fiS2 and 900 or 20)
+lis:CoA(__m("Name"),2,fiS2 and 900 or 20)
 win:Att(lis.Frm,0,1,0,1)
 local qli1=Nx.Que.Lis
 local men=Nx.Men:Cre(lis.Frm)
@@ -10783,11 +10784,11 @@ local lis=Nx.Lis:Cre("Social",2,-2,100,12*3,win.Frm)
 self.Lis=lis
 lis:SeU(self,self.OLE)
 lis:CoA("",1,80)
-lis:CoA("Character",2,110)
-lis:CoA("Lvl",3,20)
-lis:CoA("Class",4,65)
-lis:CoA("Zone",5,150)
-lis:CoA("Note",6,500)
+lis:CoA(__m("Character"),2,110)
+lis:CoA(__m("Lvl"),3,20)
+lis:CoA(__m("Class"),4,65)
+lis:CoA(__m("Zone"),5,150)
+lis:CoA(__m("Note"),6,500)
 win:Att(lis.Frm,0,1,0,-tbH)
 local ff=FriendsFrame
 self.FriendsFrame=ff
@@ -11217,18 +11218,18 @@ win.Frm:SetToplevel(true)
 win:Show(false)
 tinsert(UISpecialFrames,win.Frm:GetName())
 local bw,bh=win:GBS()
-local but1=Nx.But:Cre(win.Frm,"Txt64B","Record",nil,bw+1,-bh,"TOPLEFT",44,20,self.B_OR,self)
+local but1=Nx.But:Cre(win.Frm,"Txt64B",__m("Record"),nil,bw+1,-bh,"TOPLEFT",44,20,self.B_OR,self)
 self.ReB1=but1
-local but1=Nx.But:Cre(win.Frm,"Txt64","Up",nil,bw+48,-bh,"TOPLEFT",40,20,self.B_OU,self)
-local but1=Nx.But:Cre(but1.Frm,"Txt64","Down",nil,42,0,"TOPLEFT",40,20,self.B_OD,self)
-Nx.But:Cre(but1.Frm,"Txt64","Delete Item",nil,54,0,"TOPLEFT",72,20,self.B_OID,self)
+local but1=Nx.But:Cre(win.Frm,"Txt64",__m("Up"),nil,bw+48,-bh,"TOPLEFT",40,20,self.B_OU,self)
+local but1=Nx.But:Cre(but1.Frm,"Txt64",__m("Down"),nil,42,0,"TOPLEFT",40,20,self.B_OD,self)
+Nx.But:Cre(but1.Frm,"Txt64",__m("Delete Item"),nil,54,0,"TOPLEFT",72,20,self.B_OID,self)
 Nx.Lis:SCF1("FontM",16)
 local lis=Nx.Lis:Cre("FavF",0,0,1,1,win.Frm)
 self.Lis=lis
 lis:SeU(self,self.OLE)
 lis:SLH(4)
 lis:CoA("",1,20)
-lis:CoA("Name",2,900)
+lis:CoA(__m("Name"),2,900)
 win:Att(lis.Frm,0,.3,0,1)
 Nx.Lis:SCF1("FontM",16)
 local lis=Nx.Lis:Cre("FavI",0,0,1,1,win.Frm)
@@ -11236,9 +11237,9 @@ self.ItL=lis
 lis:SeU(self,self.OILE)
 lis:SLH(2)
 lis:CoA("",1,17)
-lis:CoA("Type",2,90)
-lis:CoA("Value",3,250)
-lis:CoA("Location",4,900)
+lis:CoA(__m("Type"),2,90)
+lis:CoA(__m("Value"),3,250)
+lis:CoA(__m("Location"),4,900)
 win:Att(lis.Frm,.3,1,0,1)
 self:CrM()
 self:Upd()
@@ -12014,10 +12015,10 @@ win:CrB(true)
 win:ILD(nil,-.75,-.6,-.25,-.1)
 local lis=Nx.Lis:Cre("Events",2,-2,100,12*3,win.Frm)
 self.Lis=lis
-lis:CoA("Time",1,70)
-lis:CoA("Event",2,140)
+lis:CoA(__m("Time"),1,70)
+lis:CoA(__m("Event"),2,140)
 lis:CoA("#",3,30,"CENTER")
-lis:CoA("Position",4,500)
+lis:CoA(__m("Position"),4,500)
 win:Att(lis.Frm,0,1,0,1)
 UEv:UpA()
 end
@@ -13550,9 +13551,9 @@ fst:SetPoint("TOPLEFT",0,0)
 f.NSS=self.OSS
 scf:SetScrollChild(f)
 self:SetText(1)
-local but2=Nx.But:Cre(f,"Txt64","Accept",nil,x,0,"TOPLEFT",64,20,self.OBA,self)
+local but2=Nx.But:Cre(f,"Txt64",__m("Accept"),nil,x,0,"TOPLEFT",64,20,self.OBA,self)
 but2.Frm:SetPoint("TOPLEFT",self.FSt,"BOTTOMLEFT",10,0)
-local but3=Nx.But:Cre(f,"Txt64","Decline",nil,x,0,"TOPLEFT",64,20,self.OBD,self)
+local but3=Nx.But:Cre(f,"Txt64",__m("Decline"),nil,x,0,"TOPLEFT",64,20,self.OBD,self)
 but3.Frm:SetPoint("TOPLEFT",but2.Frm,"TOPRIGHT",10,0)
 win:Att(scf,0,1,0,1)
 self.Sli=Nx.Sli:Cre(scf,"V",10,0)
@@ -13666,7 +13667,7 @@ win:ILD(nil,-.15,-.2,-.63,-.5)
 win.Frm:SetToplevel(true)
 win:Show(false)
 tinsert(UISpecialFrames,win.Frm:GetName())
-local but1=Nx.But:Cre(win.Frm,"Txt64","Back",nil,0,0,"TOPLEFT",100,24,self.B_OB,g)
+local but1=Nx.But:Cre(win.Frm,"Txt64",__m("Back"),nil,0,0,"TOPLEFT",100,24,self.B_OB,g)
 win:Att(but1.Frm,1.01,1.01+44,-10020,-10001)
 Nx.Lis:SCF1("FontM",28)
 local lis=Nx.Lis:Cre(false,0,0,1,1,win.Frm)
@@ -13683,10 +13684,10 @@ g.Li2=lis
 lis:SeU(g,g.OL2E)
 lis:SLH(16,11)
 lis:CoA("",1,35)
-lis:CoA("Name",2,220)
-lis:CoA("Info",3,60)
-lis:CoA("Info2",4,100)
-lis:CoA("Info3",5,300)
+lis:CoA(__m("Name"),2,220)
+lis:CoA(__m("Info"),3,60)
+lis:CoA(__m("Info2"),4,100)
+lis:CoA(__m("Info3"),5,300)
 win:Att(lis.Frm,.33,1,18,1)
 g.EdB=Nx.EdB:Cre(win.Frm,g,g.OEB,30)
 win:Att(g.EdB.Frm,.33,1,0,18)
@@ -14533,16 +14534,16 @@ local mmo=gop["MapMMButOwn"]
 local tip=GameTooltip
 tip:SetOwner(this,"ANCHOR_LEFT")
 tip:SetText(NXTITLEFULL .. " " .. Nx.VERSION.."c"..Nx.VERCOMMUNITY)
-tip:AddLine("carboniteaddon.com",.6,.6,1,1)
-tip:AddLine("Left click toggle Map",1,1,1,1)
+tip:AddLine(__m("carboniteaddon.com"),.6,.6,1,1)
+tip:AddLine(__m("Left click toggle Map"),1,1,1,1)
 if mmo then
-tip:AddLine("Shift left click toggle minimize",1,1,1,1)
+tip:AddLine(__m("Shift left click toggle minimize"),1,1,1,1)
 end
-tip:AddLine("Alt left click toggle Watch List",1,1,1,1)
-tip:AddLine("Middle click toggle Guide",1,1,1,1)
-tip:AddLine("Right click for Menu",1,1,1,1)
+tip:AddLine(__m("Alt left click toggle Watch List"),1,1,1,1)
+tip:AddLine(__m("Middle click toggle Guide"),1,1,1,1)
+tip:AddLine(__m("Right click for Menu"),1,1,1,1)
 if not mmo then
-tip:AddLine("Shift drag to move",1,1,1,1)
+tip:AddLine(__m("Shift drag to move"),1,1,1,1)
 end
 tip:AppendText("")
 end
@@ -16216,7 +16217,7 @@ str=NXTITLEFULL .. " |cffe0e0ffVersion %.3f Build %d Community Patch %d"
 end
 str=format(str,Nx.VERSION,Nx.BUILD,Nx.VERCOMMUNITY)
 self.NXFStr1:SetText(str)
-self.NXFStr2:SetText("|cffe0e0ffCopyright 2007-2010 Carbon Based Creations, LLC")
+self.NXFStr2:SetText(__m("|cffe0e0ffCopyright 2007-2010 Carbon Based Creations, LLC"))
 Nx.Pro:New(self,self.TiW,40)
 end
 function Nx.Opt:NXCmdResetOpts()
@@ -16936,7 +16937,7 @@ local lis=Nx.Lis:Cre(false,0,0,1,1,frm)
 self.Lis=lis
 lis:SeU(self,self.OLE)
 win:Att(lis.Frm,0,liW,0,1)
-lis:CoA("Page",1,liW)
+lis:CoA(__m("Page"),1,liW)
 for k,str in ipairs(dat) do
 lis:ItA()
 lis:ItS(1,str)
@@ -17245,7 +17246,7 @@ self.Lis=lis
 lis:SeU(self,self.OLE)
 lis:SLH(4)
 lis:CoA("",1,24)
-lis:CoA("Name",2,900)
+lis:CoA(__m("Name"),2,900)
 win:Att(lis.Frm,0,.5,0,1)
 Nx.Lis:SCF1("FontWarehouseI",16)
 local lis=Nx.Lis:Cre(false,0,0,1,1,win.Frm)
@@ -21937,7 +21938,7 @@ fst:SetJustifyH("LEFT")
 fst:SetPoint("TOPLEFT",0,0)
 fst:SetWidth(50)
 fst:SetHeight(12)
-fst:SetText("Me")
+fst:SetText(__m("Me"))
 end
 end
 function Nx.Map:SaveView(nam)
@@ -23930,7 +23931,7 @@ fst:SetJustifyV("TOP")
 fst:SetPoint("TOPLEFT",0,-3)
 fst:SetWidth(400)
 fst:SetHeight(100)
-fst:SetText("CARBONITE demo. Press escape key to cancel")
+fst:SetText(__m("CARBONITE demo. Press escape key to cancel"))
 for n=1,1 do
 local fst=f:CreateFontString()
 self["NXFStr"..n]=fst

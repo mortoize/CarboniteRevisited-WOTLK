@@ -1,12 +1,15 @@
 ## Interface: 30300
 ## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dCarbonite|r |cff76b8e7Revisited|r
-## Version: 0.4.5-RC2
+## Version: 0.4.6-RC4
 ## Author: Mortoize; original Carbonite by Carbon Based Creations, LLC; Questie database by Aldori and Questie Team
 ## Notes: Carbonite Revisited: Questie data, ElvUI-only configuration, validated gathering and realm observations.
 ## Dependencies: ElvUI
-## SavedVariables: MCRLegacyData, MCRCombatOpts, MCRMapOpts, MCRGatherDB
+## SavedVariables: MCRLegacyData, MCRCombatOpts, MCRMapOpts, MCRGatherDB, MortoizeLocale_ElvUI_CarboniteRevisited
 ## SavedVariablesPerCharacter: MCRCharacterData, MCRPunkAttackers
 
+MortoizeLocale.lua
+MortoizeMessages.lua
+MortoizeGuide.lua
 Bootstrap.lua
 Legacy\Localization.lua
 Legacy\Engine.lua
@@ -59,3 +62,4 @@ Help.lua
 Gathering\Options.lua
 Legacy\Frames.xml
 Legacy\Waypoint.lua
+MortoizeLocaleBridge.lua

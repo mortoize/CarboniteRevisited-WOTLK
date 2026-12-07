@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — English
 
-> Documentation for local development candidate `0.4.6-RC3`. The published installer remains `0.4.5-RC2`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.4.6-RC4` (RC prerelease).
 
 - [Installation and updates](installation.md)
 - [Spellbook — 0.4.0-beta30: complete replacement](chapter-1.md)

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR = MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local Fixes = {}
@@ -54,7 +55,7 @@ Nx.Map.Rou = function(self, source)
     local mapInfo = Nx.Map.MWI[self.MaI]
     if not mapInfo or not Fixes:IsFinite(mapInfo[1]) or mapInfo[1] <= 0 then return end
     if #source > 2048 then
-        MCR:Print("Too many route nodes (" .. #source .. "). Narrow the node filters or merge nearby points.")
+        MCR:Print(__m("Too many route nodes (") .. #source .. __m("). Narrow the node filters or merge nearby points."))
         return
     end
     local remaining = {}

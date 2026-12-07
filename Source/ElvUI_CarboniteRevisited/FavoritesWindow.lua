@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local M=MortoizeCarboniteRevisited
 if not M or M.blocked then return end
 local F,U,P,Q=M.Favorites,M.UI,M.Pagination,M.ListQuery
@@ -218,14 +219,14 @@ function W:RenderItems()
         if row then
             button.cols[1]:SetText(row.name);button.cols[2]:SetText(self:Kind(row))
             U:Font(button.cols[1],11,self.selected==row and 'blue'or 'body')
-            local p=row.point;button.cols[3]:SetText(p and string.format('%s %.1f, %.1f%s',row.zone,p.x,p.y%100,p.floor>0 and ' / '..p.floor or '')or '')
+            local p=row.point;button.cols[3]:SetText(p and string.format(__m('%s %.1f, %.1f%s'),row.zone,p.x,p.y%100,p.floor>0 and ' / '..p.floor or '')or '')
             U:Row(button,i,self.selected==row);button:Show()
         else button:Hide()end
     end
-    self.count:SetText(string.format('%d / %d %s',#rows,#all,t('entries','elem')))
+    self.count:SetText(string.format(__m('%d / %d %s'),#rows,#all,t('entries','elem')))
     self.empty:SetText(#all==0 and t('Save your first place, route or comment.','Mentsd el az első helyedet, útvonaladat vagy megjegyzésedet.')or t('No matching entries. Clear search and filters.','Nincs találat. Töröld a keresést és a szűrést.'))
     show(self.empty,#rows==0);show(self.firstAdd,#all==0);P:RefreshControls(self.pager)
-    for i,key in ipairs({'name','kind','zone'})do self.headers[i]:SetText(schema[i].label..(state.sort and state.sort.key==key and(state.sort.descending and ' v'or ' ^')or ''))end
+    for i,key in ipairs({'name','kind','zone'})do self.headers[i]:SetText(schema[i].label..(state.sort and state.sort.key==key and(state.sort.descending and __m(' v')or ' ^')or ''))end
     self.drawingItems=nil
 end
 function W:Render()
@@ -236,7 +237,7 @@ function W:Render()
     local active=F.active
     for _,frame in ipairs({self.navLabel,self.navPrevious,self.navNext,self.navStop})do show(frame,active~=nil)end
     if active then
-        self.navLabel:SetText(string.format('%s: %s · %d/%d · %s',t('Navigation','Navigáció'),active.name,active.index,#active.stops,active.stops[active.index].name))
+        self.navLabel:SetText(string.format(__m('%s: %s · %d/%d · %s'),t('Navigation','Navigáció'),active.name,active.index,#active.stops,active.stops[active.index].name))
         enable(self.navPrevious,active.index>1);enable(self.navNext,active.index<#active.stops)
     end
     if self.panel then self:Side()end
@@ -277,7 +278,7 @@ end
 function W:SetPoint(point)
     if not point then return end;self.pick=nil;self.draft.point=point
     if self.draft.kind=='route'then self.pointName:SetText(point.name or '')elseif self.draft.name==''then self.draft.name=point.name or '';self.name:SetText(self.draft.name)end
-    self.zone:SetText(tostring(point.mapID));self.floor:SetText(tostring(point.floor));self.x:SetText(string.format('%.2f',point.x));self.y:SetText(string.format('%.2f',point.y%100))
+    self.zone:SetText(tostring(point.mapID));self.floor:SetText(tostring(point.floor));self.x:SetText(string.format(__m('%.2f'),point.x));self.y:SetText(string.format(__m('%.2f'),point.y%100))
     self.pointHint:SetText(point.zone..' (#'..point.mapID..')')
     self.draft.coordinates={zone=self.zone:GetText(),floor=self.floor:GetText(),x=self.x:GetText(),y=self.y:GetText()}
     self.draft.pointName=self.pointName:GetText()
