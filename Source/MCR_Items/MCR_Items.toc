@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: MCR_Items
-## Version: 0.4.6-RC4
+## Version: 0.4.6-RC5
 ## Author: Carbon Based Creations, LLC
 ## Notes: Copyright 2010 Carbon Based Creations, LLC.  Item data.
 ## DefaultState: Enabled

@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — English
 
-> Documentation for version `0.4.6-RC4` (RC prerelease).
+> Documentation for version `0.4.6-RC5` (RC prerelease).
 
 - [Installation and updates](installation.md)
 - [Spellbook — 0.4.0-beta30: complete replacement](chapter-1.md)

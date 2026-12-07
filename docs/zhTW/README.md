@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — 繁體中文
 
-> 版本 `0.4.6-RC4` 文件（RC 預先發佈版本）。
+> 版本 `0.4.6-RC5` 文件（RC 預先發佈版本）。
 
 - [安裝和更新](installation.md)
 - [拼寫本 - 0.4.0-β30:完全替換](chapter-1.md)

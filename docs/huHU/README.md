@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — Magyar
 
-> A `0.4.6-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.4.6-RC5` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Spellbook — 0.4.0-beta30: teljes csere](chapter-1.md)

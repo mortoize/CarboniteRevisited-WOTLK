@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — Español (España)
 
-> Documentación de la versión `0.4.6-RC4` (versión preliminar RC).
+> Documentación de la versión `0.4.6-RC5` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Spellbook — 0.4.0-beta30: reemplazo completo](chapter-1.md)

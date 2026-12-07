@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — 한국어
 
-> 버전 `0.4.6-RC4` 문서 (RC 사전 출시 버전).
+> 버전 `0.4.6-RC5` 문서 (RC 사전 출시 버전).
 
 - [설치 및 업데이트](installation.md)
 - [Spellbook - 0.4.0-beta30 : 완전한 교체](chapter-1.md)

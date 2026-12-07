@@ -1,6 +1,6 @@
 # CarboniteRevisited-WOTLK
 
-> A `0.4.6-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.4.6-RC5` verzió dokumentációja (RC előkiadás).
 
 Carbonite Revisited maps, travel, quests, gathering and guild views.
 
