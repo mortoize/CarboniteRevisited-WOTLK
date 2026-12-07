@@ -1,0 +1,7 @@
+# Attaques sauvegardés et avertissement de raid
+
+Un événement de combat hostile-joueur dirigé sur votre propre personnage peut créer un record d'attaquant enregistré par GUID./ranged/spell dommages, dommages périodiques, défauts, égouts/leeches, interruptions et debuffs. Guérison, activité NPC et deux autres joueurs se battent ne créent pas votre dossier d'agresseur personnel. Les propriétaires d'animaux ou de tuteurs ne sont pas devinés à partir des informations manquantes.
+
+Un attaquant enregistré observé localement à nouveau peut déclencher un signal d'alerte et de son fort.  Ceci est local à votre écran; il n'envoie pas de chat de raid. Le refroidissement par défaut par attaque est de 60 secondes, avec un minimum global distinct de cinq secondes entre les avertissements. Raid Avertissement pour les attaquants sauvegardés contrôle l'avertissement et le refroidissement peut être réglé de 30 à 300 secondes.
+
+Les agresseurs sauvegardés dressent la liste de l'histoire.  Oublier l'attaquant sélectionné supprime un enregistrement. L'historique est par défaut de 200 enregistrements et peut être configuré jusqu'à 500, séparément de la liste de détection active plus petite. Les enregistrements sont isolés par caractère et par royaume et survivent aux redémarrages. L'entrée dans un champ de bataille ou une arène ne supprime pas l'historique, mais l'enregistrement et les avertissements s'arrêtent là.

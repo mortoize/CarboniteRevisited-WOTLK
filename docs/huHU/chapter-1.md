@@ -1,0 +1,3 @@
+# Spellbook — 0.4.0-beta30: teljes csere
+
+A saját Spellbook harcban is megnyitható és bezárható; nincs eredeti Spellbook fallback. A megszokott Spellbook/Pet billentyűk, microbutton, /mcr spellbook és /mcr spellbook pet az új felületet használják. A player és pet könyv külön előkészített oldallal rendelkezik. Harcban az oldal rögzített; az ikonok, a selfcast és a pet autocast használható. Keresés, szűrés, lapozás, ranknézetváltás, húzás és méretezés harc után folytatható. A Gyári könyv gomb és visszaállítási opció megszűnt. Harc végén bezárt ablak nem nyílik vissza. A részletes, aktuális HU/EN leírás az EC / Carbonite Revisited / Súgó oldalon található. Az alábbi beta29 leírás történeti; gyári fallbackre vonatkozó része már nem érvényes.

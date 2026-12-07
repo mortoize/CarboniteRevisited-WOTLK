@@ -1,0 +1,7 @@
+# Gerettete Angreifer und Raid Warning
+
+Ein feindliches Spieler-Kampfereignis, das sich gegen deinen eigenen Charakter richtet, kann eine gespeicherte Angreiferaufzeichnung von GUID erstellen. Zu den relevanten Ereignissen gehören melee/ranged/spell-Schäden, periodische Schäden, Fehlschläge, Drains/leeches, Unterbrechungen und Debuffs. Heilung, NPC-Aktivität und zwei andere Spieler, die sich gegenseitig bekämpfen, erstellen keine persönlichen Angreiferdaten. Haustier- oder Wächterbesitzer werden nicht aus fehlenden Informationen erraten.
+
+Ein gespeicherter Angreifer, der lokal wieder beobachtet wird, kann eine starke Raid-Warnung und einen starken Ton auslösen. Dies ist lokal auf ihrem bildschirm; es sendet keinen raid-chat. Die Standardabklingzeit pro Angreifer beträgt 60 Sekunden, wobei zwischen den Warnungen ein separates globales Minimum von fünf Sekunden liegt. Raid Warning für gespeicherte Angreifer steuert die Warnung und die Abklingzeit kann von 30 bis 300 Sekunden angepasst werden.
+
+Gerettete Angreifer listen die Geschichte auf. Vergessen Sie ausgewählte Angreifer entfernt einen Datensatz. Die Historie ist standardmäßig auf 200 Datensätze und kann bis zu 500, getrennt von der kleineren aktiven Erkennungsliste, konfiguriert werden. Datensätze werden durch Charakter und Reich isoliert und überleben Neustarts. Das Betreten eines Schlachtfelds oder einer Arena löscht die Geschichte nicht, aber das Aufzeichnen und Warnen hört dort auf.

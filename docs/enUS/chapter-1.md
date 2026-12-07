@@ -1,0 +1,3 @@
+# Spellbook — 0.4.0-beta30: complete replacement
+
+The replacement opens and closes in combat; there is no original-book fallback. Normal Spellbook/Pet bindings, the microbutton and /mcr spellbook use the new UI. Player and Pet books have separate prepared pages. In combat the page is fixed; icons, selfcast and pet autocast remain usable. Search, filter, paging, rank-view changes, dragging and resizing resume outside combat. Native-book/restore controls have been removed. Combat ending never reopens a closed window. Current HU/EN documentation is embedded in EC / Carbonite Revisited / Help. The beta29 section below is historical; its native-combat fallback no longer applies.

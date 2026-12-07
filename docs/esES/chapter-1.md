@@ -1,0 +1,3 @@
+# Spellbook — 0.4.0-beta30: reemplazo completo
+
+El reemplazo abre y cierra en combate; no hay retroceso original-libro. Normal Spellbook/Pet, el microbuttón y /mcr spellbook utilizan la nueva interfaz de usuario. Los libros de reproductores y mascotas tienen páginas preparadas separadas. En combate la página está fijada; iconos, autocast y autocast de mascotas siguen siendo utilizables. Buscar, filtrar, paging, cambios de posición, arrastrar y redimensionar el combate exterior. Se han eliminado los controles Native-book/restore. Combate terminando nunca vuelve a abrir una ventana cerrada. La documentación actual HU/EN está incrustada en EC / Carbonite Revisited / Help. La sección beta29 a continuación es histórica; su retroceso de combate nativo ya no se aplica.

@@ -1,0 +1,12 @@
+# Social: tailles par tab et sidekicks
+
+SOCIAUX: UN TAILLE POUR CHAQUE TAB
+Pals, Punks, Amis, Qui, Guild, Chat et Raid ont des tailles par défaut individuelles. L'onglet debug Com est également pris en charge.  Changer d'onglet en bas applique sa valeur par défaut ou la taille que vous avez définie pour la dernière fois dans cet onglet.  Faites glisser le coin ou la bordure pour redimensionner seulement l'onglet courant. La barre de titre déplace toujours la fenêtre partagée. Les dimensions par tab sont locales; le redimensionnement d'une page n'écrase pas une autre.
+
+TAILLE ET RESET DE L'ÉCRAN
+Les dimensions sont limitées par la toile de l'interface utilisateur. Un écran plus petit n'écrase pas une préférence enregistrée pour un écran plus grand ; il devient disponible à nouveau lorsque l'espace revient. Combat reporte les modifications de l'onglet natif/geometry.  Fermeture Social annule les mises à jour en attente d'ouverture et la liste ne peut pas la rouvrir. L'action de mise en page de la fenêtre ElvUI Social / Réinitialiser la fenêtre efface également les préférences de taille par tab après confirmation. RUIS importe la position et les dimensions de la fenêtre active alors que les préférences inactives par tab restent caractère-local.
+
+Cliquer sur une ligne de membre de la Guilde ou les détails du Membre./class/level, Classement, Zone, en ligne/last-état connu, Whisper, Invite, Guild Note et Officier Note. Plus d'espace reste pour la liste; seulement la recherche et les comptes restent en dessous. X ferme le panneau de membre seulement./Enter Enregistrer, Annuler/Escape Les permissions des autochtones et les limites de 31 caractères s'appliquent toujours.
+
+UN SIDEKICK SLOT, QUATRE PANNEAUX
+Les détails des membres, Guild Info, Guild Log et Filter se remplacent à côté de Social. Le filtre ouvre un pic latéral; Appliquer et Effacer les filtres affectent la liste complète correspondante. Les panneaux de commutation ne soumettent jamais ou ne rejettent jamais une ébauche. Cliquer sur un autre membre ouvre les détails du Membre; une ébauche de Guild Info inachevée peut être rouverte plus tard. Le choix d'un autre membre indique que les notes du membre; le retour rétablit l'ébauche non enregistrée du membre original. En laissant la vue ou en fermant Social cache le côtékick, et les mises à jour passives des fichiers ne peuvent pas la rouvrir. Les sidekicks suivent la position de la fenêtre, la taille, les modifications d'écran et les polices de profil.

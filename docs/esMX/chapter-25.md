@@ -1,0 +1,12 @@
+# Social: tamaños portab y acoplamientos
+
+SOCIAL: UNA TAMAÑO PARA EL TAB
+Pals, Punks, Friends, Who, Guild, Chat y Raid tienen tamaños predeterminados individuales. La pestaña Com depuración también está soportada. Cambiar una pestaña inferior aplica su predeterminado o el tamaño que se establece por última vez para esa pestaña. Arrastre la esquina o la frontera para redimensionar sólo la pestaña actual. La barra de títulos sigue moviendo la ventana compartida. Las dimensiones per-tab son carácter-local; el tamaño de una página no sobreescribir otra.
+
+TALLO DE CLARACIÓN Y RECURSOS
+Las dimensiones están sujetas por el lienzo de la UI. Una pantalla más pequeña no sobrescribe una preferencia guardada para una pantalla más grande; se vuelve a estar disponible cuando el espacio regresa. Combate defere los cambios nativos tab/geometry. Cierre Social cancela las actualizaciones pendientes de apertura y lista no puede reabrirla. La acción ElvUI Social ventana / Reset ventana de diseño también aclara las preferencias de tamaño por panel después de la confirmación. RUIS importa la posición y dimensiones de ventana activas mientras que las preferencias inactivas por ficha siguen siendo carácter-local.
+
+GUILD MEMBER SIDEKICK Haga clic en una fila miembro de Guild o detalles del miembro./class/level, Rank, Zona, en línea/last- estado conocido, Whisper, Invitar, Guild Nota y Oficial Nota. Más espacio permanece para la lista; sólo paging y cuenta permanecer debajo de ella. X cierra el panel miembro solamente. Las notas son editables directamente; OK/Enter guarda, Cancelar/Escape descartes. Los permisos nativos y los límites de 31 caracteres todavía se aplican.
+
+UNA SLOT SIDEKICK, FOUR PANELS
+Detalles de los miembros, Información de la Culpa, Registro de la Culpa y Filtro remplazan uno al otro lado de Social. Filtro abre un lado adjunto; Aplicar y Limpiar filtros afectan la lista completa correspondiente. Los paneles de conmutación nunca envían ni descartan un borrador. Al hacer clic en otro miembro se abren los detalles del Miembro; un borrador de la información de Guild inacabado puede ser reabierto más tarde. La selección de un miembro diferente muestra las notas de ese miembro; la devolución restaura el borrador sin salve del miembro original. Dejando la vista o cerrando Social esconde el sidekick, y las actualizaciones pasivas de la lista no pueden reabrirla. Sidekicks seguir posición de ventana, tamaño, cambios de pantalla y fuentes de perfil.

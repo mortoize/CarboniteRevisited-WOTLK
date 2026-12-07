@@ -1,0 +1,9 @@
+# Configuration et dépannage
+
+Tous les contrôles supportés sont organisés en sujets ordinaires : carte et mini-carte ; quêtes et traqueurs ; rassemblement ; détection punk ; polices et style de fenêtre ; partage social ; comportement général ; outils et maintenance. Il n'y a pas de commutateur Advanced/Legacy : les paramètres sont accessibles dans leur sujet correspondant. Les vues personnalisées utilisent les peaux ElvUI natives et la police de profil. Les commandes de police et de peau sont désactivées. La taille et l'espacement des polices peuvent rester réglables indépendamment.
+
+Les commandes interdites au champ de bataille-punk, l'interrupteur de sanctuaire dupliqué et l'historique de quête ignoré ont été supprimés de l'interface visible. Les valeurs enregistrées n'ont pas été dédouanées en gros. Les outils et les options de remise à zéro nécessitant une réinitialisation réelle sont disponibles sous Outils et maintenance.  Seuls les paramètres qui l'exigent explicitement ont besoin de /reload.
+
+Si la fenêtre punk est absente, vérifiez l'interrupteur principal, Afficher la fenêtre de détection, near/instance status, les observations récentes et le nombre de lignes visibles. De nouvelles dispositions de boutons cibles peuvent être reportées au combat. La classe ou la portée manquantes peut être une limitation des données client. Pour les erreurs de Lua, inclure la première version complète de la pile et addon plutôt que le seul nombre de répétitions ultérieures.
+
+Les erreurs SpecializedAbsorbs peuvent provenir de la bibliothèque intégrée d'un autre addon. Le hotfix de bibliothèque fourni met à jour les fichiers de bibliothèque touchés; il ne remplace pas globalement l'API UnitHealthMax de WoW.  Après avoir installé Carbonite et la bibliothèque hotfixes, vérifier le son, le comportement du bouton protégé et la disposition réelle de la fenêtre dans le client en direct.

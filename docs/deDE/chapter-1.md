@@ -1,0 +1,3 @@
+# Spellbook — 0.4.0-beta30: vollständiger Ersatz
+
+Der Ersatz öffnet und schließt sich im Kampf; es gibt kein Original-Buch Fallback. Normale Spellbook/Pet-Bindungen, der Mikroknopf und /mcr spellbook verwenden die neue Benutzeroberfläche. Player- und Pet-Bücher haben separate vorbereitete Seiten. Im Kampf ist die Seite fixiert; Icons, Selfcast und Pet Autocast bleiben verwendbar. Suchen, filtern, paging, rangansichtsänderungen, ziehen und skalieren sie den lebenslauf außerhalb des kampfes. Native-book/restore Steuerelemente wurden entfernt. Kampf Ende öffnet nie wieder ein geschlossenes Fenster. Aktuelle HU/EN Dokumentation ist eingebettet in EC / Carbonite Revisited / Hilfe. Der unten stehende Beta29-Abschnitt ist historisch; sein nativer Kampffallback gilt nicht mehr.

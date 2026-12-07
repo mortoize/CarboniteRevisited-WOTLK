@@ -1,0 +1,11 @@
+# Punk detection, sorrend és class
+
+Enable detection a főkapcsoló. A forrás a kliens által megfigyelt target, mouseover és hostile-player combat log; a meglévő Carbonite peerjelentések külön megfigyelési helyet adhatnak. Ez nem minden közeli játékost vagy stealth karaktert felfedő radar. A pontok közelítő észlelési helyek, nem az ellenfél élő GPS-koordinátái.
+
+Sanctuaryban alapból nincs észlelés. A Detect in sanctuary areas too / Sanctuary teszt kapcsolóval Dalaranban is tesztelhetsz: jelölj ki egy ellenkező frakciójú játékost vagy vidd fölé az egeret. A friendly város nem sanctuary-tiltás: Stormwindben az észlelés a saját PvP flagtől és az ellenfél pillanatnyi támadhatóságától függetlenül működhet. Saját frakciójú duel-célpont és NPC nem lesz ebből punk.
+
+Dungeon- és raid-instance-ban, BG-ben, arénában és combat státuszú szervezett világ-PvP területen a funkció automatikusan tiltott, sanctuary tesztkapcsolóval sem írható felül. Az aktív észlelések törlődnek, a mentett támadók és kézi jegyzetek megmaradnak. Kilépés után az eredeti beállítás szerint működik; a szabad világban a party/raid tagság önmagában nem tiltja. Az aktív lista alapból 20, legfeljebb 50 játékos. A TTL alapból 60 másodperc: a friss észlelés meghosszabbítja, a nem észlelt régi játékos kiesik. A kézzel mentett punkjegyzetek nem törlődnek ettől.
+
+A HUD a legközelebbi rendelkezésre álló távolságtartományokat teszi előre. Egyezésnél név szerinti ABC, majd az első észlelés ideje dönt, régebbi előbb. A csak alsó távolságkorláttal ismert játékosok a véges tartományok után, a teljesen ismeretlenek a végére kerülnek. A 3.3.5 kliens nem ad minden ellenfélről pontos távolságot: combat-log-névhez unit token nélkül ez sokszor nem állapítható meg. Az addon meglévő LibRangeCheck könyvtárból olvas tartományt, nem talál ki méter/yard értéket. Harcban a secure célzógombok sorrendjének tényleges újrakötése harc végéig vár, hogy a kiírt név és a kattintási cél ne csússzon szét.
+
+A class target/mouseover esetén UnitClass alapján ismert. Combat logból észlelt GUID esetén a GetPlayerInfoByGUID automatikusan próbálja feloldani, kattintás és inspect nélkül. Ha a kliens még nem tudja, rövid, korlátos újrapróbálás történik; ismeretlen class-t nem talál ki. Nincs hostile inspect vagy GS/GLS próbálkozás.

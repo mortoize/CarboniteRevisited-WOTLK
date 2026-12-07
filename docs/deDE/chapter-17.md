@@ -1,0 +1,9 @@
+# Einstellungen und Troubleshooting
+
+Alle unterstützten Steuerelemente sind in gewöhnliche Themen unterteilt: Karte und Minimap; Quests und Tracker; Sammeln; Punkerkennung; Schriftarten und Fensterstil; soziales Teilen; allgemeines Verhalten; Werkzeuge und Wartung. Es gibt keinen Advanced/Legacy-Switch: Einstellungen sind in dem entsprechenden Thema zugänglich. Benutzerdefinierte Ansichten verwenden native ElvUI-Skins und die Profilschriftart. In Konflikt stehende Legacy-Schriftart- und Skin-Steuerelemente sind deaktiviert. Schriftgröße und -abstand können unabhängig voneinander einstellbar bleiben.
+
+Verbotene Battleground-Punk-Steuerelemente, der doppelte Sanctuary-Schalter und der ignorierte Legacy-Quest-History-Schalter wurden von der sichtbaren Benutzeroberfläche entfernt. Gespeicherte Werte wurden nicht im Großhandel verrechnet. Reset-Tools und Optionen, die eine tatsächliche Reinitialisierung erfordern, sind unter Tools und Wartung verfügbar. Nur Einstellungen, die es explizit erfordern, benötigen /reload.
+
+Wenn das Punk-Fenster nicht vorhanden ist, überprüfen Sie den Hauptschalter "Erkennungsfenster anzeigen", Sanctuary/instance status, aktuelle Beobachtungen und sichtbare Zeilenzahl. Neue Ziel-Tasten-Layouts können im Kampf verschoben werden. Fehlende Klasse oder Reichweite kann eine Client-Datenbeschränkung sein. Für Lua-Fehler sollten Sie die erste Full Stack Trace und Addon-Version anstelle der Anzahl späterer Wiederholungen angeben.
+
+SpecializedAbsorbs-Fehler können in der eingebetteten Bibliothek eines anderen Addons entstehen. Der mitgelieferte Bibliotheks-Hotfix aktualisiert die betroffenen Bibliotheksdateien; er ersetzt WoWs UnitHealthMax API nicht weltweit. Überprüfen Sie nach der Installation von Carbonite- und Bibliotheks-Hotfixes den Sound, das Verhalten mit geschützten Tasten und das tatsächliche Fensterlayout im Live-Client.

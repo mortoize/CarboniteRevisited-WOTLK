@@ -1,0 +1,9 @@
+# Ajustes y solución de problemas
+
+Todos los controles soportados se organizan en temas comunes: mapa y minimap; búsquedas y rastreadores; reunión; detección de punk; fuentes y estilo de ventana; compartir social; comportamiento general; herramientas y mantenimiento. No hay interruptor Advanced/Legacy: los ajustes son accesibles en su tema correspondiente. Las vistas personalizadas utilizan pieles nativas ElvUI y la fuente de perfil. Los controles de la fuente y de la piel que se encuentran en conflicto son deshabilitados. El tamaño de la fuente y el espaciamiento pueden permanecer independientemente ajustables.
+
+Controles predeterminados de campo de batalla-punk, el interruptor del santuario duplicado y la historia de búsqueda ignorada han sido eliminados de la interfaz visible. Los valores guardados no fueron aclarados al por mayor. Reiniciar herramientas y opciones que requieren la reinicialización real están disponibles en Herramientas y mantenimiento. Sólo los ajustes que requieren explícitamente que necesita /reload.
+
+Si la ventana punk está ausente, compruebe el interruptor principal, Mostrar ventana de detección, santuario/instance status, observaciones recientes y recuento de fila visible. Los nuevos diseños de botones objetivos pueden aplazarse en combate. Clase o rango perdido puede ser una limitación cliente-data. Para los errores de Lua, incluye el primer trazado completo y la versión addon en lugar de sólo el recuento de repeticiones posteriores.
+
+Los errores de Absorbs especializados pueden originarse en la biblioteca incrustada de otro addon. El hotfix de la biblioteca suministrada actualiza los archivos de la biblioteca afectada; no reemplaza globalmente la API UnitHealthMax de WoW. Después de instalar hotfixes Carbonite y biblioteca, verifique el sonido, el comportamiento protegido-button y la distribución real de ventanas en el cliente en vivo.

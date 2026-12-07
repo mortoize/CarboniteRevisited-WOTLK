@@ -1,0 +1,11 @@
+# Punk detection, ordering and class
+
+Enable detection is the master switch. Sources are observed target/mouseover players and hostile-player combat-log events; legacy Carbonite peer reports can provide separate observation locations. This is not a radar that reveals every nearby or stealthed player. Map markers are approximate detection locations, not live enemy GPS coordinates.
+
+Sanctuary detection is off by default. Enable Detect in sanctuary areas too / Sanctuary teszt to test in Dalaran: target or mouse over an opposite-faction player. Friendly cities are not sanctuary exclusions: Stormwind detection can work independently of your PvP flag and whether that opponent is currently attackable. Same-faction duel targets and NPCs do not become opposing-faction detections through this path.
+
+Dungeon and raid instances, battlegrounds, arenas and organized combat-status world-PvP areas always disable detection, attacker recording and warnings, regardless of the sanctuary toggle. Active observations are cleared; saved attackers and manual notes remain. Leaving restores the configured behavior. Party or raid membership in the open world does not disable detection. The active list defaults to 20 players and is configurable up to 50. Inactivity expiry defaults to 60 seconds; new observations refresh it. Expired active detections do not erase manually saved punk notes.
+
+The HUD places the closest available range brackets first. Ties use alphabetical name order, then first detection time, older first. Lower-bound-only ranges follow finite brackets; completely unknown ranges go last. The 3.3.5 client cannot provide an exact distance for every observed enemy, especially a combat-log name without a unit token. Revisited reads an available LibRangeCheck library and never invents a distance from the observer's map position. During combat, rebinding the secure target-button order waits until combat ends so displayed names cannot target a different player.
+
+UnitClass supplies class information for target/mouseover units. Observed combat-log GUIDs are resolved automatically through GetPlayerInfoByGUID, without clicking or inspecting. Unavailable data receives a small bounded retry budget; unknown classes stay unknown. There is no hostile inspection or GS/GLS request path.

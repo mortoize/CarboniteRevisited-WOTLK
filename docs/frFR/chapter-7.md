@@ -1,0 +1,10 @@
+# Quêtes et rassemblement
+
+La base de données de quête intégrée est du matériel de référence; le journal de quête du serveur et la réponse d'achèvement décrivent les progrès actuels. Un objectif inconnu ou inégalé ne doit pas emprunter l'emplacement d'un autre objectif. /mcr quest ID explique les cibles et les exigences.  Certaines entrées sont des emplacements de démarrage d'événement, des exigences d'objet fabriqué, des portes de réputation ou des instructions d'utilisation d'objet plutôt que des points de frayage ennemis.
+
+Un marqueur peut représenter l'une des nombreuses sources possibles. Les quêtes antérieures ne sont pas traitées comme achevées simplement parce qu'elles font partie d'une chaîne. Les changements de zone et de quête rafraîchissent les emplacements pertinents; les mises à jour répétées de comptoir objectif ne reconstruisent pas en permanence l'ensemble de la base de données.
+
+Dans le cadre de la collecte, Mes professions sélectionnent les professions apprises, Toutes les ressources affichent toutes les catégories, et Choisir des catégories permet les commutateurs individuels. Herbalisme, Mines, Peautage, Piscines de pêche, Eaux de pêche, Gouttes de matériaux, Nuages à gaz et Trésor sont des catégories distinctes.  Dans mon niveau de compétence applique le filtrage des compétences. Les marqueurs intégrés indiquent des emplacements possibles, non garantis actuellement. Les observations personnelles réussies sont isolées par domaine.  Mes observations limitent l'affichage à ces observations. Les anciens outils d'importation et de suppression ne sont pas nécessaires pour une mise à jour de version normale.
+
+
+Utilisez /mcr farm 41809 avec le mode de pêche sélectionné en Rassemblement.  Utilisez /mcr farm 41809 le plus proche pour comparer les rives et les écoles ensemble, ou /mcr farm 41809 écoles pour trouver une école. /mcr farm stop supprime cette destination. Les captures effectuées dans la zone de pêche seulement indiquent le nom de la zone de pêche.
