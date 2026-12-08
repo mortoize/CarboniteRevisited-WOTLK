@@ -344,9 +344,7 @@ function MCR:AfterLegacyInitialize()
     Nx.SeQ = function(engine, id, state, stamp)
         originalSetQuest(engine, id, state, stamp)
         if type(id) == "number" and (state == "C" or state == "c") then
-            self.Database.completed[id] = state == "C" or nil
-            self.Database.phaseChanged = true
-            self.Database:ScheduleRefresh()
+            self.Database:SetCompleted(id, state == "C")
         end
     end
     if Nx.CuC then Nx.CuC.QHAskedGet = true end

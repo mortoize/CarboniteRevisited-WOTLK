@@ -11,3 +11,7 @@ python Development/publication.py ci
 CI checks explicit publication inputs, installer roots, original-client TOCs, XML closure, Lua 5.1 syntax, deterministic/immutable archives and the behavioral commands declared in release-manifest.json. Cross-addon inputs are pinned by commit. Dependencies are checked out beside this repository under their canonical addon names.
 
 Historical/native suites may additionally need the original WotLK ElvUI/FrameXML, old archives or private external data; these inputs are not bundled. Native UI cursor/render, protected combat behavior, cold login and raid/FPS acceptance remain separate checks. The publication workflow does not claim these from mocks.
+
+Local performance RC: `python -B -m unittest discover -s Development -p test_lazy_documentation.py` proves cold metadata-only help, ten-language content and package failure/combat states. Additional behavior suites are listed in release-manifest.json. No native render/FPS/taint/server acceptance is inferred.
+
+Peer-view regressions: `python -B Development/test_peer_cache.py -v`. The committed RC6 function fixture is an independent original-code oracle, using synthetic guild/friend rows. Set `PEER_CACHE_TEST_ARCHIVE` to validate actual installer bytes. The suite does not execute user aura code or access SavedVariables.

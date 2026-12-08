@@ -6,7 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]/'Source/ElvUI_CarboniteRevisited'
 def read(name):
     archive=os.environ.get('CARBONITE_TEST_ARCHIVE')
     if archive:
-        with zipfile.ZipFile(archive) as z:return z.read('ElvUI_CarboniteRevisited/'+name).decode('utf-8-sig')
+        with zipfile.ZipFile(archive) as z:return z.read('MCR_IndoorData/IndoorPaths.lua' if name=='Database/IndoorPaths.lua' and 'MCR_IndoorData/IndoorPaths.lua' in z.namelist() else 'ElvUI_CarboniteRevisited/'+name).decode('utf-8-sig')
+    if name=='Database/IndoorPaths.lua':return (ROOT.parent/'MCR_IndoorData/IndoorPaths.lua').read_text('utf-8-sig')
     return (ROOT/name).read_text('utf-8-sig')
 def env():
     l=LuaRuntime(unpack_returned_tuples=True);l.execute('MortoizeCarboniteRevisited={}')

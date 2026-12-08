@@ -1,6 +1,6 @@
 local MCR = MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
-local DB = { completed = {}, bound = {}, completionReady = false,metrics={giverRebuilds=0,bindingCacheHits=0},watchedItems={} }
+local DB = { state="not-ready",completed = {}, bound = {}, completionReady = false,metrics={giverRebuilds=0,bindingCacheHits=0},watchedItems={} }
 MCR.Database = DB
 local frame
 local keys, records = MCR.QuestieKeys, MCR.QuestieRecords
@@ -86,7 +86,8 @@ function DB:Choose(points, preferred, fallback, singlePoint, kind)
         end
         points = visible
     end
-    local zone = self:GetPlayerZone()
+    local location = self.locationContext
+    local zone = location and location.zone or (not location and self:GetPlayerZone())
     local object = zone and points[zone] or preferred and points[preferred]
     if not object then
         local lowest
@@ -99,7 +100,7 @@ function DB:Choose(points, preferred, fallback, singlePoint, kind)
     end
     local _, nativeZone, offset = Nx.Que:UnO(object)
     if not offset or object:byte(offset) ~= 32 then return object end
-    local map = Nx.Map.GeM and Nx.Map:GeM(1)
+    local map = location and location.map or (not location and Nx.Map.GeM and Nx.Map:GeM(1))
     local nativeMap = Nx.Map.NTMI and Nx.Map.NTMI[nativeZone]
     local bestOffset, bestDistance = offset + 1
     if map and nativeMap and map.PlX and map.PlY then
@@ -147,6 +148,8 @@ end
 
 --- Installs only the pinned, corrected Questie records before legacy initialization.
 function DB:Prepare(engine)
+    local map = engine.Map.GeM and engine.Map:GeM(1)
+    self.locationContext = {zone=self:GetPlayerZone(),map=map}
     engine.Que1 = {}
     self.native = {}
     self.watchedSpells={}
@@ -169,6 +172,7 @@ function DB:Prepare(engine)
         end
     end
     self:SpellsChanged(true)
+    self.locationContext = nil
 end
 
 --- Normalizes English database objective names for matching to the live quest log.
@@ -182,12 +186,20 @@ end
 function DB:BindLogQuest(id, logIndex)
     local row, native = records[id], self.native and self.native[id]
     if not row or not native then return end
+    local inserted
+    -- A log binding can change the table identities used by a pending snapshot.
     if Nx.Que.ITQ and not Nx.Que.ITQ[id] then
+        if self.job then self:ScheduleRefresh(0, "accepted") end
         Nx.Que.ITQ[id] = native
         Nx.Que1[(id + 7) * 2 - 3] = native
+        inserted=true
     end
     local count = GetNumQuestLeaderBoards(logIndex) or 0
-    if count == 0 then self.bound[id]=nil;self:UpdateRecord(id,native);return end
+    if count == 0 then
+        if not self.bound[id] and not inserted then return end
+        if self.job then self:ScheduleRefresh(0, "accepted") end
+        self.bound[id]=nil;self:UpdateRecord(id,native);return
+    end
     local signature={tostring(count)}
     for index=1,count do
         local text,kind=GetQuestLogLeaderBoard(index,logIndex)
@@ -197,6 +209,7 @@ function DB:BindLogQuest(id, logIndex)
     if self.bound[id] and self.bound[id].signature==signature then
         self.metrics.bindingCacheHits=self.metrics.bindingCacheHits+1;return
     end
+    if self.job then self:ScheduleRefresh(0, "accepted") end
     local binding, used = { count = count, text = {} }, {}
     binding.signature=signature
     for index = 1, count do
@@ -246,7 +259,7 @@ function DB:CanOffer(id, availableOnly)
     local quest = row.r
     local accepted=self.accepted or Nx.Que.QId1 or {}
     if availableOnly and (not self.completionReady or self.completed[id] or accepted[id]) then return false end
-    if not availableOnly and Nx.Que.QId1 and Nx.Que.QId1[id] then return true end
+    if not availableOnly and accepted[id] then return true end
     if row.legacyOnly then return false end
     if row.hidden then return false end
     local context = self.context or self:ReadPlayerContext()
@@ -300,11 +313,15 @@ function DB:CanOffer(id, availableOnly)
     for _,other in pairs(quest[keys.breadcrumbs] or {}) do if accepted[other] then return false end end
     for _, condition in pairs(quest[keys.requiredItemConditions] or {}) do
         local item, amount = condition[1], condition[2] or 1
-        if item > 0 and GetItemCount(item, false) < amount then return false end
-        if item < 0 and GetItemCount(-item, false) >= amount then return false end
+        local count = context.items and context.items[math.abs(item)] or GetItemCount(math.abs(item), false)
+        if item > 0 and count < amount then return false end
+        if item < 0 and count >= amount then return false end
     end
     local spell = quest[keys.requiredSpell]
-    local function known(id) return IsSpellKnown and IsSpellKnown(id) or IsPlayerSpell and IsPlayerSpell(id) end
+    local function known(id)
+        if context.spells then return context.spells[id] end
+        return IsSpellKnown and IsSpellKnown(id) or IsPlayerSpell and IsPlayerSpell(id)
+    end
     if spell and spell~=0 then
         local learned=known(math.abs(spell))
         if spell>0 and not learned or spell<0 and learned then return false end
@@ -331,29 +348,127 @@ function DB:CanOffer(id, availableOnly)
     return true
 end
 
---- Rebuilds native questgiver groups from the selected locations and requirements.
+--- Public invalidation entry; the previous complete snapshot stays readable.
 function DB:RebuildGivers()
-    local groups = {}
+    self:ScheduleRefresh(0, "requirements")
+end
+
+local function copy(t)
+    local result={};for k,v in pairs(t or {}) do result[k]=v end;return result
+end
+
+--- Capture native API state once; no native queries are repeated per quest.
+function DB:StartRefresh()
     if not Nx.Que.ITQ then return end
-    self.metrics.giverRebuilds=self.metrics.giverRebuilds+1
-    self:ReadPlayerContext()
-    self:ReadAccepted()
-    self.revision=(self.revision or 0)+1
-    for id, native in pairs(Nx.Que.ITQ) do
-        if id > 0 and records[id] and self:CanOffer(id) then
-            local name, zone, x, y = Nx.Que:GOP(native, native[2])
-            if zone and x and y then
-                local group = groups[zone] or {}; groups[zone] = group
-                local nameKey = string.format("%s=%.2f:%.2f", name, x, y)
-                group[nameKey] = (group[nameKey] or "") .. string.format("%4x", id)
-            end
+    local zone=self:GetPlayerZone()
+    local locations=zone~=self.lastZone or self.phaseChanged or self.dirtyLocations
+    local dirty=self.dirtyGivers or locations
+    local requirements=self.dirtyGivers or self.phaseChanged or not self.offerable
+    self.refreshDue=nil
+    if not dirty then return end
+    local work=setmetatable({completed=copy(self.pendingCompleted or self.completed),
+        completionReady=self.pendingCompletionReady or self.completionReady,
+        bound=self.bound,locationContext={zone=zone},accepted={},metrics=self.metrics}, {__index=self})
+    local map=Nx.Map.GeM and Nx.Map:GeM(1)
+    if map then work.locationContext.map={RMI=map.RMI,PlX=map.PlX,PlY=map.PlY} end
+    if requirements then work:ReadPlayerContext();work:ReadAccepted()
+    else work.context=self.context;work.accepted=self.accepted end
+    if not self.itemCounts then
+        self.itemCounts={}
+        for id in pairs(self.watchedItems) do self.itemCounts[id]=GetItemCount(id,false) end
+    end
+    if requirements then
+        work.context.items=copy(self.itemCounts);work.context.spells={}
+        for id in pairs(self.watchedSpells or {}) do
+            work.context.spells[id]=(IsSpellKnown and IsSpellKnown(id) or IsPlayerSpell and IsPlayerSpell(id)) and true or false
         end
     end
-    Nx.Que.QGi = groups
+    local generation=self.generation or 0
+    local job={generation=generation,work=work,zone=zone,native={},itq={},que1={},groups={},locations=locations}
+    if not locations then job.native=self.native;job.itq=Nx.Que.ITQ;job.que1=Nx.Que1 end
+    job.offerable=requirements and {} or self.offerable
+    job.available=requirements and {} or self.available
+    self.job=job;self.state="loading"
+    job.thread=coroutine.create(function()
+        -- Construct complete replacement indexes off to the side. Legacy CuQ
+        -- references are rebound at the atomic commit, never half-updated.
+        if locations then for id,native in pairs(self.native) do
+            if locations and Nx.Que.ITQ[id]==native and records[id] then
+                local staged=copy(native);work:UpdateRecord(id,staged);job.native[id]=staged
+            else job.native[id]=native end
+            coroutine.yield()
+        end
+        for id,native in pairs(Nx.Que.ITQ) do
+            job.itq[id]=self.native[id]==native and job.native[id] or native
+            coroutine.yield()
+        end
+        for key,native in pairs(Nx.Que1) do
+            local id=(key+3)/2-7
+            job.que1[key]=self.native[id]==native and job.native[id] or native
+            coroutine.yield()
+        end end
+        if requirements then for id in pairs(records) do
+            if work:CanOffer(id) then
+                job.offerable[id]=true
+                if work.completionReady and not work.completed[id] and not work.accepted[id] then job.available[id]=true end
+            end
+            coroutine.yield()
+        end end
+        for id,native in pairs(job.itq) do
+            if id>0 and records[id] and job.offerable[id] then
+                local name,z,x,y=Nx.Que:GOP(native,native[2])
+                if z and x and y then
+                    local group=job.groups[z] or {};job.groups[z]=group
+                    local key=string.format("%s=%.2f:%.2f",name,x,y)
+                    group[key]=(group[key] or "")..string.format("%4x",id)
+                end
+            end
+            coroutine.yield()
+        end
+    end)
+end
+
+--- Bounded work even when debugprofilestop is unavailable; no catch-up loop.
+function DB:StepRefresh()
+    local job=self.job;if not job then return end
+    if job.generation~=(self.generation or 0) then self.job=nil;return end
+    local started=debugprofilestop and debugprofilestop()
+    for _=1,512 do
+        local ok,err=coroutine.resume(job.thread)
+        if not ok then
+            self.job=nil;self.state="error";self.lastError=tostring(err)
+            if geterrorhandler then geterrorhandler()(err) end
+            return
+        end
+        if coroutine.status(job.thread)=="dead" then
+            if job.generation~=(self.generation or 0) then self.job=nil;return end
+            self.native=job.native;Nx.Que.ITQ=job.itq;Nx.Que1=job.que1
+            for _,cur in pairs(Nx.Que.CuQ or {}) do
+                if cur.QId and job.itq[cur.QId] then cur.Q=job.itq[cur.QId] end
+            end
+            self.completed=job.work.completed;self.completionReady=job.work.completionReady
+            self.context=job.work.context;self.accepted=job.work.accepted
+            self.offerable=job.offerable;self.available=job.available
+            self.pendingCompleted=nil;self.pendingCompletionReady=nil
+            Nx.Que.QGi=job.groups
+            self.revision=(self.revision or 0)+1
+            self.metrics.giverRebuilds=self.metrics.giverRebuilds+1
+            self.lastZone=job.zone;self.phaseChanged=nil;self.dirtyLocations=nil;self.dirtyGivers=nil
+            self.job=nil;self.state="ready";self.lastError=nil
+            if MCR.CharacterBridge then MCR.CharacterBridge:InvalidateQuests(true) end
+            if Nx.Que.Map and Nx.Que.Map.Gui then Nx.Que.Map.Gui:UMI1() end
+            return
+        end
+        if started and debugprofilestop()-started>=1 then break end
+    end
 end
 
 --- Coalesces events without moving an already scheduled refresh into the future.
-function DB:ScheduleRefresh(delay)
+function DB:ScheduleRefresh(delay, domain)
+    self.generation=(self.generation or 0)+1
+    if domain=="locations" then self.dirtyLocations=true
+    elseif domain~="zone" then self.dirtyGivers=true end
+    self.job=nil
     local due=GetTime()+(delay or .25)
     if not self.refreshDue or due<self.refreshDue then self.refreshDue=due end
     if frame then frame:Show() end
@@ -372,18 +487,23 @@ function DB:QuestLogChanged()
     end
     table.sort(signature)
     signature=table.concat(signature,"|")
-    if signature~=self.logSignature then self.logSignature=signature;self:ScheduleRefresh() end
+    if signature~=self.logSignature then self.logSignature=signature;self:ScheduleRefresh(nil,"accepted") end
 end
 
 --- Refreshes item-conditioned availability only when a relevant bag count changes.
 function DB:BagChanged()
+    -- BAG_UPDATE is emitted once per changed bag. Keep the first deadline.
+    if not self.bagDue then self.bagDue=GetTime()+.25 end
+    if frame then frame:Show() end
+end
+function DB:ScanBags()
     local changed=false
     self.itemCounts=self.itemCounts or {}
     for id in pairs(self.watchedItems) do
         local count=GetItemCount(id,false)
         if count~=self.itemCounts[id] then self.itemCounts[id]=count;changed=true end
     end
-    if changed then self:ScheduleRefresh(.5) end
+    if changed then self:ScheduleRefresh(0,"requirements") end
 end
 
 --- Unrelated spellbook notifications must not rescan the whole quest catalog.
@@ -399,27 +519,24 @@ end
 
 --- Refreshes selected zones and native pin/route caches outside the render loop.
 function DB:RefreshLocations()
-    if not MCR.ready then return end
-    local zone = self:GetPlayerZone()
-    if zone ~= self.lastZone or self.phaseChanged then
-        for id, native in pairs(Nx.Que.ITQ) do
-            if id > 0 and records[id] then self:UpdateRecord(id, native) end
-        end
-        self.lastZone, self.phaseChanged = zone, nil
-    end
-    self:RebuildGivers()
-    if Nx.Que.Map and Nx.Que.Map.Gui then Nx.Que.Map.Gui:UMI1() end
+    self:ScheduleRefresh(0,"zone")
 end
 
---- Captures the server's completed quest set without inferring linear-chain history.
+--- Completion is published with the corresponding records and giver groups.
 function DB:ReadCompleted()
-    local completed = {}
-    GetQuestsCompleted(completed)
-    self.completed = {}
-    for id, value in pairs(completed) do self.completed[id] = value and true or nil end
-    self.completionReady = true
-    self.phaseChanged = true
-    self:RefreshLocations()
+    local completed={};GetQuestsCompleted(completed)
+    self.pendingCompleted={}
+    for id,value in pairs(completed) do self.pendingCompleted[id]=value and true or nil end
+    self.pendingCompletionReady=true
+    local phase=not self.completionReady or self.pendingCompleted[12685]~=self.completed[12685]
+    if phase then self.phaseChanged=true end
+    self:ScheduleRefresh(0,phase and "locations" or "requirements")
+end
+function DB:SetCompleted(id,value)
+    self.pendingCompleted=self.pendingCompleted or copy(self.completed)
+    self.pendingCompleted[id]=value and true or nil
+    if id==12685 then self.phaseChanged=true end
+    self:ScheduleRefresh(nil,id==12685 and "locations" or "requirements")
 end
 
 frame = CreateFrame("Frame");DB.frame=frame;frame:Hide()
@@ -429,22 +546,24 @@ for _, event in ipairs({"PLAYER_ENTERING_WORLD", "QUEST_QUERY_COMPLETE", "ZONE_C
 end
 frame:SetScript("OnEvent", function(_, event)
     if event == "QUEST_QUERY_COMPLETE" then
-        if MCR.ready then DB:ReadCompleted() end
+        if MCR.ready then DB:ReadCompleted() else DB.completedDue=true;frame:Show() end
     elseif event == "PLAYER_ENTERING_WORLD" then
         DB.queryDue = GetTime() + 2
         frame:Show()
     elseif event=="QUEST_LOG_UPDATE" then DB:QuestLogChanged()
     elseif event=="BAG_UPDATE" then DB:BagChanged()
     elseif event=="SPELLS_CHANGED" then DB:SpellsChanged()
+    elseif event=="ZONE_CHANGED" or event=="ZONE_CHANGED_NEW_AREA" then DB:ScheduleRefresh(nil,"zone")
     else DB:ScheduleRefresh() end
 end)
 frame:SetScript("OnUpdate", function()
     if not MCR.ready then return end
+    if DB.completedDue then DB.completedDue=nil;DB:ReadCompleted() end
     if DB.queryDue and GetTime() >= DB.queryDue then
         DB.queryDue = nil; QueryQuestsCompleted()
     end
-    if DB.refreshDue and GetTime() >= DB.refreshDue then
-        DB.refreshDue = nil; DB:RefreshLocations()
-    end
-    if not DB.queryDue and not DB.refreshDue then frame:Hide() end
+    if DB.bagDue and GetTime()>=DB.bagDue then DB.bagDue=nil;DB:ScanBags() end
+    if DB.refreshDue and GetTime()>=DB.refreshDue then DB:StartRefresh() end
+    DB:StepRefresh()
+    if not DB.queryDue and not DB.refreshDue and not DB.bagDue and not DB.job then frame:Hide() end
 end)

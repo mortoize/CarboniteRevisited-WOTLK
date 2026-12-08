@@ -1,0 +1,15 @@
+{
+  "_provenance": {
+    "provider_sha256": "d16ad1a56d3b3535cb7cd87b54fab308e04b0f92536594984f907c58d6b25604",
+    "questie_sha256": "cd7e343a83e3003a8fbc6334000a862d49b1e9e2ba76b0cc346b7e0b486c7999",
+    "fixture": "database_fixture.py; exact native decoder bodies; deterministic map API model"
+  },
+  "Alliance": [
+    "d73ccc68e4f8ee62eabc1d4d2517f66cd7e0121867150cb494c0fde3d6e154b3",
+    "9b22893ab40548b2833c1011a4401f3238bdb983e1bb4d26d8397a26b098794b"
+  ],
+  "Horde": [
+    "83aaad04fe2ef862b641f3ee407f605cc7ae6295f54fbc1fd74b8c07637575fd",
+    "535db1e0aba86467a8d32daf07ba2b6c5146d79a1dbd8df601964734b8f7d95b"
+  ]
+}

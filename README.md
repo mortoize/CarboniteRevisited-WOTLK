@@ -87,3 +87,12 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Carbonite Revisited builds on the original Carbonite project and inherited data sets; their authors and component notices are retained. Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Local performance RC 0.4.6-RC6
+
+This local candidate is not published to GitHub. Install every folder from the installer ZIP, including the optional `ElvUI_CarboniteRevisited_Documentation` folder. Help content loads on first reading; chapter names remain available in the ElvUI tree. All ten languages and saved choices are preserved. Keep `MCR_IndoorData` with Carbonite; geometry loads only for a matching indoor destination. Keep existing WTF/SavedVariables. A full client restart discovers the added data folders. Offline checks do not replace native client acceptance.
+
+
+### Local performance RC 0.4.6-RC7
+
+Guild/friend event bursts now invalidate a runtime peer view; its consumers refresh before use. Native membership rules, friend order and wire protocols remain unchanged. Failed reads retain the last complete map while packet admission and friend recipients wait for a successful read. Portable original-code equivalence and failure-path tests are part of CI. This local RC is unpublished; native raid and reconnect acceptance remain pending.

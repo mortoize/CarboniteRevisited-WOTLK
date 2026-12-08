@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ACCEPT_89713B9C"]="Accept",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="Addon buttons / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="Add at least one stop.",
@@ -576,8 +581,8 @@ L.catalogs["enUS"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="Within my skill level",
  ["ZONE_42E8DC27"]="\nZone: ",
  ["ZONE_A8A06E4A"]="Zone",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ACCEPT_89713B9C"]="Elfogadás",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="Addon gombok / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="Adj hozzá legalább egy megállót.",
@@ -1153,8 +1158,8 @@ L.catalogs["huHU"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="A képességeimen belül",
  ["ZONE_42E8DC27"]="\nÖvezet: ",
  ["ZONE_A8A06E4A"]="Övezet",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ACCEPT_89713B9C"]="Akzeptieren",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="Addon-Buttons / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="Fügen Sie mindestens einen Stopp hinzu.",
@@ -1730,8 +1735,8 @@ L.catalogs["deDE"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="Innerhalb meiner Fähigkeiten",
  ["ZONE_42E8DC27"]="\nZone: ",
  ["ZONE_A8A06E4A"]="Zone",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ACCEPT_89713B9C"]="Accepter",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="Boutons d'ajout / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="Ajoutez au moins un arrêt.",
@@ -2307,8 +2312,8 @@ L.catalogs["frFR"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="Dans le cadre de mon niveau de compétence",
  ["ZONE_42E8DC27"]="\nZone: ",
  ["ZONE_A8A06E4A"]="Zone",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ACCEPT_89713B9C"]="Aceptar",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="Botones Addon / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="Añadir al menos una parada.",
@@ -2884,8 +2889,8 @@ L.catalogs["esES"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="Dentro de mi nivel de habilidad",
  ["ZONE_42E8DC27"]="\nZona: ",
  ["ZONE_A8A06E4A"]="Zona",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ACCEPT_89713B9C"]="Aceptar",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="Botones Addon / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="Añadir al menos una parada.",
@@ -3461,8 +3466,8 @@ L.catalogs["esMX"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="Dentro de mi nivel de habilidad",
  ["ZONE_42E8DC27"]="\nZona: ",
  ["ZONE_A8A06E4A"]="Zona",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ACCEPT_89713B9C"]="Принять",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="Кнопки аддона / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="Добавьте хотя бы одну остановку.",
@@ -4038,8 +4043,8 @@ L.catalogs["ruRU"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="В пределах моего уровня мастерства",
  ["ZONE_42E8DC27"]="\nЗона: ",
  ["ZONE_A8A06E4A"]="Зона",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ACCEPT_89713B9C"]="이름 *",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="추가 버튼 / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="적어도 1개의 정지를 추가하십시오.",
@@ -4615,8 +4620,8 @@ L.catalogs["koKR"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="내 기술 수준 내에서",
  ["ZONE_42E8DC27"]="\n지역: ",
  ["ZONE_A8A06E4A"]="(주)",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ACCEPT_89713B9C"]="接受",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="添加按钮 / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="添加至少一个站点。",
@@ -5192,8 +5197,8 @@ L.catalogs["zhCN"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="以我的能力水平",
  ["ZONE_42E8DC27"]="\n区: ",
  ["ZONE_A8A06E4A"]="区",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ACCEPT_89713B9C"]="接受",
  ["ADDON_BUTTONS_ADDONGOMBOK_133816F9"]="新增按鈕 / Addongombok",
  ["ADD_AT_LEAST_ONE_STOP_36EF7F1B"]="新增至少一個站點。",
@@ -5769,7 +5774,7 @@ L.catalogs["zhTW"]={
  ["WITHIN_MY_SKILL_LEVEL_7F52F0DA"]="以我的能力水平",
  ["ZONE_42E8DC27"]="\n區: ",
  ["ZONE_A8A06E4A"]="區",
-}
+} end
 L.englishIndex={
  ["\nZone: "]="ZONE_42E8DC27",
  [" (ascending)"]="ASCENDING_291EE28D",

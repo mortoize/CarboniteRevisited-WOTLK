@@ -9,12 +9,14 @@ function Q:Candidates()
     local db=MCR.Database
     if not db or not db.completionReady then return {} end
     if self.revision==db.revision and self.rows then return self.rows end
-    db:ReadPlayerContext();db:ReadAccepted()
     local keys=MCR.QuestieKeys
     local enemy=UnitFactionGroup('player')=='Horde' and 'A' or 'H'
     local rows={}
     for questID,quest in pairs(MCR.QuestieRecords) do
-        if db:CanOffer(questID,true) then
+        local available
+        if db.available then available=db.available[questID] and not (db.accepted and db.accepted[questID])
+        else available=db:CanOffer(questID,true) end
+        if available then
             local seen={}
             for kind=1,2 do
                 for _,id in pairs((quest.r[keys.startedBy] or {})[kind] or {}) do

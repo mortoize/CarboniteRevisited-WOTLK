@@ -1,3 +1,15 @@
+## 0.4.6-RC7 - 2026-12-08 (local, unpublished)
+
+- Coalesce repeated guild/friend peer-list work at actual reads, preserving all four consumers and both peer protocols.
+- Keep complete previous maps on native errors; bound read-driven retries, retain pending friend recipients and allow independent broadcasts.
+- Add portable original-RC6 equivalence, freshness, retry, reentry and opt-in diagnostic regressions to public CI. Native raid/FPS/disconnect acceptance remains separate.
+
+## 0.4.6-RC6 - 2026-12-07 (local, unpublished)
+
+Generation-bound sliced location/giver rebuild; one native context per refresh, dirty domains, fixed bag window. Atomic publication with legacy current-quest rebinding. Byte-identical IndoorPaths is a first-use LoD package.
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 0.4.6-RC3 — local locale display fix
 
 ## 0.4.6-RC5 — 2026-12-07

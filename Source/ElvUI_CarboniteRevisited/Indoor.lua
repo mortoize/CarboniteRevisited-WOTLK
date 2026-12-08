@@ -3,7 +3,7 @@ local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLoca
 -- Only the active destination is decoded. No game movement or input is automated.
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
-local I={}
+local I={dataState="not-ready"}
 MCR.Indoor=I
 local decodedRecord,decoded
 local function dist(x,y,a,b) return ((x-a)^2+(y-b)^2)^0.5 end
@@ -76,23 +76,42 @@ function I:Contains(p,x,y)
     end
 end
 
+-- Pure data only: safe in combat, and never loads for an unrelated target.
+function I:EnsureData()
+    if MCR.IndoorRecords then self.dataState="ready";return true end
+    if self.dataState=="loading" or self.dataState=="error" then return false end
+    self.dataState="loading"
+    local ok,reason
+    if LoadAddOn then
+        local success,value,err=pcall(LoadAddOn,"MCR_IndoorData")
+        ok=success and value;reason=success and err or value
+    end
+    if ok and MCR.IndoorRecords then self.dataState="ready";self.dataError=nil;return true end
+    self.dataState="error";self.dataError=tostring(reason or "MISSING")
+    if MCR.Print then MCR:Print("MCR_IndoorData: "..self.dataError) end
+    return false
+end
+
 function I:FindRecord(map,target)
     local entry=map.MWI[target.MaI]
     if not entry or not entry.Ove1 then return end
     local zx,zy=map:GZP(target.MaI,target.TMX,target.TMY)
     local best,bestDistance,ambiguous
-    for _,r in ipairs(MCR.IndoorRecords or {}) do
+    for index,r in ipairs(MCR.IndoorIndex or MCR.IndoorRecords or {}) do
         if entry.Ove1:lower()==r.zone:lower() and (entry.MaL1 or 0)==r.floor then
             local d=dist(zx/100*r.width,zy/100*r.height,r.x*r.width,r.y*r.height)
             local named=type(target.TaN1)=='string' and target.TaN1:find(r.name,1,true)
             if d<4 or (named and d<30) then
                 local score=named and d-100 or d
-                if not bestDistance or score<bestDistance-0.1 then best,bestDistance,ambiguous=r,score,false
+                if not bestDistance or score<bestDistance-0.1 then best,bestDistance,ambiguous=index,score,false
                 elseif math.abs(score-bestDistance)<0.1 then ambiguous=true end
             end
         end
     end
-    if not ambiguous then return best end
+    if not ambiguous and best then
+        if self:EnsureData() then return MCR.IndoorRecords[best] end
+        return nil,'data'
+    end
 end
 
 function I:Locate(polys,x,y,previous)
@@ -118,8 +137,8 @@ end
 -- height evidence only from the same corridor and continuous player motion.
 function I:ApproachIssue(map,target)
     if map.RMI~=target.MaI then return end
-    local r=self:FindRecord(map,target)
-    if not r then return end
+    local r,reason=self:FindRecord(map,target)
+    if not r then return reason=='data' and 'passage' or nil end
     local x,y=self:World(map,r,map.PlX,map.PlY,target.MaI)
     if dist(x,y,r.worldX,r.worldY)>170 then return end
     local state=map.MCRIndoor
@@ -140,9 +159,19 @@ function I:Next(map,target)
     if not map.MWI[map.RMI] or not map.MWI[target.MaI]
         or map:ITCZ(map.RMI)~=map:ITCZ(target.MaI) or map.MCRPositionReady~=true then map.MCRIndoor=nil;return end
     local state=map.MCRIndoor
+    if state and state.dataUnavailable then
+        if state.target==target and not MCR.IndoorRecords then return nil,true end
+        state=nil;map.MCRIndoor=nil
+    end
     if not state or state.target~=target then
-        local record=self:FindRecord(map,target)
-        if not record then map.MCRIndoor=nil;return end
+        local record,reason=self:FindRecord(map,target)
+        if not record then
+            if reason=='data' then
+                map.MCRIndoor={target=target,active=true,unavailable=true,arrived=false,dataUnavailable=true}
+                return nil,true
+            end
+            map.MCRIndoor=nil;return
+        end
         state={target=target,record=record}
         map.MCRIndoor=state
     end

@@ -1,12 +1,14 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.6-RC5",
-  "previous_version": "0.4.6-RC4",
+  "version": "0.4.6-RC7",
+  "previous_version": "0.4.6-RC6",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
-    "MCR_Nodes"
+    "MCR_Nodes",
+    "MCR_IndoorData",
+    "ElvUI_CarboniteRevisited_Documentation"
   ],
   "main_toc": "ElvUI_CarboniteRevisited/ElvUI_CarboniteRevisited.toc",
   "version_field": "Version",
@@ -26,7 +28,7 @@
     "ElvUI_CarboniteRevisited/Database/FishingAreas.lua": "Source/ElvUI_CarboniteRevisited/Database/FishingAreas.lua",
     "ElvUI_CarboniteRevisited/Database/GatherSnapshot.lua": "Source/ElvUI_CarboniteRevisited/Database/GatherSnapshot.lua",
     "ElvUI_CarboniteRevisited/Database/GuideVendors.lua": "Source/ElvUI_CarboniteRevisited/Database/GuideVendors.lua",
-    "ElvUI_CarboniteRevisited/Database/IndoorPaths.lua": "Source/ElvUI_CarboniteRevisited/Database/IndoorPaths.lua",
+    "ElvUI_CarboniteRevisited/Database/IndoorIndex.lua": "Source/ElvUI_CarboniteRevisited/Database/IndoorIndex.lua",
     "ElvUI_CarboniteRevisited/Database/MapDimensions.lua": "Source/ElvUI_CarboniteRevisited/Database/MapDimensions.lua",
     "ElvUI_CarboniteRevisited/Database/Provider.lua": "Source/ElvUI_CarboniteRevisited/Database/Provider.lua",
     "ElvUI_CarboniteRevisited/Database/QuestGiverSnapshot.lua": "Source/ElvUI_CarboniteRevisited/Database/QuestGiverSnapshot.lua",
@@ -562,6 +564,10 @@
     "ElvUI_CarboniteRevisited/docs/zhTW/chapter-9.md": "docs/zhTW/chapter-9.md",
     "ElvUI_CarboniteRevisited/docs/zhTW/installation.md": "docs/zhTW/installation.md",
     "ElvUI_CarboniteRevisited/docs/zhTW/localization.md": "docs/zhTW/localization.md",
+    "ElvUI_CarboniteRevisited_Documentation/ElvUI_CarboniteRevisited_Documentation.toc": "Source/ElvUI_CarboniteRevisited_Documentation/ElvUI_CarboniteRevisited_Documentation.toc",
+    "ElvUI_CarboniteRevisited_Documentation/GuideData.lua": "Source/ElvUI_CarboniteRevisited_Documentation/GuideData.lua",
+    "MCR_IndoorData/IndoorPaths.lua": "Source/MCR_IndoorData/IndoorPaths.lua",
+    "MCR_IndoorData/MCR_IndoorData.toc": "Source/MCR_IndoorData/MCR_IndoorData.toc",
     "MCR_Items/CarboniteItems.lua": "Source/MCR_Items/CarboniteItems.lua",
     "MCR_Items/MCR_Items.toc": "Source/MCR_Items/MCR_Items.toc",
     "MCR_Nodes/CarboniteNodes.lua": "Source/MCR_Nodes/CarboniteNodes.lua",
@@ -570,6 +576,10 @@
   "tests": [
     [
       "Development/localization.py",
+      "--check"
+    ],
+    [
+      "Development/indoor_index.py",
       "--check"
     ],
     [
@@ -610,10 +620,40 @@
       "Development",
       "-p",
       "test_display_labels.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lazy_documentation.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_database_budget.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_indoor_loading.py"
+    ],
+    [
+      "Development/test_peer_cache.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "README and visual identity RC for original WoW 3.3.5a.\n\n- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.\n- Centered README header with live CI, prerelease version, client, language, issue and support badges.\n- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.\n- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.\n\nThis is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.\n",
-  "previous_local_candidate": "0.4.6-RC2"
+  "release_notes": "Local performance RC, 2026-12-08. Not published to GitHub.\n\nCoalesce guild/friend notification bursts into a runtime-only dirty peer view. Refresh before every map, packet-admission and friend-recipient read. Preserve the native visible-roster builder, friend order, protocols and direct builder calls. On native failure retain the last complete pair, reject stale packet/recipient decisions, preserve queued messages and retry on demand after 0.25 seconds. Guild/zone broadcasts continue independently. Optional Monitor diagnostics contain bounded counters and timings only.\n\nPrior sliced database refresh and first-use help/indoor data remain. Original WoW3.3.5a/build12340/Interface30300/Lua5.1. Native cold-login, raid and combat reconnect acceptance remain pending.",
+  "previous_local_candidate": "0.4.6-RC6"
 }

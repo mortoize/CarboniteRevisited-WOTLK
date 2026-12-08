@@ -682,3 +682,30 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_database_budget.py
+!/Development/test_indoor_loading.py
+!/Development/test_lazy_documentation.py
+!/Development/tests/
+!/Development/tests/database_refresh_oracle.json
+!/Source/
+!/Source/ElvUI_CarboniteRevisited/
+!/Source/ElvUI_CarboniteRevisited/Database/
+!/Source/ElvUI_CarboniteRevisited/Database/IndoorIndex.lua
+!/Source/ElvUI_CarboniteRevisited_Documentation/
+!/Source/ElvUI_CarboniteRevisited_Documentation/ElvUI_CarboniteRevisited_Documentation.toc
+!/Source/ElvUI_CarboniteRevisited_Documentation/GuideData.lua
+!/Source/MCR_IndoorData/
+!/Source/MCR_IndoorData/IndoorPaths.lua
+!/Source/MCR_IndoorData/MCR_IndoorData.toc
+
+!/Development/database_fixture.py
+
+!/Development/indoor_index.py
+
+# Portable peer-view regressions and frozen original-code reference.
+!/Development/test_peer_cache.py
+!/Development/tests/peer_roster_rc6.json

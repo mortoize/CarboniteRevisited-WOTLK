@@ -44,17 +44,36 @@ end
 function B:AvailableQuests()
     local db=M.Database;if not M.ready or not db or not db.completionReady then return nil,'history'end
     local revision=self.availableRevision or 0
-    if self.availableCache and self.availableCache.revision==revision and self.availableCache.database==db then return self.availableCache.rows end
-    db:ReadPlayerContext();db:ReadAccepted();local rows={};local count=0
+    local generation=db.revision
+    if self.availableCache and self.availableCache.revision==revision and self.availableCache.generation==generation and self.availableCache.database==db then return self.availableCache.rows end
+    local snapshot=setmetatable({context=db.context,accepted=db.accepted,completed=db.completed,
+        completionReady=db.completionReady},{__index=db})
+    local availability=db.available
+    local rows={};local count=0
     for id,row in pairs(M.QuestieRecords or {})do
-        if db:CanOffer(id,true)then rows[#rows+1]={id=id,name=row.r[M.QuestieKeys.name],level=row.r[M.QuestieKeys.questLevel]}end
+        local available
+        if availability then available=availability[id]and not(snapshot.accepted and snapshot.accepted[id])
+        else available=snapshot:CanOffer(id,true)end
+        if available then rows[#rows+1]={id=id,name=row.r[M.QuestieKeys.name],level=row.r[M.QuestieKeys.questLevel]}end
         count=count+1;if count%64==0 and coroutine.running()then coroutine.yield()end
+        if generation~=db.revision or revision~=(self.availableRevision or 0)then return nil,'changed'end
     end
     table.sort(rows,function(a,b)return tostring(a.name)<tostring(b.name)end)
-    if revision==(self.availableRevision or 0)then self.availableCache={revision=revision,database=db,rows=rows}end
+    if revision==(self.availableRevision or 0)and generation==db.revision then self.availableCache={revision=revision,generation=generation,database=db,rows=rows}end
     return rows
 end
 local changes=CreateFrame('Frame')
-function B:InvalidateQuests()self.availableRevision=(self.availableRevision or 0)+1;self.availableCache=nil end
+function B:RegisterCallback(owner,callback)
+    if owner==nil or type(callback)~='function'then return false end
+    self.listeners=self.listeners or {};self.listeners[owner]=callback;return true
+end
+function B:UnregisterCallback(owner)if self.listeners then self.listeners[owner]=nil end end
+function B:InvalidateQuests(published)
+    self.availableRevision=(self.availableRevision or 0)+1;self.availableCache=nil
+    if published then for owner,callback in pairs(self.listeners or {})do
+        local ok,err=pcall(callback,owner,M.Database.revision)
+        if not ok and geterrorhandler then geterrorhandler()(err)end
+    end end
+end
 for _,event in ipairs({'QUEST_LOG_UPDATE','QUEST_QUERY_COMPLETE','PLAYER_LEVEL_UP','SKILL_LINES_CHANGED','UPDATE_FACTION','SPELLS_CHANGED','BAG_UPDATE','PLAYER_ENTERING_WORLD'})do changes:RegisterEvent(event)end
 changes:SetScript('OnEvent',function()B:InvalidateQuests()end)

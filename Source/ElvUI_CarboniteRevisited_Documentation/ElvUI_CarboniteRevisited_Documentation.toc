@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: ElvUI_CarboniteRevisited - Documentation
+## Version: 0.4.6-RC7
+## Dependencies: ElvUI_CarboniteRevisited
+## LoadOnDemand: 1
+GuideData.lua

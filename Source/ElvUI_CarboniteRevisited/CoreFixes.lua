@@ -330,3 +330,96 @@ function Areas:Draw(map,mapId,region,tip,selected)
         end
     end
 end
+
+
+-- The native event table marks this runtime-only view dirty. Readers refresh it
+-- before using peer membership or selecting a friend whisper recipient.
+local peerDirty, peerBusy, peerRetryAt = false, false, nil
+
+local function peerTrace()
+    local monitor = _G.MortoizeStabilityMonitor
+    if not monitor or not monitor.running or type(monitor.trace) ~= "table" then return end
+    local trace = monitor.trace
+    local row = trace.carbonitePeerCache
+    if row == nil then
+        row = {schema=1, revision="2026.12.08.1", events=0, checks=0, attempts=0,
+            successful=0, failures=0, busySkips=0, cooldownSkips=0,
+            totalMS=0, maxMS=0, invalidClock=0, frames={}}
+        trace.carbonitePeerCache = row
+    elseif type(row) ~= "table" or row.schema ~= 1 then
+        return
+    end
+    local frame = monitor.samples and monitor.samples.frames
+    local bucket
+    if type(frame) == "number" and frame >= 0 and frame < 8 and frame == math.floor(frame) then
+        bucket = row.frames[frame + 1]
+        if not bucket then
+            bucket = {frame=frame, events=0, attempts=0, totalMS=0}
+            row.frames[frame + 1] = bucket
+        end
+    end
+    return monitor, trace, row, bucket
+end
+
+function Nx.Com.MCRRosterDirty()
+    peerDirty = true
+    local _, _, row, bucket = peerTrace()
+    if row then
+        row.events = row.events + 1
+        if bucket then bucket.events = bucket.events + 1 end
+    end
+end
+
+function Fixes:EnsureCommRoster()
+    local monitor, trace, row, bucket = peerTrace()
+    if row then row.checks = row.checks + 1 end
+    if peerBusy then
+        if row then row.busySkips = row.busySkips + 1 end
+        return false
+    end
+    if not peerDirty then return true end
+    if peerRetryAt and GetTime() < peerRetryAt then
+        if row then row.cooldownSkips = row.cooldownSkips + 1 end
+        return false
+    end
+
+    local comm = Nx.Com
+    local previousNames, previousFriends = comm.PaN, comm.Fri
+    local generation = monitor and monitor.generation
+    local started = row and debugprofilestop and debugprofilestop()
+    if row then
+        row.attempts = row.attempts + 1
+        if bucket then bucket.attempts = bucket.attempts + 1 end
+    end
+    -- Clear before the call: an event raised during a read remains pending.
+    peerDirty, peerBusy, peerRetryAt = false, true, nil
+    local ok, failure = pcall(comm.OF_, comm)
+    peerBusy = false
+    if not ok then
+        comm.PaN, comm.Fri = previousNames, previousFriends
+        peerDirty, peerRetryAt = true, GetTime() + .25
+    end
+
+    if row and monitor.running and monitor.trace == trace and monitor.generation == generation
+        and trace.carbonitePeerCache == row then
+        row[ok and "successful" or "failures"] = row[ok and "successful" or "failures"] + 1
+        if started and debugprofilestop then
+            local elapsed = debugprofilestop() - started
+            if elapsed >= 0 and elapsed < math.huge then
+                row.totalMS = row.totalMS + elapsed
+                row.maxMS = math.max(row.maxMS, elapsed)
+                if bucket then bucket.totalMS = bucket.totalMS + elapsed end
+            else
+                row.invalidClock = row.invalidClock + 1
+            end
+        end
+    end
+    if not ok then
+        -- The old event handler reported errors before later consumers ran.
+        -- Retain the last complete pair and bound read-driven retries instead.
+        local handler = geterrorhandler and geterrorhandler()
+        if type(handler) == "function" then pcall(handler, failure) end
+        return false
+    end
+    return not peerDirty
+end
