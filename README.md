@@ -2,7 +2,7 @@
 
 # Mortoize's Carbonite Revisited
 
-[![CI](https://github.com/mortoize/CarboniteRevisited-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/CarboniteRevisited-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/CarboniteRevisited-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
+[![CI](https://github.com/mortoize/CarboniteRevisited-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/CarboniteRevisited-WOTLK/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/mortoize/CarboniteRevisited-WOTLK?label=release&style=flat)](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
 
 [![GitHub issues](https://img.shields.io/github/issues/mortoize/CarboniteRevisited-WOTLK?style=flat)](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?style=flat&logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
 
@@ -14,7 +14,7 @@
 
 **Explore maps, Quest objectives, gathering routes and character tools in an ElvUI-integrated Carbonite fork.**
 
-[Download RC](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.6-RC5/CarboniteRevisited-WOTLK-0.4.6-RC5.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.7/CarboniteRevisited-WOTLK-0.4.7.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -39,9 +39,9 @@
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [CarboniteRevisited-WOTLK-0.4.6-RC5.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.6-RC5/CarboniteRevisited-WOTLK-0.4.6-RC5.zip)
+**Download the installable ZIP:** [CarboniteRevisited-WOTLK-0.4.7.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.7/CarboniteRevisited-WOTLK-0.4.7.zip)
 
-Current version: **0.4.6-RC5** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.6-RC5). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current version: **0.4.7** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.7). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
@@ -54,6 +54,8 @@ Required dependencies: **ElvUI**. Install their matching original-WotLK versions
 - `ElvUI_CarboniteRevisited`
 - `MCR_Items`
 - `MCR_Nodes`
+- `MCR_IndoorData`
+- `ElvUI_CarboniteRevisited_Documentation`
 
 </details>
 
@@ -87,12 +89,3 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Carbonite Revisited builds on the original Carbonite project and inherited data sets; their authors and component notices are retained. Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-### Local performance RC 0.4.6-RC6
-
-This local candidate is not published to GitHub. Install every folder from the installer ZIP, including the optional `ElvUI_CarboniteRevisited_Documentation` folder. Help content loads on first reading; chapter names remain available in the ElvUI tree. All ten languages and saved choices are preserved. Keep `MCR_IndoorData` with Carbonite; geometry loads only for a matching indoor destination. Keep existing WTF/SavedVariables. A full client restart discovers the added data folders. Offline checks do not replace native client acceptance.
-
-
-### Local performance RC 0.4.6-RC7
-
-Guild/friend event bursts now invalidate a runtime peer view; its consumers refresh before use. Native membership rules, friend order and wire protocols remain unchanged. Failed reads retain the last complete map while packet admission and friend recipients wait for a successful read. Portable original-code equivalence and failure-path tests are part of CI. This local RC is unpublished; native raid and reconnect acceptance remain pending.

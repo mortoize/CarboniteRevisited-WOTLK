@@ -17,11 +17,10 @@ Guide -> Quest Givers shows Quest, Quest giver, Zone and Level together. Complet
 
 Search quest/giver/zone names or an exact quest ID. Row/icon and Navigate nearest / selected route to the actual NPC/object giver, never an item drop source. Quest-log and character requirement events refresh the view; navigation rechecks availability. Show Completed Quest Givers (map only) affects the map layer only. Live server scripting/phases and NPC presence still depend on the server.
 
-MAIN BUTTON AND MENU
-Right-click Carbonite for the tools menu. Help opens this EC chapter; Options opens ElvUI configuration. Show Map opens the map and Show Guide opens the Guide. Minimap buttons controls size/gaps/layout; Move buttons opens the native ElvUI anchor. Normal left click opens the map, middle click the Guide.
+Left click: map. Right click: ElvUI settings. Middle click: Guide. The minimap button has no context menu. Existing tools are available as buttons in the addon settings under Tools and shortcuts.
 
 GUIDE AND FAVORITES
-Open /mcr guide or Show Guide in the Carbonite menu. Choose Barber, Auctioneer, Banker, Mailbox or a Trainer category. The right pane lists actual destinations with name, zone, coordinates and route status. Search matches name and zone. Click a destination row or icon to navigate. Navigate nearest selects the nearest reachable destination among visible results; Navigate selected uses the selected destination. Class/Trainer folders remain browsable.
+Open the Guide with /mcr guide, middle click on Carbonite, or its settings button. Choose Barber, Auctioneer, Banker, Mailbox or a Trainer category. The right pane lists actual destinations with name, zone, coordinates and route status. Search matches name and zone. Click a destination row or icon to navigate. Navigate nearest selects the nearest reachable destination among visible results; Navigate selected uses the selected destination. Class/Trainer folders remain browsable.
 
 Enable Show On All Continents in the Guide menu to include verified destinations elsewhere. Empty searches, missing category data and uncertain player position each have an explanation. Unknown routes or floors never create invented destinations; the previous target is preserved. Only the Guide-owned destination is replaced; personal and other-addon waypoints remain. Results come from inherited Guide/NPC data and observed vendors, independently of retired Warehouse.
 

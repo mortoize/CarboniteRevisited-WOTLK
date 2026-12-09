@@ -9,6 +9,8 @@ Addonordner:
 - `ElvUI_CarboniteRevisited`
 - `MCR_Items`
 - `MCR_Nodes`
+- `MCR_IndoorData`
+- `ElvUI_CarboniteRevisited_Documentation`
 
 Sichern Sie SavedVariables mit dem Client, der vor einem Update geschlossen wurde. Primär gespeicherte Variablen: MCRLegacyData, MCRCombatOpts, MCRMapOpts, MCRGatherDB, MCRCharacterData, MCRPunkAttackers. Modulordner und alte Einstellungen aufbewahren; WTF nicht mit Dateien anderer überschreiben.
 

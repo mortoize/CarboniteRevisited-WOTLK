@@ -279,7 +279,7 @@
     },
     "MCR_FARM_ITEMID_NEAREST_SCHOOLS_6E8BEBF5": {
       "enUS": "/mcr farm <itemID> [nearest|schools]",
-      "huHU": "/mcr farm <itemID> [legközelebbi 124; iskolák]",
+      "huHU": "/mcr farm <itemID> [nearest|schools]",
       "deDE": "/mcr farm <itemID> [nächste|Schulen]",
       "frFR": "/mcr farm <itemID> [écoles les plus récentes]",
       "esES": "/mcr farm <itemID> [nearest|schools]",
@@ -483,7 +483,7 @@
     },
     "LOADED_QUESTS_0F3500DB": {
       "enUS": "; loaded quests: ",
-      "huHU": "; rakodott küldetések: ",
+      "huHU": "; betöltött questek: ",
       "deDE": "; geladene Quests: ",
       "frFR": "; quêtes chargées : ",
       "esES": "; misiones cargadas: ",
@@ -783,7 +783,7 @@
     },
     "ATTACKER_WARNING_COOLDOWN_SECONDS_E35DE1D4": {
       "enUS": "Attacker warning cooldown (seconds)",
-      "huHU": "A támadó figyelmeztető lehűlés (másodperc)",
+      "huHU": "Támadójelzés CD-je (másodperc)",
       "deDE": "Abklingzeit der Angreiferwarnung (Sekunden)",
       "frFR": "Refroidissement de l'avertissement d'attaque (secondes)",
       "esES": "Enfriamiento de alerta de atacante (segundos)",
@@ -927,7 +927,7 @@
     },
     "DISABLE_THE_ORIGINAL_CARBONITE_ENABLE_ELVUI_THEN_REL_01DBDF32": {
       "enUS": "Disable the original Carbonite, enable ElvUI, then reload the UI.",
-      "huHU": "Az eredeti karbonit kikapcsolása, engedélyezve ElvUIAztán újratölti az UI-t.",
+      "huHU": "Kapcsold ki az eredeti Carbonite-ot, engedélyezd az ElvUI-t, majd töltsd újra a UI-t.",
       "deDE": "Deaktivieren Sie das Original Carbonite, aktivieren Sie ElvUI und laden Sie dann die Benutzeroberfläche neu.",
       "frFR": "Désactiver le Carbonite original, activer ElvUI, puis recharger l'interface utilisateur.",
       "esES": "Desactivar el Carbonito original, habilitar ElvUI, y luego recargar la UI.",
@@ -1539,7 +1539,7 @@
     },
     "NEAREST_AVAILABLE_RANGE_BRACKET_FIRST_THEN_NAME_ABC_27235DC2": {
       "enUS": "Nearest available range bracket first, then name (ABC), then first detection time. Unknown distances are last. Class resolves from observed GUIDs without clicks or inspection. Layout changes apply outside combat without reload.",
-      "huHU": "A legközelebbi elérhető tartomány zárójel először, majd a név (ABC), majd az első észlelési idő. Az ismeretlen távolságok utolsók. Az osztály kattanás vagy ellenőrzés nélkül feloldódik a megfigyelt GUID- októl. Az elrendezési változások a csatán kívül, újratöltés nélkül alkalmazandók.",
+      "huHU": "Sorrend: legközelebbi ismert távolságsáv, név (ABC), első észlelés ideje. Az ismeretlen távolságok kerülnek a végére. A class a megfigyelt GUID alapján azonosul, kattintás és inspect nélkül. Az elrendezés harcon kívül, reload nélkül frissül.",
       "deDE": "Nächste verfügbare Bereich Klammer zuerst, dann Name (ABC), dann erste Erkennungszeit. Unbekannte Entfernungen sind die letzten. Die Klasse wird von beobachteten GUIDs ohne Klicks oder Inspektion aufgelöst. Layout-Änderungen gelten außerhalb des Kampfes ohne Nachladen.",
       "frFR": "Le plus proche support de plage disponible d'abord, puis le nom (ABC), puis la première fois de détection. Les distances inconnues sont les dernières. La classe se résout à partir des GUIDs observés sans clics ni inspection. Les changements de disposition s'appliquent à l'extérieur du combat sans recharger.",
       "esES": "El rango más cercano disponible primero, luego el nombre (ABC), después la primera vez de detección. Las distancias desconocidas son las últimas. Clase resuelve de GUIDs observados sin clics ni inspección. Los cambios de diseño se aplican fuera del combate sin recargar.",
@@ -1635,7 +1635,7 @@
     },
     "NO_PERMISSION_TO_VIEW_OFFICER_NOTE_872B235A": {
       "enUS": "No permission to view Officer Note.",
-      "huHU": "Nem nézhetem meg a jegyzettömböt.",
+      "huHU": "Nincs jogod az Officer Note olvasásához.",
       "deDE": "Keine Berechtigung zum Anzeigen von Officer Note.",
       "frFR": "Pas d'autorisation de voir l'agent Note.",
       "esES": "No hay permiso para ver la nota oficial.",
@@ -1743,7 +1743,7 @@
     },
     "OPPOSING_PLAYERS_OBSERVED_THROUGH_TARGET_MOUSEOVER_A_E28B8F05": {
       "enUS": "Opposing players observed through target, mouseover and combat log. Sanctuary areas (including Dalaran) are excluded by default; enable the sanctuary toggle to test there. Friendly cities such as Stormwind are not excluded. Dungeon and raid instances, battlegrounds, arenas and combat PvP zones are always disabled. Detection resumes after leaving according to your settings; party or raid membership in the open world does not disable it. Pins are approximate detection locations. No inspect or GS/GLS requests. No hidden-player radar or exact distance scan. Visible rows, width and row height apply outside combat without reload.",
-      "huHU": "Ellentétes játékosok által megfigyelt cél, egérutat és harci napló. Menedék területek (beleértve Dalaran) alapértelmezés szerint kizárják; lehetővé teszi, hogy a szentély ott is kipróbálhassa. Friendly olyan városok, mint Stormwind nem zárható ki. Dungeon és raid példányok, csatatér, arenas és harci PvP zónák mindig le vannak tiltva. A detektálás folytatódik, miután elhagyta a beállítások szerint; party vagy raid tagság a nyílt világban nem letiltja. Pins közelítő kimutatási helyek. Nincs ellenőrzés vagy GS/GLS requests. Nincs rejtett lejátszó radar vagy pontos távolság scan. Látható sorok, szélesség és sor magassága vonatkozik külső harc nélkül újratöltés.",
+      "huHU": "Ellenséges játékosok észlelése target, mouseover és combat log alapján. A sanctuary területek, köztük Dalaran, alapból ki vannak zárva; ottani próbához kapcsold be a sanctuary opciót. Baráti város, például Stormwind nincs kizárva. Dungeon, raid instance, battleground, arena és aktív PvP-zóna mindig tiltott. Kilépés után az észlelés a beállítások szerint folytatódik; nyílt világban a party- vagy raidtagság nem tiltja. A térképpontok közelítő észlelési helyek. Nincs inspect- vagy GS/GLS-lekérés, rejtettjátékos-radar vagy pontos távolságmérés. A sorok, a szélesség és a sormagasság harcon kívül, reload nélkül frissül.",
       "deDE": "Gegensätzliche Spieler durch Ziel, Maus-Over und Kampfprotokoll beobachtet. Schutzgebiete (einschließlich Dalaran) sind standardmäßig ausgeschlossen; aktivieren Sie den Schutzbereich, um dort zu testen. Freundlich-Städte wie Sturmwind sind nicht ausgeschlossen. Dungeon- und Raid-Instanzen, Schlachtfelder, Arenen und PvP-Kampfzonen sind immer deaktiviert. Die erkennung wird nach dem verlassen entsprechend ihren einstellungen fortgesetzt; die party- oder raid-mitgliedschaft in der offenen welt deaktiviert sie nicht. Pins sind ungefähre Erkennungsorte. Keine Inspektion oder GS/GLS requests. Kein Hidden-Player-Radar oder exakter Entfernungsscan. Sichtbare Reihen, Breite und Reihenhöhe gelten außerhalb des Kampfes ohne Nachladen.",
       "frFR": "Les joueurs opposés observés par la cible, la souris au-dessus et le journal de combat. Les zones de sanctuaires (y compris Dalaran) sont exclues par défaut; permettent au sanctuaire de s'y soumettre. Les villes Amical telles que Hurlevent ne sont pas exclues. Les cas de donjons et de raids, les champs de bataille, les arènes et les zones de PvP de combat sont toujours désactivés. La détection reprend après avoir quitté selon vos paramètres; parti ou l'adhésion raid dans le monde ouvert ne la désactive pas. Les broches sont des points de détection approximatifs.  Aucune inspection ni GS/GLS requests. Pas de radar de lecteur caché ou d'analyse exacte de distance. Les rangées visibles, la largeur et la hauteur des rangées s'appliquent au combat extérieur sans recharger.",
       "esES": "Opposing players observed through target, mouseover and combat log. Las áreas sanitarias (incluyendo Dalaran) están excluidas por defecto; permiten que el santuario se mueva para probar allí. Amistoso ciudades como Ventormenta no están excluidas. Las instancias de Dungeon y raid, campos de batalla, arenas y zonas de combate PvP siempre están deshabilitadas. La detección se reanudará después de salir según sus ajustes; la membresía del partido o la redada en el mundo abierto no lo deshabilita. Los pines son localizaciones de detección aproximadas. Sin inspección o GS/GLS requests. No hay radar de observación oculta ni escaneo de distancia exacto. Las filas visibles, la anchura y la altura de la hilera se aplican fuera del combate sin recarga.",
@@ -1767,7 +1767,7 @@
     },
     "PARTY_CONVERT_TO_RAID_TO_EDIT_GROUPS_25B0DB56": {
       "enUS": "Party / convert to Raid to edit groups",
-      "huHU": "Részt / átalakítani a Raid szerkesztése csoportok",
+      "huHU": "Party / a csoportok szerkesztéséhez alakítsd raiddé",
       "deDE": "Party / Konvertieren zu Raid, um Gruppen zu bearbeiten",
       "frFR": "Parti / convertir en Raid pour modifier des groupes",
       "esES": "Parte / convertir a Raid para editar grupos",
@@ -2031,7 +2031,7 @@
     },
     "SELECT_A_RAID_MEMBER_DRAG_ONTO_AN_EMPTY_SLOT_TO_MOVE_8B7FD4A6": {
       "enUS": "Select a raid member. Drag onto an empty slot to move; onto another member to swap.",
-      "huHU": "Válassz egy razzia tagot. Húzza egy üres helyre, hogy mozogjon; egy másik tag cserélhető.",
+      "huHU": "Válassz raidtagot. Üres helyre húzva áthelyezed; másik tagra húzva felcseréled őket.",
       "deDE": "Wählen Sie ein Raid-Mitglied. Ziehen Sie auf einen leeren Slot, um sich zu bewegen; auf ein anderes Mitglied zum Tauschen.",
       "frFR": "Sélectionnez un membre de raid.  Faites glisser sur une fente vide pour se déplacer; sur un autre membre pour échanger.",
       "esES": "Seleccione un miembro de la redada. Arrastre en una ranura vacía para moverse; a otro miembro para cambiar.",
@@ -2307,7 +2307,7 @@
     },
     "USAGE_MCR_FARM_ITEMID_NEAREST_SCHOOLS_C0E1885F": {
       "enUS": "Usage: /mcr farm <itemID> [nearest|schools]",
-      "huHU": "Használat: /mcr farm <itemID> [legközelebbi 124; iskolák]",
+      "huHU": "Használat: /mcr farm <itemID> [nearest|schools]",
       "deDE": "Nutzung: /mcr farm <itemID> [nächste|Schulen]",
       "frFR": "Utilisation: /mcr farm <itemID> [nearest=\"schools]",
       "esES": "Usage: /mcr farm <itemID> [nearest|schools]",
@@ -2751,7 +2751,7 @@
     },
     "CLASS_4F3A9BD0": {
       "enUS": "Class",
-      "huHU": "Osztály",
+      "huHU": "Class",
       "deDE": "Klasse",
       "frFR": "Classe",
       "esES": "Clase",
@@ -3015,7 +3015,7 @@
     },
     "ALT_LEFT_CLICK_TOGGLE_WATCH_LIST_CB27CD96": {
       "enUS": "Alt left click toggle Watch List",
-      "huHU": "A bal oldali kattintás a Watch List",
+      "huHU": "Alt + bal kattintás: Questtracker váltása",
       "deDE": "Alt links klicken Sie auf die Watch List",
       "frFR": "Alt gauche cliquez sur toggle Watch List",
       "esES": "Alt clic izquierdo de la lista de relojes",
@@ -3447,7 +3447,7 @@
     },
     "SHOW_FRIEND_AND_GUILD_POSITIONS_IN_CITY_E541AAFB": {
       "enUS": "Show friend and guild positions in city",
-      "huHU": "A barát és a céhek pozícióinak megjelenítése a városban",
+      "huHU": "Barátok és guildtagok helyzete a városban",
       "deDE": "Zeigen Sie Freund und Gildenpositionen in der Stadt",
       "frFR": "Montrer les positions de l'ami et de la guilde dans la ville",
       "esES": "Mostrar amigos y posiciones de gremio en la ciudad",
@@ -3723,7 +3723,7 @@
     },
     "ALT_LEFT_CLICK_MAP_9396FAF8": {
       "enUS": "Alt left click map",
-      "huHU": "A bal oldali kattintás",
+      "huHU": "Alt + bal kattintás a térképen",
       "deDE": "Alte linke Klickkarte",
       "frFR": "Alt gauche cliquez sur la carte",
       "esES": "Alt izquierdo click map",
@@ -3795,7 +3795,7 @@
     },
     "ALT_RIGHT_CLICK_MAP_9D73BF5D": {
       "enUS": "Alt right click map",
-      "huHU": "Jobb oldali kattintás",
+      "huHU": "Alt + jobb kattintás a térképen",
       "deDE": "Alt rechts klicken Karte",
       "frFR": "Alt droit clic carte",
       "esES": "Alt right click map",
@@ -4275,7 +4275,7 @@
     },
     "TO_GUILD_176744A9": {
       "enUS": " To guild",
-      "huHU": " A bűntudat",
+      "huHU": " Guildnek",
       "deDE": " Zunft",
       "frFR": " À la guilde",
       "esES": " Para el gremio",
@@ -4335,7 +4335,7 @@
     },
     "SHARE_QUEST_DATA_503A339C": {
       "enUS": "Share quest data",
-      "huHU": "A keresési adatok megosztása",
+      "huHU": "Questadatok megosztása",
       "deDE": "Quest-Daten teilen",
       "frFR": "Partager les données de quête",
       "esES": "Compartir datos de búsqueda",
@@ -4347,7 +4347,7 @@
     },
     "SHOW_QUEST_LIST_AND_DETAILS_SIDE_BY_SIDE_B3995805": {
       "enUS": "Show quest list and details side by side",
-      "huHU": "A keresési lista és a részletek megjelenítése egymás mellett",
+      "huHU": "Questlista és részletek egymás mellett",
       "deDE": "Questliste und Details nebeneinander anzeigen",
       "frFR": "Afficher la liste des quêtes et les détails côte à côte",
       "esES": "Mostrar lista de búsqueda y detalles lado a lado",
@@ -4371,7 +4371,7 @@
     },
     "SHOW_QUEST_ID_IN_LIST_A5C2EF5E": {
       "enUS": "Show quest id in list",
-      "huHU": "A keresési azonosító megjelenítése a listában",
+      "huHU": "Quest ID megjelenítése a listában",
       "deDE": "Quest-ID in der Liste anzeigen",
       "frFR": "Afficher l'identifiant de quête dans la liste",
       "esES": "Mostrar búsqueda id en la lista",
@@ -4383,7 +4383,7 @@
     },
     "OPEN_CARBONITE_QUEST_WINDOW_USING_ALT_L_044908F4": {
       "enUS": "Open Carbonite quest window using Alt-L",
-      "huHU": "Carbonite keresési ablak megnyitása az Alt- L használatával",
+      "huHU": "Carbonite Quest log megnyitása Alt+L-lel",
       "deDE": "Open Carbonite Questfenster mit Alt-L",
       "frFR": "Ouvrir la fenêtre de quête de Carbonite en utilisant Alt-L",
       "esES": "Abra la ventana de búsqueda de carbono con Alt-L",
@@ -4431,7 +4431,7 @@
     },
     "SHOW_QUEST_INFO_IN_TOOLTIPS_B105422A": {
       "enUS": "Show quest info in tooltips",
-      "huHU": "A keresési információk megjelenítése eszköztippekben",
+      "huHU": "Questadatok megjelenítése a tooltipekben",
       "deDE": "Quest-Infos in Tooltips anzeigen",
       "frFR": "Afficher les informations de quête dans tooltips",
       "esES": "Mostrar información de la búsqueda en puntas de herramientas",
@@ -4443,7 +4443,7 @@
     },
     "NUMBER_OF_QUEST_LEVELS_BELOW_PLAYER_LEVEL_TO_KEEP_IN_97276091": {
       "enUS": "Number of quest levels below player level to keep in memory",
-      "huHU": "A keresési szintek száma a játékos szint alatt, hogy tartsa a memóriában",
+      "huHU": "A játékos szintjénél legfeljebb ennyivel alacsonyabb szintű questek megőrzése",
       "deDE": "Anzahl der Quest-Levels unterhalb des Spielerlevels, die Sie im Gedächtnis behalten müssen",
       "frFR": "Nombre de niveaux de quête sous le niveau du joueur pour garder en mémoire",
       "esES": "Número de niveles de búsqueda por debajo del nivel de jugador para mantener en memoria",
@@ -4455,7 +4455,7 @@
     },
     "SHARE_QUEST_STATUS_WITH_PARTY_AND_SHOW_THEIRS_2867C030": {
       "enUS": "Share quest status with party and show theirs",
-      "huHU": "Megosztjuk a keresési státuszt a párttal, és megmutatjuk az övékét.",
+      "huHU": "Questállapot megosztása a partyval és a tagok állapotának megjelenítése",
       "deDE": "Teilen Sie den Quest-Status mit der Party und zeigen Sie ihre",
       "frFR": "Partager le statut de quête avec la partie et montrer le leur",
       "esES": "Compartir estado de búsqueda con partido y mostrar el suyo",
@@ -4467,7 +4467,7 @@
     },
     "AUTO_TURN_IN_QUESTS_WHEN_TALKING_TO_NPC_SHIFT_CTRL_I_A231F11A": {
       "enUS": "Auto turn in quests when talking to NPC (shift+ctrl inverts)",
-      "huHU": "Az NPC-vel való beszélgetéskor (eltolás + ctrl inverts) automatikusan forgassa a küldetéseket",
+      "huHU": "Questek automatikus leadása NPC-nél (Shift+Ctrl: fordított működés)",
       "deDE": "Automatisches Einschalten von Quests beim Gespräch mit NPC (shift+ctrl inverts)",
       "frFR": "Tourner automatiquement dans les quêtes en parlant à NPC (shift+ctrl inverse)",
       "esES": "Gire automáticamente en búsquedas cuando hable con NPC (invertencias de Shift+ctrl)",
@@ -4479,7 +4479,7 @@
     },
     "BROADCAST_QUEST_CHANGE_MESSAGES_TO_PARTY_4F7B194F": {
       "enUS": "Broadcast quest change messages to party",
-      "huHU": "Broadcast quest change üzenetek party",
+      "huHU": "Questváltozások megosztása a partyval",
       "deDE": "Senden Quest ändern Nachrichten an die Partei",
       "frFR": "La quête de diffusion change les messages à la fête",
       "esES": "La búsqueda de radio cambia los mensajes a la fiesta",
@@ -4503,7 +4503,7 @@
     },
     "SHOW_LEVEL_AND_PART_NUMBER_IN_QUEST_LINKS_CF0C6664": {
       "enUS": "Show level and part number in quest links",
-      "huHU": "A keresési linkek szintjének és részszámának megjelenítése",
+      "huHU": "Szint és rész sorszáma a questlinkekben",
       "deDE": "Level und Teilenummer in Quest-Links anzeigen",
       "frFR": "Afficher le niveau et le numéro de la partie dans les liens de quête",
       "esES": "Mostrar nivel y número de parte en enlaces de búsqueda",
@@ -4515,7 +4515,7 @@
     },
     "UPDATE_COMPLETED_QUEST_HISTORY_ON_LOGIN_GETS_FROM_SE_04AE31DD": {
       "enUS": "Update completed quest history on login (gets from server)",
-      "huHU": "Frissítés befejezett keresési előzmények bejelentkezéskor (kap a szerverről)",
+      "huHU": "Teljesített questek előzményeinek lekérése a szerverről belépéskor",
       "deDE": "Aktualisieren Sie den abgeschlossenen Questverlauf beim Login (erhält vom Server)",
       "frFR": "Mettre à jour l'historique des quêtes terminées sur la connexion (obtient depuis le serveur)",
       "esES": "Actualizar el historial de búsqueda completado en login (se obtiene del servidor)",
@@ -4527,7 +4527,7 @@
     },
     "ALWAYS_SHOW_WATCHED_QUEST_AREAS_ON_MAP_1CC58C4F": {
       "enUS": "Always show watched quest areas on map",
-      "huHU": "Mindig mutasd meg a térképen a keresési területeket",
+      "huHU": "Követett questek területe mindig látszódjon a térképen",
       "deDE": "Immer gesehene Questbereiche auf der Karte anzeigen",
       "frFR": "Afficher toujours les zones de quête sur la carte",
       "esES": "Mostrar siempre zonas de búsqueda observadas en el mapa",
@@ -4587,7 +4587,7 @@
     },
     "USE_ONE_COLOR_PER_QUEST_A9B49973": {
       "enUS": "Use one color per quest",
-      "huHU": "Egy szín használata keresésenként",
+      "huHU": "Questen belül egységes szín",
       "deDE": "Verwenden Sie eine Farbe pro Quest",
       "frFR": "Utiliser une couleur par quête",
       "esES": "Use un color por búsqueda",
@@ -4791,7 +4791,7 @@
     },
     "AUTO_WATCH_CHANGED_QUESTS_320744A7": {
       "enUS": "Auto watch changed quests",
-      "huHU": "Auto watch megváltozott küldetések",
+      "huHU": "Változó questek automatikus követése",
       "deDE": "Auto-Watch verändert Quests",
       "frFR": "Auto-watch change de quêtes",
       "esES": "El reloj automático cambió misiones",
@@ -4803,7 +4803,7 @@
     },
     "AUTO_REMOVE_WATCHED_QUESTS_WHEN_COMPLETED_CC389FF2": {
       "enUS": "Auto remove watched quests when completed",
-      "huHU": "Automatikus távolítsa el a megtekintett küldetéseket, ha befejezte",
+      "huHU": "Teljesített questek automatikus eltávolítása a trackerből",
       "deDE": "Auto Entfernen von beobachteten Quests, wenn sie abgeschlossen sind",
       "frFR": "Supprime automatiquement les quêtes observées une fois terminées",
       "esES": "Auto eliminar las misiones observadas cuando se completó",
@@ -4839,7 +4839,7 @@
     },
     "SHOW_DISTANCE_TO_QUEST_8E13A97B": {
       "enUS": "Show distance to quest",
-      "huHU": "Távolság mutatása a kereséshez",
+      "huHU": "Quest távolságának megjelenítése",
       "deDE": "Distanz zur Quest anzeigen",
       "frFR": "Afficher la distance vers la quête",
       "esES": "Mostrar la distancia a la búsqueda",
@@ -4863,7 +4863,7 @@
     },
     "QUEST_COMPLETE_COLOR_213A3973": {
       "enUS": "Quest complete color",
-      "huHU": "Teljes szín",
+      "huHU": "Teljesített quest színe",
       "deDE": "Quest Vollständige Farbe",
       "frFR": "Quest couleur complète",
       "esES": "Búsqueda de color completo",
@@ -4875,7 +4875,7 @@
     },
     "QUEST_INCOMPLETE_COLOR_450F13C1": {
       "enUS": "Quest incomplete color",
-      "huHU": "Nem teljes szín",
+      "huHU": "Befejezetlen quest színe",
       "deDE": "Suche unvollständige Farbe",
       "frFR": "Quest couleur incomplète",
       "esES": "Quest incompleto color",
@@ -4935,7 +4935,7 @@
     },
     "PUT_OBJECTIVE_COUNTS_BEFORE_OBJECTIVE_NAMES_E15D9E86": {
       "enUS": "Put objective counts before objective names",
-      "huHU": "A tárgyilagos számokat az objektív nevek elé kell helyezni",
+      "huHU": "Feladatszámlálók a feladatnevek előtt",
       "deDE": "Setzen Sie Objektiv zählt vor objektiven Namen",
       "frFR": "Mettre les comptes objectifs avant les noms objectifs",
       "esES": "Poner cuenta objetivas antes de nombres objetivos",
@@ -4959,7 +4959,7 @@
     },
     "HIDE_WHEN_IN_A_RAID_GROUP_F9D91C8C": {
       "enUS": "Hide when in a raid group",
-      "huHU": "Rejtsd el, ha egy rajtaütés csoport",
+      "huHU": "Elrejtés raidben",
       "deDE": "Verstecken Sie sich in einer Raid-Gruppe",
       "frFR": "Cacher quand dans un groupe de raid",
       "esES": "Ocultar cuando en un grupo de asalto",
@@ -5175,7 +5175,7 @@
     },
     "RESET_GLOBAL_AND_QUEST_OPTIONS_FB13E45A": {
       "enUS": "Reset global and quest options",
-      "huHU": "Globális és keresési lehetőségek újraindítása",
+      "huHU": "Általános és questbeállítások visszaállítása",
       "deDE": "Globale und Quest-Optionen zurücksetzen",
       "frFR": "Réinitialiser les options globales et de quête",
       "esES": "Reiniciar opciones globales y búsqueda",
@@ -6411,7 +6411,7 @@
     },
     "QUEST_LINE_SPACING_80A2C946": {
       "enUS": "Quest line spacing",
-      "huHU": "A négyzetes vonal távolsága",
+      "huHU": "Questlista sorköze",
       "deDE": "Questleinenabstand",
       "frFR": "Espacement de la ligne Quest",
       "esES": "Línea de búsqueda espaciamiento",
@@ -6459,7 +6459,7 @@
     },
     "QUEST_SIZE_7F281636": {
       "enUS": "Quest size",
-      "huHU": "A termék mérete",
+      "huHU": "Quest betűmérete",
       "deDE": "Quest-Größe",
       "frFR": "Taille de la quête",
       "esES": "Tamaño de la búsqueda",
@@ -6495,7 +6495,7 @@
     },
     "QUEST_WATCH_LINE_SPACING_23B472F6": {
       "enUS": "Quest watch line spacing",
-      "huHU": "Az ellenőrző vonal távolsága",
+      "huHU": "Questtracker sorköze",
       "deDE": "Streckenabstand der Quest-Uhrstrecke",
       "frFR": "Espacement des lignes de veille Quest",
       "esES": "Línea de relojes de búsqueda espaciamiento",
@@ -6507,7 +6507,7 @@
     },
     "QUEST_WATCH_SIZE_FF2FF44A": {
       "enUS": "Quest watch size",
-      "huHU": "Az óra mérete",
+      "huHU": "Questtracker betűmérete",
       "deDE": "Größe der Questuhr",
       "frFR": "Taille de la montre Quest",
       "esES": "Tamaño del reloj de búsqueda",
@@ -6519,7 +6519,7 @@
     },
     "QUESTS_AND_TRACKER_9FE57B1D": {
       "enUS": "Quests and tracker",
-      "huHU": "Küldetések és nyomkövető",
+      "huHU": "Questek és tracker",
       "deDE": "Quests und Tracker",
       "frFR": "Quests et traqueurs",
       "esES": "Búsquedas y rastreadores",
@@ -6912,6 +6912,78 @@
       "koKR": "이 대상 순위는 허용되지 않습니다.",
       "zhCN": "不允许这种目标军衔。",
       "zhTW": "不允許這種目標軍銜。"
+    },
+    "DESIGN_3EF4FE32D5": {
+      "enUS": "Right click: settings",
+      "huHU": "Jobb kattintás: beállítások",
+      "deDE": "Rechtsklick: Einstellungen",
+      "frFR": "Clic droit : paramètres",
+      "esES": "Clic derecho: ajustes",
+      "esMX": "Clic derecho: ajustes",
+      "ruRU": "Правая кнопка: настройки",
+      "koKR": "오른쪽 클릭: 설정",
+      "zhCN": "右键：设置",
+      "zhTW": "右鍵：設定"
+    },
+    "DESIGN_0006BAEB4E": {
+      "enUS": "Left click: map",
+      "huHU": "Bal kattintás: térkép",
+      "deDE": "Linksklick: Karte",
+      "frFR": "Clic gauche : carte",
+      "esES": "Clic izquierdo: mapa",
+      "esMX": "Clic izquierdo: mapa",
+      "ruRU": "Левая кнопка: карта",
+      "koKR": "왼쪽 클릭: 지도",
+      "zhCN": "左键：地图",
+      "zhTW": "左鍵：地圖"
+    },
+    "DESIGN_85B83902CA": {
+      "enUS": "Middle click: Guide",
+      "huHU": "Középső kattintás: Guide",
+      "deDE": "Mittelklick: Guide",
+      "frFR": "Clic milieu : Guide",
+      "esES": "Clic central: Guide",
+      "esMX": "Clic central: Guide",
+      "ruRU": "Средняя кнопка: Guide",
+      "koKR": "가운데 클릭: Guide",
+      "zhCN": "中键：Guide",
+      "zhTW": "中鍵：Guide"
+    },
+    "DESIGN_92438C0DAF": {
+      "enUS": "Shift-left: minimize | Alt-left: Quest tracker",
+      "huHU": "Shift-bal: összecsukás | Alt-bal: Quest tracker",
+      "deDE": "Shift-links: minimieren | Alt-links: Quest tracker",
+      "frFR": "Maj-gauche : réduire | Alt-gauche : Quest tracker",
+      "esES": "Mayús-izquierda: minimizar | Alt-izquierda: Quest tracker",
+      "esMX": "Mayús-izquierda: minimizar | Alt-izquierda: Quest tracker",
+      "ruRU": "Shift-левая: свернуть | Alt-левая: Quest tracker",
+      "koKR": "Shift-왼쪽: 최소화 | Alt-왼쪽: Quest tracker",
+      "zhCN": "Shift-左键：最小化 | Alt-左键：Quest tracker",
+      "zhTW": "Shift-左鍵：最小化 | Alt-左鍵：Quest tracker"
+    },
+    "DESIGN_TOOLS_AND_SHORTCUTS": {
+      "enUS": "Tools and shortcuts",
+      "huHU": "Eszközök és gyorsműveletek",
+      "deDE": "Werkzeuge und Schnellaktionen",
+      "frFR": "Outils et raccourcis",
+      "esES": "Herramientas y accesos directos",
+      "esMX": "Herramientas y accesos directos",
+      "ruRU": "Инструменты и быстрые действия",
+      "koKR": "도구 및 바로가기",
+      "zhCN": "工具和快捷操作",
+      "zhTW": "工具與快捷操作"
+    },
+    "DESIGN_DOCK_MODIFIERS": {
+      "enUS": "Shift-left: button dock | Alt-left: Quest tracker",
+      "huHU": "Shift-bal: addongombok | Alt-bal: Quest tracker",
+      "deDE": "Shift-links: Addon-Schaltflächen | Alt-links: Quest tracker",
+      "frFR": "Maj-gauche : boutons des addons | Alt-gauche : Quest tracker",
+      "esES": "Mayús-izquierda: botones de addons | Alt-izquierda: Quest tracker",
+      "esMX": "Mayús-izquierda: botones de addons | Alt-izquierda: Quest tracker",
+      "ruRU": "Shift-левая: кнопки аддонов | Alt-левая: Quest tracker",
+      "koKR": "Shift-왼쪽: 애드온 버튼 | Alt-왼쪽: Quest tracker",
+      "zhCN": "Shift-左键：插件按钮 | Alt-左键：Quest tracker",
+      "zhTW": "Shift-左鍵：插件按鈕 | Alt-左鍵：Quest tracker"
     }
   },
   "sourceIndex": {
@@ -7560,7 +7632,69 @@
     "Finish the pending operation outside combat.": "FINISH_THE_PENDING_OPERATION_OUTSIDE_COMBAT_DC1C5D56",
     "Előbb fejezd be a függő műveletet, harcon kívül.": "FINISH_THE_PENDING_OPERATION_OUTSIDE_COMBAT_DC1C5D56",
     "This target rank is not permitted.": "THIS_TARGET_RANK_IS_NOT_PERMITTED_5CE794E0",
-    "Ez a célrang nem engedélyezett.": "THIS_TARGET_RANK_IS_NOT_PERMITTED_5CE794E0"
+    "Ez a célrang nem engedélyezett.": "THIS_TARGET_RANK_IS_NOT_PERMITTED_5CE794E0",
+    "Right click: settings": "DESIGN_3EF4FE32D5",
+    "Jobb kattintás: beállítások": "DESIGN_3EF4FE32D5",
+    "Left click: map": "DESIGN_0006BAEB4E",
+    "Bal kattintás: térkép": "DESIGN_0006BAEB4E",
+    "Middle click: Guide": "DESIGN_85B83902CA",
+    "Középső kattintás: Guide": "DESIGN_85B83902CA",
+    "Shift-left: minimize | Alt-left: Quest tracker": "DESIGN_92438C0DAF",
+    "Shift-bal: összecsukás | Alt-bal: Quest tracker": "DESIGN_92438C0DAF",
+    "Tools and shortcuts": "DESIGN_TOOLS_AND_SHORTCUTS",
+    "Eszközök és gyorsműveletek": "DESIGN_TOOLS_AND_SHORTCUTS",
+    "Shift-left: button dock | Alt-left: Quest tracker": "DESIGN_DOCK_MODIFIERS",
+    "Shift-bal: addongombok | Alt-bal: Quest tracker": "DESIGN_DOCK_MODIFIERS"
   },
-  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency."
+  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
+  "reviewed_hungarian": [
+    "ALT_LEFT_CLICK_MAP_9396FAF8",
+    "ALT_LEFT_CLICK_TOGGLE_WATCH_LIST_CB27CD96",
+    "ALT_RIGHT_CLICK_MAP_9D73BF5D",
+    "ALWAYS_SHOW_WATCHED_QUEST_AREAS_ON_MAP_1CC58C4F",
+    "ATTACKER_WARNING_COOLDOWN_SECONDS_E35DE1D4",
+    "AUTO_REMOVE_WATCHED_QUESTS_WHEN_COMPLETED_CC389FF2",
+    "AUTO_TURN_IN_QUESTS_WHEN_TALKING_TO_NPC_SHIFT_CTRL_I_A231F11A",
+    "AUTO_WATCH_CHANGED_QUESTS_320744A7",
+    "BROADCAST_QUEST_CHANGE_MESSAGES_TO_PARTY_4F7B194F",
+    "CLASS_4F3A9BD0",
+    "DISABLE_THE_ORIGINAL_CARBONITE_ENABLE_ELVUI_THEN_REL_01DBDF32",
+    "HIDE_WHEN_IN_A_RAID_GROUP_F9D91C8C",
+    "LOADED_QUESTS_0F3500DB",
+    "MCR_FARM_ITEMID_NEAREST_SCHOOLS_6E8BEBF5",
+    "NEAREST_AVAILABLE_RANGE_BRACKET_FIRST_THEN_NAME_ABC_27235DC2",
+    "NO_PERMISSION_TO_VIEW_OFFICER_NOTE_872B235A",
+    "NUMBER_OF_QUEST_LEVELS_BELOW_PLAYER_LEVEL_TO_KEEP_IN_97276091",
+    "OPEN_CARBONITE_QUEST_WINDOW_USING_ALT_L_044908F4",
+    "OPPOSING_PLAYERS_OBSERVED_THROUGH_TARGET_MOUSEOVER_A_E28B8F05",
+    "PARTY_CONVERT_TO_RAID_TO_EDIT_GROUPS_25B0DB56",
+    "PUT_OBJECTIVE_COUNTS_BEFORE_OBJECTIVE_NAMES_E15D9E86",
+    "QUESTS_AND_TRACKER_9FE57B1D",
+    "QUEST_COMPLETE_COLOR_213A3973",
+    "QUEST_INCOMPLETE_COLOR_450F13C1",
+    "QUEST_LINE_SPACING_80A2C946",
+    "QUEST_SIZE_7F281636",
+    "QUEST_WATCH_LINE_SPACING_23B472F6",
+    "QUEST_WATCH_SIZE_FF2FF44A",
+    "RESET_GLOBAL_AND_QUEST_OPTIONS_FB13E45A",
+    "SELECT_A_RAID_MEMBER_DRAG_ONTO_AN_EMPTY_SLOT_TO_MOVE_8B7FD4A6",
+    "SHARE_QUEST_DATA_503A339C",
+    "SHARE_QUEST_STATUS_WITH_PARTY_AND_SHOW_THEIRS_2867C030",
+    "SHOW_DISTANCE_TO_QUEST_8E13A97B",
+    "SHOW_FRIEND_AND_GUILD_POSITIONS_IN_CITY_E541AAFB",
+    "SHOW_LEVEL_AND_PART_NUMBER_IN_QUEST_LINKS_CF0C6664",
+    "SHOW_QUEST_ID_IN_LIST_A5C2EF5E",
+    "SHOW_QUEST_INFO_IN_TOOLTIPS_B105422A",
+    "SHOW_QUEST_LIST_AND_DETAILS_SIDE_BY_SIDE_B3995805",
+    "TO_GUILD_176744A9",
+    "UPDATE_COMPLETED_QUEST_HISTORY_ON_LOGIN_GETS_FROM_SE_04AE31DD",
+    "USAGE_MCR_FARM_ITEMID_NEAREST_SCHOOLS_C0E1885F",
+    "USE_ONE_COLOR_PER_QUEST_A9B49973",
+    "DESIGN_3EF4FE32D5",
+    "DESIGN_0006BAEB4E",
+    "DESIGN_85B83902CA",
+    "DESIGN_92438C0DAF",
+    "DESIGN_TOOLS_AND_SHORTCUTS",
+    "DESIGN_DOCK_MODIFIERS"
+  ]
 }

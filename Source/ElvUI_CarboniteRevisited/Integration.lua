@@ -241,6 +241,7 @@ function MCR:BuildOptions()
         }},
     }
     args.minimapButtons=self:MinimapButtonOptions()
+    if self.LauncherToolsOptions then args.launcherTools=self:LauncherToolsOptions() end
     if self.ListOptions then args.lists=self:ListOptions() end
     args.gathering=self:GatherOptions()
     args.favorites={type='group',name=function() return __m('Favourites') end,order=58,args={

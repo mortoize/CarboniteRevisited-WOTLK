@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — 简体中文
 
-> 版本 `0.4.6-RC5` 文档（RC 预发布版本）。
+> 版本 `0.4.7` 文档（稳定版本）。
 
 - [安装和更新](installation.md)
 - [拼写本 - 0.4.0-β30:完全替换](chapter-1.md)

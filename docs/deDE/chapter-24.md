@@ -1,7 +1,7 @@
 # Favoriten: persönliche Orte und Routen
 
 BESTIMMUNGEN: PERSÖNLICHE PLÄNE UND ROUTEN
-Öffnen Sie /mcr favourites, /mcr favorites oder /mcr fav, Zeigen Sie Favoriten im Carbonite-Rechtsklickmenü oder ElvUI -> Carbonite Revisited -> Favourites -> Open. Orte, Routen und Kommentare speichern. Ordner organisieren Sammlungen und Unterordner; Sammlungen enthalten Einträge. Favoriten haben eine unabhängige EN/HU-Schnittstellenoption; ändernde Hilfesprache ändert sich immer noch nur Hilfe.
+Öffne Favourites mit /mcr fav oder /ec -> Carbonite Revisited -> Favourites. Orte, Routen und Kommentare speichern. Ordner organisieren Sammlungen und Unterordner; Sammlungen enthalten Einträge. Favoriten haben eine unabhängige EN/HU-Schnittstellenoption; ändernde Hilfesprache ändert sich immer noch nur Hilfe.
 
 Rettet einen Platz
 Wählen oder erstellen Sie eine Sammlung und klicken Sie auf Hinzufügen. Wählen Sie Typ: Ort. Aktivieren Sie den Speichern in Sammlungsauswahl, benennen Sie den Eintrag und wählen Sie Meine Position, Aktuelles Ziel, Karte auswählen oder Ausgewählter Ort. Sie können auch einen Zonennamen oder Carbonite-Karten-ID, Boden und X/Y Prozentsätze eingeben. Die durchsuchte Karte und die physische Spielerposition sind getrennt: Meine Position verwendet ein neues verifiziertes Sample. Unbekannte Ziele oder nicht übereinstimmende Stockwerke zeigen einen Grund, anstatt Koordinaten zu erfinden.

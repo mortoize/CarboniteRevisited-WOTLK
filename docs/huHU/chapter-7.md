@@ -1,6 +1,6 @@
 # Questek és gathering
 
-A beépített questadatbázis referencia, a szerver questnaplója és készültségi válasza az aktuális állapot. Ismeretlen vagy hibásan illeszkedő objective nem kaphat egy másik célhoz tartozó pontot. A /mcr quest ID megmutatja, milyen cél vagy követelmény tartozik az adott questhez. Egyes célok eventindító pontok, tárgygyártás, reputáció vagy használati feltétel; ezekhez nem mindig tartozik ellenség-spawnpont.
+A beépített questadatbázis referencia, a szerver questnaplója és készültségi válasza az aktuális állapot. Ismeretlen vagy hibásan illeszkedő objective nem kaphat egy másik célhoz tartozó pontot. A /mcr quest ID megmutatja, milyen cél vagy követelmény tartozik az adott questhez. Egyes célok eventindító pontok, itemgyártás, reputáció vagy használati feltétel; ezekhez nem mindig tartozik ellenség-spawnpont.
 
 A térképi objective-pont lehet több lehetséges forrás egyike. Egy lánc korábbi questjét az addon nem tekinti pusztán a lánc alapján bizonyítottan teljesítettnek. Zóna- és questváltozáskor a szükséges helyszínek frissülnek; az ismételt objective-számlálók nem indítanak folyamatos teljes adatbázis-újraépítést.
 

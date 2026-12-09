@@ -17,11 +17,10 @@ A Guide -> Quest Givers a karakter által felvehető questeket mutatja: Quest, Q
 
 Keress quest/giver/zóna névre vagy pontos quest ID-ra. A sor/ikon és a Navigate nearest / selected a tényleges NPC/object giverhez navigál. Item drophelyet nem jelölünk givernek. Questlog és karakterkövetelmény változásakor frissül; kattintáskor újraellenőriz. A Show Completed Quest Givers (map only) kizárólag a térképi rétegre vonatkozik. Egyedi élő szerveres script/phase és NPC-jelenlét külön kliensadat.
 
-FŐGOMB ÉS MENÜ
-Jobb kattintás a Carbonite gombon nyitja az eszközmenüt. A Help ezt az EC-fejezetet, az Options az ElvUI konfigurációt nyitja. Show Map: térkép, Show Guide: Guide. Minimap buttons: méret/rés/elrendezés; Move buttons: natív ElvUI horgony. A normál bal kattintás a térképet, középső kattintás a Guide-ot nyitja.
+Bal kattintás: térkép. Jobb kattintás: ElvUI-beállítások. Középső kattintás: Guide. A minimapgombnak nincs kontextmenüje. A korábbi eszközök az addon beállításainál, az Eszközök és gyorsműveletek szakasz gombjairól érhetők el.
 
 GUIDE ÉS FAVORITES
-/mcr guide vagy a C menü Show Guide sora nyitja a keresőt. Válassz például Barber, Auctioneer, Banker, Mailbox vagy Trainer kategóriát. Jobbra valódi célpontlista jelenik meg névvel, zónával, koordinátával és útvonalállapottal. A kereső a nevet és zónát szűri. Egy célpont sorára vagy ikonjára kattintva navigáció indul; Navigate nearest a látható találatok közül a ténylegesen elérhető legközelebbit választja. Navigate selected a kijelölt célra indul. A Class/Trainer mappák továbbra is böngészhetők.
+A Guide a /mcr guide paranccsal, a Carbonite középső kattintásával vagy a beállítások megfelelő gombjával nyitható. Válassz például Barber, Auctioneer, Banker, Mailbox vagy Trainer kategóriát. Jobbra valódi célpontlista jelenik meg névvel, zónával, koordinátával és útvonalállapottal. A kereső a nevet és zónát szűri. Egy célpont sorára vagy ikonjára kattintva navigáció indul; Navigate nearest a látható találatok közül a ténylegesen elérhető legközelebbit választja. Navigate selected a kijelölt célra indul. A Class/Trainer mappák továbbra is böngészhetők.
 
 Ha nincs helyi célpont, a Guide menü Show On All Continents opciójával más kontinensek ellenőrzött adatai is láthatók. Üres keresés, hiányzó kategóriaadat vagy bizonytalan játékospozíció külön magyarázatot kap. Ismeretlen út vagy emelet esetén nem készül kitalált cél; a korábbi cél megmarad. A Guide saját célját cseréli, más addon vagy személyes waypoint megmarad. A lista forrása az örökölt Guide/NPC adat és a megfigyelt vendor, nem a kivett Warehouse.
 

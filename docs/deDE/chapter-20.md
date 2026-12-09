@@ -1,7 +1,6 @@
 # Minimap-Buttons: Größe, Abstand und Layout
 
-RICHTIGER OBERE
-Der große Carbonite-Button beginnt separat in der oberen rechten Ecke. Linksklick öffnet die Karte, rechtsklicken Sie auf das native Menü und mitten auf den Guide. Das Schließen der Karte verbirgt sie nicht.
+Linksklick: Karte. Rechtsklick: ElvUI-Einstellungen. Mittelklick: Guide. Die Minimap-Schaltfläche hat kein Kontextmenü. Die bisherigen Werkzeuge sind als Schaltflächen unter Werkzeuge und Schnellaktionen in den Addon-Einstellungen verfügbar.
 
 BEWEGUNG UND POSITION
 Unter /mcr buttons wählen Sie Move-Buttons. Ziehen Sie die Carbonite-Tasten im ElvUI-Move-Modus ankern und verwenden Sie dann die native Sperrtaste. Der C-Starter und das Tablett bewegen sich zusammen; die Position wird im ElvUI-Profil gespeichert. Reset-Tastenposition stellt nur die obere rechte Position wieder her; Reset-Tastenlayout stellt Größen/gaps/shape wieder her. Bewegung ist im Kampf behindert. Nahe dem linken und unteren Rand wächst die Schale zum Siebinneren hin an.

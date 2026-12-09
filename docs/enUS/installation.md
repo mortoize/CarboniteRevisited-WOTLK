@@ -9,6 +9,8 @@ Addon folders:
 - `ElvUI_CarboniteRevisited`
 - `MCR_Items`
 - `MCR_Nodes`
+- `MCR_IndoorData`
+- `ElvUI_CarboniteRevisited_Documentation`
 
 Back up SavedVariables with the client closed before an update. Primary stored variables: MCRLegacyData, MCRCombatOpts, MCRMapOpts, MCRGatherDB, MCRCharacterData, MCRPunkAttackers. Preserve module folders and old settings; do not overwrite WTF with someone else's files.
 

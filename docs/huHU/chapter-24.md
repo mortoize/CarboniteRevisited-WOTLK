@@ -1,7 +1,7 @@
 # Favourites: saját helyek és útvonalak
 
 FAVOURITES: SAJÁT HELYEK ÉS ÚTVONALAK
-Megnyitás: /mcr favourites, /mcr favorites vagy /mcr fav; a Carbonite gomb jobb kattintásos menüjében Show Favorites; ElvUI -> Carbonite Revisited -> Favourites -> Open. Az ablak mentett helyeket, útvonalakat és koordináta nélküli megjegyzéseket kezel. A mappa gyűjteményeket és almappákat rendszerez; a gyűjtemény az elemeket tartalmazza. A felület EN/HU nyelve a Favourites saját opciója, a súgó nyelvétől külön.
+A Favourites a /mcr fav paranccsal vagy az /ec -> Carbonite Revisited -> Favourites oldalon nyitható. Az ablak mentett helyeket, útvonalakat és koordináta nélküli megjegyzéseket kezel. A mappa gyűjteményeket és almappákat rendszerez; a gyűjtemény az elemeket tartalmazza. A felület EN/HU nyelve a Favourites saját opciója, a súgó nyelvétől külön.
 
 HELY MENTÉSE
 Válassz vagy hozz létre gyűjteményt, majd Add / Hozzáadás. Type / Típus: Place / Hely. A Save into / Mentés ide választóban ellenőrizd a célgyűjteményt. Adj nevet, majd válassz forrást: My position / Saját helyem, Current target / Aktuális cél, Pick on map / Térképről, Selected place / Kijelölt hely. Kézzel a zóna neve vagy Carbonite map ID, az emelet és X/Y százalék is megadható. A térképen kijelölt és a játékos fizikai helyzete külön adat: saját helyet csak friss, ellenőrzött mintából mentünk. Ismeretlen cél vagy rossz emelet konkrét hibát ad, nem gyárt 0,0 pontot.

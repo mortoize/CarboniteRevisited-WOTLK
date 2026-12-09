@@ -1,7 +1,6 @@
 # Botones Minimap: tamaño, espaciamiento y diseño
 
-TOP-RIGHT CORNER
-El gran botón Carbonito comienza por separado en la esquina superior derecha. El clic izquierdo abre el mapa, haga clic derecho en el menú nativo y haga clic en el centro de la Guía. Cerrar el mapa no lo oculta.
+Clic izquierdo: mapa. Clic derecho: ajustes ElvUI. Clic central: Guide. El botón del minimapa no tiene menú contextual. Las herramientas existentes están disponibles mediante botones en Herramientas y accesos directos de los ajustes del addon.
 
 MOVIMIENTO Y POSICIÓN
 En /mcr buttons seleccione Mover botones. Arrastre el anclaje de botones Carbonita en ElvUI modo de movimiento, y luego utilice el botón de bloqueo nativo. El lanzador C y la bandeja se mueven juntos; la posición se guarda en el perfil ElvUI. La posición del botón de reiniciar sólo restaura la posición superior derecha; el diseño del botón Reset restaura los tamaños/gapsX/shape. El movimiento es deshabilitado en combate. Cerca de los bordes izquierdo y inferior, la bandeja crece hacia el interior de la pantalla.

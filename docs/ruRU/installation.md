@@ -9,6 +9,8 @@
 - `ElvUI_CarboniteRevisited`
 - `MCR_Items`
 - `MCR_Nodes`
+- `MCR_IndoorData`
+- `ElvUI_CarboniteRevisited_Documentation`
 
 Резервное копирование сохраненных переменных с клиентом, закрытым перед обновлением. Основные хранимые переменные: MCRLegacyData, MCRCombatOpts, MCRMapOpts, MCRGatherDB, MCRCharacterData, MCRPunkAttackers. Сохраните папки модулей и старые настройки; не перезаписывайте WTF с чужими файлами.
 

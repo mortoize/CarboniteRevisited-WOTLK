@@ -9,6 +9,8 @@
 - `ElvUI_CarboniteRevisited`
 - `MCR_Items`
 - `MCR_Nodes`
+- `MCR_IndoorData`
+- `ElvUI_CarboniteRevisited_Documentation`
 
 在更新前關閉客戶端後備份SavedVariables.  主要儲存變數:MCRLegacyData,MCRCombatOpts,MCRMapOpts,MCRGatherDB,MCRCharacterData,MCRPunkAttackers. 儲存模組資料夾和舊設定; 不要覆蓋其它檔案的 WTF 。
 

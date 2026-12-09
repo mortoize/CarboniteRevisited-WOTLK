@@ -1,5 +1,5 @@
 ## Interface: 30300
-## Title: MCR_Transfer
+## Title: |cffd7b56dMCR_Transfer|r
 ## Version: 1.01
 ## Author: Carbon Based Creations, LLC
 ## Notes: Copyright 2008-2010 Carbon Based Creations, LLC.  Used to transfer Warehouse data between accounts.

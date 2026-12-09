@@ -9,6 +9,8 @@ Carpetas de los addons:
 - `ElvUI_CarboniteRevisited`
 - `MCR_Items`
 - `MCR_Nodes`
+- `MCR_IndoorData`
+- `ElvUI_CarboniteRevisited_Documentation`
 
 Retrocede GuardarVariables con el cliente cerrado antes de una actualización. Principales variables almacenadas: MCRLegacyData, MCRCombatOpts, MCRMapOpts, MCRGatherDB, MCRCharacterData, MCRPunkAttackers. Preserve carpetas de módulos y configuraciones antiguas; no sobreescribir WTF con los archivos de otra persona.
 

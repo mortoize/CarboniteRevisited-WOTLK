@@ -257,13 +257,68 @@ function L:EnhanceMenu()
     menu:AdI1(0,'Minimap buttons',function() MCR:OpenOptions('Buttons') end)
     menu:AdI1(0,'Move buttons',function() MCR.MinimapDock:MoveButtons() end)
 end
+-- Keep historical commands available while the minimap itself has direct actions.
+local minimapClick=Nx.NXMiniMapBut.NXOnClick
+function Nx.NXMiniMapBut:NXOnClick(button,...)
+    if button=="RightButton" then return MCR:OpenOptions() end
+    return minimapClick(self,button,...)
+end
+function Nx.NXMiniMapBut:NXOnEnter()
+    local tip=GameTooltip;tip:SetOwner(this or MCR_NXMiniMapBut,"ANCHOR_LEFT")
+    tip:SetText("|cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r")
+    tip:AddLine(MCR:Text("Left click: map","Bal kattintás: térkép"),1,1,1)
+    tip:AddLine(MCR:Text("Middle click: Guide","Középső kattintás: Guide"),1,1,1)
+    tip:AddLine(MCR:Text("Right click: settings","Jobb kattintás: beállítások"),1,1,1)
+    if MCR.MinimapDock and MCR.MinimapDock.enabled then
+        tip:AddLine(MCR:Text("Shift-left: button dock | Alt-left: Quest tracker","Shift-bal: addongombok | Alt-bal: Quest tracker"),1,1,1)
+    else
+        tip:AddLine(MCR:Text("Shift-left: minimize | Alt-left: Quest tracker","Shift-bal: összecsukás | Alt-bal: Quest tracker"),1,1,1)
+    end
+    tip:Show()
+end
 local initialize=Nx.NXMiniMapBut.Ini
 function Nx.NXMiniMapBut:Ini(...) initialize(self,...);L:EnhanceMenu() end
 L:EnhanceMenu()
+-- Preserve the existing tools and callbacks as ordinary EC controls. The
+-- minimap right click goes straight to settings, never to this legacy menu.
+function MCR:LauncherToolsOptions()
+    local args = {}
+    local menu = Nx.NXMiniMapBut.Men
+    for index, item in ipairs(menu and menu.Ite1 or {}) do
+        if item.Fun and not item.Spa and not item.Sli and not item.SuM then
+            local entry = item
+            local function unavailable()
+                return combat() or entry.ShS and entry.ShS < 0
+                    or entry.Tex=='Move buttons' and not (Nx:GGO().MapMMButOwn and E.CreateMover)
+            end
+            local function run(value)
+                if unavailable() then return end
+                if entry.Che1 then
+                    local checked=value==true or value==1
+                    if checked==(entry.Che==true or entry.Che==1) then return end
+                    entry:SetChecked(checked);Nx.Men:ChU(entry)
+                end
+                if not entry.Che1 and (entry.Tex:match('^Show ') or entry.Tex=='Start Demo') and E.Config_CloseWindow then E:Config_CloseWindow() end
+                return entry.Fun(entry.Use, entry, entry.Use)
+            end
+            args['tool'..index] = {
+                type=entry.Che1 and 'toggle' or 'execute', order=index,
+                name=function() return __m(entry.Tex) end, disabled=unavailable,
+            }
+            if entry.Che1 then
+                args['tool'..index].get=function() return entry.Che==true or entry.Che==1 end
+                args['tool'..index].set=function(_, value) run(value) end
+            else args['tool'..index].func=run end
+        end
+    end
+    return {type='group',inline=true,order=2.5,name=self:Text('Tools and shortcuts','Eszközök és gyorsműveletek'),args=args}
+end
 local menuUpdate=Nx.Men.Upd
 function Nx.Men:Upd(...)
     local height=menuUpdate(self,...)
     U:Frame(self.MaF)
+    local color=E.media and E.media.backdropcolor or {.1,.1,.1}
+    self.MaF:SetBackdropColor(color[1],color[2],color[3],1)
     local y=8;local rowHeight=math.max(22,(E.db.general.fontSize or 11)+10)
     for _,item in ipairs(self.Ite1) do
         if item.ShS then
@@ -271,7 +326,18 @@ function Nx.Men:Upd(...)
             elseif item.Frm then
                 local itemHeight=rowHeight+(item.Sli and 14 or 0)
                 rect(item.Frm,self.MaF,8,y,self.Wid-16,itemHeight)
-                if item.TFS1 then U:Font(item.TFS1,11);rect(item.TFS1,item.Frm,20,3,self.Wid-42,rowHeight-4) end
+                if item.TFS1 then U:Font(item.TFS1,11);rect(item.TFS1,item.Frm,20,3,self.Wid-42,rowHeight-4);item.TFS1:SetWordWrap(false) end
+                item.mcrClipped=(item.mcrNaturalWidth or 0)>self.Wid-42
+                if not item.mcrCaptionHook then
+                    item.mcrCaptionHook=true
+                    local entry=item
+                    item.Frm:HookScript('OnEnter',function(frame)
+                        if entry.mcrClipped then GameTooltip:SetOwner(frame,'ANCHOR_RIGHT');GameTooltip:SetText(entry.Tex,1,1,1,true);GameTooltip:Show() end
+                    end)
+                    item.Frm:HookScript('OnLeave',function(frame)
+                        if GameTooltip:GetOwner()==frame then GameTooltip:Hide() end
+                    end)
+                end
                 if item.ChF1 then item.ChF1:ClearAllPoints();item.ChF1:SetPoint('LEFT',item.Frm,'LEFT',1,0) end
                 if item.SlF then item.SlF:ClearAllPoints();item.SlF:SetPoint('TOPLEFT',item.Frm,'TOPLEFT',12,-rowHeight) end
                 y=y+itemHeight+2
@@ -290,8 +356,20 @@ function Nx.Men:Ope(...)
             end
         end
     end
-    self.Wid=math.max(240,self.Wid)
-    return openMenu(self,...)
+    if not self.mcrMeasure then self.mcrMeasure=self.MaF:CreateFontString(nil,'OVERLAY');self.mcrMeasure:Hide() end
+    U:Font(self.mcrMeasure,11,'semantic')
+    local width=math.max(240,self.Wid)
+    for _,item in ipairs(self.Ite1) do
+        if item.ShS and item.Tex then
+            self.mcrMeasure:SetText(item.Tex)
+            item.mcrNaturalWidth=self.mcrMeasure:GetStringWidth()
+            width=math.max(width,item.mcrNaturalWidth+64)
+        end
+    end
+    self.Wid=math.min(width,UIParent:GetWidth()-24)
+    local result=openMenu(self,...)
+    self.MaF:SetFrameStrata('FULLSCREEN_DIALOG');self.MaF:SetFrameLevel(180);self.MaF:Raise()
+    return result
 end
 local menuMouseDown=Nx.Men.I_OMD
 function Nx.Men:I_OMD(button,...)

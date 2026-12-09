@@ -1,7 +1,7 @@
 # Favourites: personal places and routes
 
 FAVOURITES: PERSONAL PLACES AND ROUTES
-Open /mcr favourites, /mcr favorites or /mcr fav, Show Favorites in the Carbonite right-click menu, or ElvUI -> Carbonite Revisited -> Favourites -> Open. Store places, routes and comments. Folders organize collections and subfolders; collections hold entries. Favourites has an independent EN/HU interface option; changing help language still changes help only.
+Open Favourites with /mcr fav or /ec -> Carbonite Revisited -> Favourites. Store places, routes and comments. Folders organize collections and subfolders; collections hold entries. Favourites has an independent EN/HU interface option; changing help language still changes help only.
 
 SAVE A PLACE
 Select or create a collection and click Add. Choose Type: Place. Check the Save into collection selector, name the entry and choose My position, Current target, Pick on map or Selected place. You can also enter a zone name or Carbonite map ID, floor and X/Y percentages. Browsed map and physical player position are separate: My position uses a fresh verified sample. Unknown destinations or mismatched floors show a reason instead of inventing coordinates.

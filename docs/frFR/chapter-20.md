@@ -1,7 +1,6 @@
 # Boutons Minimap : taille, espacement et mise en page
 
-CORNER TOP-RIGHT
-Le grand bouton Carbonite démarre séparément dans le coin supérieur droit.  Cliquez à gauche ouvre la carte, cliquez à droite sur le menu natif et au milieu cliquez sur le Guide.  Fermer la carte ne la cache pas.
+Clic gauche : carte. Clic droit : paramètres ElvUI. Clic du milieu : Guide. Le bouton de la minicarte n’a pas de menu contextuel. Les outils existants sont accessibles par des boutons dans Outils et raccourcis des paramètres de l’addon.
 
 MOUVEMENT ET POSITION
 Sur /mcr buttons, sélectionnez Déplacer les boutons.  Faites glisser l'ancre des boutons Carbonite en mode déplacement ElvUI, puis utilisez le bouton de verrouillage natif. Le lanceur C et le plateau se déplacent ensemble; la position est sauvegardée dans le profil ElvUI. La position du bouton de réinitialisation restaure seulement la position en haut à droite; la mise en page du bouton de réinitialisation restaure les tailles/gaps/shape. Le déménagement est désactivé au combat.  Près des bords gauche et inférieur, le plateau se développe vers l'intérieur de l'écran.

@@ -61,7 +61,7 @@ function U:Button(button)
         skin:HandleButton(button,true);button.mcrSkinned=true
     end
     local label=button.GetFontString and button:GetFontString()
-    if label then self:Font(label) end
+    if label then self:Font(label);local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];if L then L:FitButton(button,label)end end
 end
 function U:Select(frame,selected,quiet)
     frame.mcrSelected=selected==true;frame.mcrQuiet=quiet==true

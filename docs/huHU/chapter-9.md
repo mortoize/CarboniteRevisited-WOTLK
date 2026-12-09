@@ -5,7 +5,7 @@ A több ismert előfordulással rendelkező questmobok és gyűjtendő questcél
 
 Az Every creature spawn bekapcsolásával a farmterület mellé az egyedi pontokat is megkapod. A vendorok, trainerek, egyetlen pozíciós questcélok, növények, ércek és halrajok pontos helyjelölők maradnak. A horgászterületek korábbi nevei és igazolt partpontjai változatlanok.
 
-A tárgyhoz kért farmútvonal ismert spawnhoz közelít, majd a kijelölt területre érkezést jelzi. A kijelölés és a cél megmarad; ha kilépsz a területről, az útvonal visszatér. A keresést indító felület leállítása vagy új célja csak a saját farmcélt érinti. A területre érkezés nem teljesít questet: annak haladását továbbra is a játék közli.
+Az itemhez kért farmútvonal ismert spawnhoz közelít, majd a kijelölt területre érkezést jelzi. A kijelölés és a cél megmarad; ha kilépsz a területről, az útvonal visszatér. A keresést indító felület leállítása vagy új célja csak a saját farmcélt érinti. A területre érkezés nem teljesít questet: annak haladását továbbra is a játék közli.
 
 KÉT ELTÉRŐ ADATFORRÁS
 A beépített lelőhelylista lehetséges forráshelyeket mutat. A saját igazolt megfigyelés a sikeres gyűjtésből származó személyes adat, realmenként elkülönítve. Egyik sem garantálja, hogy a node most is ott áll: elvihették, más spawn aktív, vagy más a szerver kiosztása. A térképi sűrűség nem élő készletjelentés.

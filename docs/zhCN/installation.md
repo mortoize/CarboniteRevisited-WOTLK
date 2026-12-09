@@ -9,6 +9,8 @@
 - `ElvUI_CarboniteRevisited`
 - `MCR_Items`
 - `MCR_Nodes`
+- `MCR_IndoorData`
+- `ElvUI_CarboniteRevisited_Documentation`
 
 在更新前关闭客户端后备份SavedVariables.  主要存储变量:MCRLegacyData,MCRCombatOpts,MCRMapOpts,MCRGatherDB,MCRCharacterData,MCRPunkAttackers. 保存模块文件夹和旧设置; 不要覆盖其它文件的 WTF 。
 

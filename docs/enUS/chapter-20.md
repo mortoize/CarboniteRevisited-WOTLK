@@ -1,7 +1,6 @@
 # Minimap buttons: size, spacing and layout
 
-TOP-RIGHT CORNER
-The large Carbonite button starts separately in the top-right corner. Left click opens the map, right click the native menu, and middle click the Guide. Closing the map does not hide it.
+Left click: map. Right click: ElvUI settings. Middle click: Guide. The minimap button has no context menu. Existing tools are available as buttons in the addon settings under Tools and shortcuts.
 
 MOVING AND POSITION
 On /mcr buttons select Move buttons. Drag the Carbonite buttons anchor in ElvUI move mode, then use the native Lock button. The C launcher and tray move together; position is saved in the ElvUI profile. Reset button position only restores the top-right position; Reset button layout restores sizes/gaps/shape. Moving is disabled in combat. Near left and bottom edges, the tray grows toward the screen interior.

@@ -17,11 +17,10 @@ QUEST GIVERS - 즉시 ACCEPT 가능
 
 quest/giver/zone 이름 또는 정확한 퀘스트 ID를 검색하십시오. Row/icon 및 Navigate는 실제 NPC/object 감속기에 가장 가까운/선택한 노선을, 품목 하락 근원 결코 떨어뜨립니다. Quest-log 및 문자 요구 사항 이벤트는보기를 새로 고침합니다. 탐색은 가용성을 재확인합니다. Completed Quest Givers (map only)는 맵 레이어에만 영향을 미칩니다. 라이브 서버 scripting/phases 및 NPC 존재는 여전히 서버에 의존합니다.
 
-주요 단추 및 MENU
-공구 메뉴의 Carbonite를 마우스 오른쪽 단추로 클릭. 이 EC 챕터를 엽니다. 옵션은 ElvUI 구성을 엽니다. 지도와 쇼 가이드를 엽니다. Minimap 버튼 컨트롤 size/gaps/layout; 이동 버튼은 네이티브 ElvUI 앵커를 엽니다. 정상적인 왼쪽 클릭 지도를 열고, 중간 클릭 가이드.
+왼쪽 클릭: 지도. 오른쪽 클릭: ElvUI 설정. 가운데 클릭: Guide. 미니맵 버튼에는 상황별 메뉴가 없습니다. 기존 도구는 애드온 설정의 도구 및 바로가기 버튼으로 사용할 수 있습니다.
 
 가이드 및 가구
-/mcr guide를 열고 또는 탄소 메뉴의 가이드를 표시합니다. Barber, Auctioneer, Banker, Mailbox 또는 트레이너 범주를 선택하십시오. 오른쪽 판은 이름, 영역, 좌표 및 경로 상태와 실제 목적지를 나열합니다. 별명과 지역 검색. 목적지 행 또는 아이콘을 클릭하여 탐색하십시오. 가장 가까운 Navigate는 눈에 보이는 결과 중 가장 근접한 목적지를 선택합니다. Navigate는 선택한 목적지를 사용합니다. Class/Trainer 폴더는 browsable 남아 있습니다.
+/mcr guide, Carbonite 가운데 클릭 또는 설정의 버튼으로 Guide를 엽니다. Barber, Auctioneer, Banker, Mailbox 또는 트레이너 범주를 선택하십시오. 오른쪽 판은 이름, 영역, 좌표 및 경로 상태와 실제 목적지를 나열합니다. 별명과 지역 검색. 목적지 행 또는 아이콘을 클릭하여 탐색하십시오. 가장 가까운 Navigate는 눈에 보이는 결과 중 가장 근접한 목적지를 선택합니다. Navigate는 선택한 목적지를 사용합니다. Class/Trainer 폴더는 browsable 남아 있습니다.
 
 가이드 메뉴의 모든 콘텐트에서 다른 곳에서 확인된 목적지를 포함할 수 있습니다. 빈 검색, 누락 된 카테고리 데이터 및 불확실한 플레이어 위치는 각각 설명이 있습니다. 알려진 루트 또는 바닥은 결코 발명 된 목적지를 만들; 이전 대상 보존됩니다. Guide-owned 대상은 대체됩니다. 개인 및 기타 부가가치세는 남아 있습니다. 결과가 상속된 Guide/NPC 데이터 및 관찰 된 공급 업체, 독립적으로 은퇴 한 창고.
 

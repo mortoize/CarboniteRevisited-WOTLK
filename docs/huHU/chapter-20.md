@@ -1,7 +1,6 @@
 # Minimap: gombméret, térköz és ikontálca
 
-JOBB FELSŐ SAROK
-A nagy Carbonite gomb alapból külön, a képernyő jobb felső sarkában jelenik meg. Bal kattintás: térkép; jobb kattintás: natív Carbonite menü; középső kattintás: Guide. A térkép bezárása nem rejti el.
+Bal kattintás: térkép. Jobb kattintás: ElvUI-beállítások. Középső kattintás: Guide. A minimapgombnak nincs kontextmenüje. A korábbi eszközök az addon beállításainál, az Eszközök és gyorsműveletek szakasz gombjairól érhetők el.
 
 MOZGATÁS ÉS POZÍCIÓ
 A /mcr buttons oldalon kattints a Move buttons gombra. Az ElvUI mozgatómódjában húzd a Carbonite buttons horgonyt, majd kattints a natív Lock gombra. A nagy C és az ikontálca együtt mozog. A hely az ElvUI profilban mentődik. A Reset button position csak a helyet állítja vissza jobb felülre; a Reset button layout a méretet/rést/alakot. Harcban a mozgatás tiltott. A bal és alsó képernyőrészben a tálca a szabad, belső oldal felé nő.

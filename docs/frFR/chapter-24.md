@@ -1,7 +1,7 @@
 # Favoris: lieux et itinéraires personnels
 
 FAVORIS: PLACES ET VOIES PERSONNELLES
- Ouvrir /mcr favourites, /mcr favorites ou /mcr fav, Afficher les favoris dans le menu à clic droit de Carbonite, ou ElvUI -> Carbonite revisité -> Favoris -> Ouvert.  Emplacements, itinéraires et commentaires. Les dossiers organisent des collections et des sous-dossiers; les collections détiennent des entrées. Favorites dispose d'une option d'interface indépendante EN/HU ; changer la langue d'aide change toujours aide seulement.
+Ouvrez Favourites avec /mcr fav ou /ec -> Carbonite Revisited -> Favourites.  Emplacements, itinéraires et commentaires. Les dossiers organisent des collections et des sous-dossiers; les collections détiennent des entrées. Favorites dispose d'une option d'interface indépendante EN/HU ; changer la langue d'aide change toujours aide seulement.
 
 ÉTABLISSEMENT D'UN LIEU
  Sélectionnez ou créez une collection et cliquez sur Ajouter.  Choisissez Type: Lieu.  Vérifiez le sélecteur d'enregistrement dans la collection, nommez l'entrée et choisissez Ma position, Cible actuelle, Pick on map ou Selected place.  Vous pouvez également entrer un nom de zone ou des pourcentages Carbonite map ID, floor et X/Y. La carte et la position du joueur sont séparées : Ma position utilise un nouvel échantillon vérifié. Les destinations inconnues ou les planchers mal appariés montrent une raison au lieu d'inventer des coordonnées.
