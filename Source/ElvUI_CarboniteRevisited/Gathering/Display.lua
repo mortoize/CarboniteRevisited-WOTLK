@@ -88,9 +88,74 @@ function G:FarmMapEntry(kind,id)
     return known or {id=id,name=name,skill=info[2],texture="Interface\\Icons\\"..icons[kind]}
 end
 
+local areaOwner=MCR.Areas
+local areaBuilder=areaOwner and areaOwner.Build
+local finiteOwner=MCR.Fixes
+local finiteFunction=finiteOwner and finiteOwner.IsFinite
+local geometry={entries={},count=0,units=0,bytes=0}
+local function geometryMap(mapId)
+    if type(mapId)~='number' or mapId~=mapId or mapId<=0 or mapId==math.huge then
+        geometry={entries={},count=0,units=0,bytes=0};return false
+    end
+    if geometry.map~=mapId or MCR.Areas~=areaOwner or not MCR.Areas or MCR.Areas.Build~=areaBuilder
+        or MCR.Fixes~=finiteOwner or not MCR.Fixes or MCR.Fixes.IsFinite~=finiteFunction then
+        geometry={map=mapId,entries={},count=0,units=0,bytes=0}
+    end
+    return true
+end
+local function copyRegions(regions)
+    local copy={}
+    for i,region in ipairs(regions) do
+        local r={cells={},rects={},points={}};copy[i]=r
+        for cell,value in pairs(region.cells) do r.cells[cell]=value end
+        for j,rect in ipairs(region.rects) do r.rects[j]={rect[1],rect[2],rect[3],rect[4]} end
+        for j,p in ipairs(region.points) do r.points[j]={p[1],p[2],cell=p.cell} end
+    end
+    return copy
+end
+local function addSpawns(points,packed)
+    if packed then for pos=1,#packed,8 do
+        points[#points+1]={tonumber(packed:sub(pos,pos+3),16)/100,tonumber(packed:sub(pos+4,pos+7),16)/100}
+    end end
+end
+local function farmRegions(mapId,kind,id,data,packed,points)
+    local supportedMap=geometryMap(mapId)
+    local owned=supportedMap and MCR.Areas==areaOwner and MCR.Areas.Build==areaBuilder
+        and MCR.Fixes==finiteOwner and MCR.Fixes.IsFinite==finiteFunction
+        and type(data)=='string' and (not packed or type(packed)=='string')
+    if not owned then
+        geometry={map=mapId,entries={},count=0,units=0,bytes=0}
+        addSpawns(points,packed);return MCR.Areas:Build(points)
+    end
+    -- Immutable encoded input, independent of display revision/selection/skill.
+    -- Admission stops at the bounds; existing useful entries survive a wide map.
+    local key=kind..':'..id;local previous=geometry.entries[key]
+    if previous and previous.data==data and previous.packed==packed then return copyRegions(previous.regions) end
+    if previous then
+        geometry.entries[key]=nil;geometry.count=geometry.count-1
+        geometry.units=geometry.units-previous.units;geometry.bytes=geometry.bytes-previous.bytes
+    end
+    addSpawns(points,packed)
+    local regions=MCR.Areas:Build(points)
+    local bytes=#data+(packed and #packed or 0)
+    if #points<=4096 and geometry.count<32 and geometry.bytes+bytes<=262144 then
+        local units=0
+        for _,region in ipairs(regions) do
+            units=units+#region.points*3+#region.rects*4
+            for _ in pairs(region.cells) do units=units+1 end
+        end
+        if geometry.units+units<=32768 then
+            geometry.entries[key]={data=data,packed=packed,regions=copyRegions(regions),units=units,bytes=bytes}
+            geometry.count=geometry.count+1;geometry.units=geometry.units+units;geometry.bytes=geometry.bytes+bytes
+        end
+    end
+    return regions
+end
+
 -- Only decode the displayed zone and selected categories. The original item
 -- navigator and this overlay share the same packed spawn coordinates.
 function G:DrawFarmMap(mapId,settings,draw,drawArea)
+    geometryMap(mapId)
     local mapInfo=Nx.Map.MWI[mapId]
     if not mapInfo or type(mapInfo.Ove1)~="string" or (mapInfo.MaL1 or 0)~=0 then return end
     local zone=mapInfo.Ove1:lower()
@@ -130,11 +195,8 @@ function G:DrawFarmMap(mapId,settings,draw,drawArea)
                     if entry then
                         local pool=kind=="D" and (atlas.farmDropPoints or empty)[records.zone] or extra
                         local packed=pool and pool[kind=="S" and -id or id]
-                        if packed then for pos=1,#packed,8 do
-                            points[#points+1]={tonumber(packed:sub(pos,pos+3),16)/100,tonumber(packed:sub(pos+4,pos+7),16)/100}
-                        end end
                         if MCR.Areas and (kind=="S" or kind=="D") then
-                            for _,region in ipairs(MCR.Areas:Build(points)) do
+                            for _,region in ipairs(farmRegions(mapId,kind,id,data,packed,points)) do
                                 table.sort(region.points,function(a,b) return a[1]==b[1] and a[2]<b[2] or a[1]<b[1] end)
                                 local area=#region.points>1
                                 local tip=source..(area and "\nPossible spawn area; approximate footprint" or "")
@@ -146,6 +208,7 @@ function G:DrawFarmMap(mapId,settings,draw,drawArea)
                                 end
                             end
                         else
+                            addSpawns(points,packed)
                             for _,p in ipairs(points) do draw(kind,entry.id,p[1],p[2],source,.65,entry) end
                         end
                     end

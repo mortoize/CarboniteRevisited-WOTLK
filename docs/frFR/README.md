@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — Français
 
-> Documentation de la version `0.4.7` (version stable).
+> Documentation de la version `0.4.8-RC1` (préversion RC).
 
 - [Installation et mises à jour](installation.md)
 - [Livre d'orfèvre — 0,4.0-beta30: remplacement complet](chapter-1.md)

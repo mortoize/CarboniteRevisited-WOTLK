@@ -223,13 +223,37 @@ local function buildGraph(rank,cold,level58,crystal,faction)
             end
         end
     end
-    -- Only physically connected points receive implicit movement edges.
+    -- movement can connect only a shared area, a directed open boundary, or
+    -- an enabled shared flying domain. Join those complete groups first; keep
+    -- the original node order so edge order and shortest-path ties stay exact.
+    local byArea,byAir={},{}
     for i,a in ipairs(g.nodes) do
-        for j,b in ipairs(g.nodes) do
-            if i~=j then
-                local time,kind=movement(g,a,b)
-                if time then edge(a,b,time,kind) end
+        local area=byArea[a.area] or {};byArea[a.area]=area;area[#area+1]=i
+        if a.air then
+            local air=byAir[a.air] or {};byAir[a.air]=air;air[#air+1]=i
+        end
+    end
+    local marked,candidates={},{}
+    local function append(group,id,count)
+        if group then for _,j in ipairs(group) do
+            if j~=id and marked[j]~=id then
+                count=count+1;candidates[count]=j;marked[j]=id
             end
+        end end
+        return count
+    end
+    for i,a in ipairs(g.nodes) do
+        local count=append(byArea[a.area],i,0)
+        if g.open[a.area] then for area,connected in pairs(g.open[a.area]) do
+            if connected then count=append(byArea[area],i,count) end
+        end end
+        if a.air and g.fly[a.air] then count=append(byAir[a.air],i,count) end
+        for j=count+1,#candidates do candidates[j]=nil end
+        table.sort(candidates)
+        for _,j in ipairs(candidates) do
+            local b=g.nodes[j]
+            local time,kind=movement(g,a,b)
+            if time then edge(a,b,time,kind) end
         end
     end
     return g
@@ -250,10 +274,25 @@ local function currentGraph()
 end
 
 -- Reverse Dijkstra; movement refreshes reuse the tree for the active destination.
--- The graph contains only a few hundred nodes. Scan unsettled nodes once per
--- settled node to keep ties deterministic and avoid per-relaxation allocations.
+-- Indexed decrease-key heap: exact cost/node-ID order preserves native ties,
+-- with no per-relaxation queue entry allocation or retained scratch buffers.
 local function shortestTree(g,goal,forward)
     local costs,steps,settled={},{},{}
+    local heap,positions={},{}
+    local size=0
+    local function before(a,b)
+        return costs[a]<costs[b] or costs[a]==costs[b] and a<b
+    end
+    local function raise(id)
+        local position=positions[id]
+        if not position then size=size+1;position=size end
+        while position>1 do
+            local parent=math.floor(position/2);local other=heap[parent]
+            if not before(id,other) then break end
+            heap[position]=other;positions[other]=position;position=parent
+        end
+        heap[position]=id;positions[id]=position
+    end
     for i,a in ipairs(g.nodes) do
         local start,finish=a,goal
         if forward then start,finish=goal,a end
@@ -261,19 +300,28 @@ local function shortestTree(g,goal,forward)
         if cost then
             costs[i]=cost
             steps[i]={a=start,b=finish,kind=kind}
+            if cost<math.huge then raise(i) end
         end
     end
-    while true do
-        local id,best=nil,math.huge
-        for i=1,#g.nodes do
-            if not settled[i] and costs[i] and costs[i]<best then id,best=i,costs[i] end
+    while size>0 do
+        local id=heap[1];local best=costs[id]
+        local last=heap[size];heap[size]=nil;size=size-1;positions[id]=nil
+        if size>0 then
+            local position=1
+            while position*2<=size do
+                local child=position*2
+                if child<size and before(heap[child+1],heap[child]) then child=child+1 end
+                if not before(heap[child],last) then break end
+                local other=heap[child];heap[position]=other;positions[other]=position;position=child
+            end
+            heap[position]=last;positions[last]=position
         end
-        if not id then break end
         settled[id]=true
         for _,e in ipairs(forward and g.outgoing[id] or g.incoming[id]) do
             local i=forward and e.b.id or e.a.id
             if not settled[i] and best+e.cost<(costs[i] or math.huge)-0.000001 then
                 costs[i]=best+e.cost; steps[i]=e
+                raise(i)
             end
         end
     end

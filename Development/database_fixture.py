@@ -4,12 +4,20 @@ Native map and API inputs are deterministic models. No historical archives,
 developer tree, UI renderer, or installed client is needed.
 """
 from pathlib import Path
+import os,zipfile
 from lupa.lua51 import LuaRuntime
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'Source/ElvUI_CarboniteRevisited'
 
-def setup(faction=b'Alliance'):
+def setup(faction=b'Alliance',provider=None,before_provider=None,source=None,archive=None,before_prepare=None):
+    source=Path(source or os.environ.get('MCR_QUEST_TEST_SOURCE') or SOURCE)
+    archive=archive or os.environ.get('MCR_QUEST_TEST_ARCHIVE')
+    def data(name):
+        if name=='Database/Provider.lua' and provider is not None:return provider
+        if archive:
+            with zipfile.ZipFile(archive)as z:return z.read('ElvUI_CarboniteRevisited/'+name)
+        return (source/name).read_bytes()
     l=LuaRuntime(encoding=None,unpack_returned_tuples=True)
     l.globals().FACTION=faction
     l.execute(br'''
@@ -46,12 +54,14 @@ def setup(faction=b'Alliance'):
       end
       strbyte=string.byte;strsub=string.sub;floor=math.floor
     ''')
-    engine=(SOURCE/'Legacy/Engine.lua').read_bytes()
+    engine=data('Legacy/Engine.lua')
     for name in ['Unp','UnO','ULPO','ULPR','ULR','GOP']:
         start=engine.index(('function Nx.Que:'+name+'(').encode())
         end=engine.index(b'\nfunction ',start)
         l.execute(engine[start:end],name='@Legacy/Engine.lua:'+name)
     for name in ['Database/QuestieSnapshot.lua','Database/QuestGiverSnapshot.lua','Compat/FactionIds.lua','Database/Provider.lua','QuestGivers.lua']:
-        l.execute((SOURCE/name).read_bytes(),name='@'+name)
+        if name=='Database/Provider.lua' and before_provider:l.execute(before_provider)
+        if name=='QuestGivers.lua' and before_prepare:l.execute(before_prepare,name='@before-native-prepare')
+        l.execute(data(name),name='@'+name)
     l.execute(b'db=MCR.Database;keys=MCR.QuestieKeys;records=MCR.QuestieRecords;db:Prepare(Nx)')
     return l

@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited — Español (Latinoamérica)
 
-> Documentación de la versión `0.4.7` (versión estable).
+> Documentación de la versión `0.4.8-RC1` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Spellbook — 0.4.0-beta30: reemplazo completo](chapter-1.md)

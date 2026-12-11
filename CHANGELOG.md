@@ -1,3 +1,7 @@
+## 0.4.8-RC1 - 2026-12-11
+
+Reduces owned gathering scans and static geometry rebuilding, builds sparse route graphs with an indexed shortest-path heap, and improves Quest published-input/cache/Guide freshness and rebuild progress. Native Quest indexes, original GOP calls, current-generation publication, history/accepted/phase/floor state and waypoint ownership remain intact. Dense host sequences finish more current work, with higher host CPU/peak and transient allocation costs in the final freshness guard; quantitative native CPU/frame/heap and raid/combat/taint acceptance remain pending. RC release of the previously installed performance candidate PerformanceS53_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
+
 ## 0.4.7 - 2026-12-09
 
 Stable release of the latest maintained 0.4.6-RC9 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.

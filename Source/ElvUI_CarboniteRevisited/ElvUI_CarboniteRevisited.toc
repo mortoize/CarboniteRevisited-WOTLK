@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r
-## Version: 0.4.7
+## Version: 0.4.8-RC1
 ## Author: Mortoize; original Carbonite by Carbon Based Creations, LLC; Questie database by Aldori and Questie Team
 ## Notes: Carbonite Revisited: Questie data, ElvUI-only configuration, validated gathering and realm observations.
 ## Dependencies: ElvUI

@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cffd7b56dCarbonite Revisited - Indoor Data|r
-## Version: 0.4.7
+## Version: 0.4.8-RC1
 ## Dependencies: ElvUI_CarboniteRevisited
 ## LoadOnDemand: 1
 IndoorPaths.lua

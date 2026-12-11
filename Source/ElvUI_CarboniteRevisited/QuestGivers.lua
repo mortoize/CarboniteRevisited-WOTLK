@@ -1,14 +1,52 @@
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
-local Q={}
+local Q={queryInputVersion=1}
 MCR.QuestGivers=Q
+local unpackObject,unpackPoint=Nx.Que.UnO,Nx.Que.ULPO
+local function plain(value)return type(value)=='table'and getmetatable(value)==nil end
+-- This identifies a published view, not a new DB generation. Pending worker
+-- input does not make the last complete available map newer than its revision.
+function Q:InputToken(forQuery)
+    if self~=Q then return end
+    local db=MCR.Database;local records,keys,locations=MCR.QuestieRecords,MCR.QuestieKeys,MCR.QuestGiverLocations
+    local map,q=Nx and Nx.Map,Nx and Nx.Que
+    if not MCR.ready or not plain(db)or not db.completionReady or not plain(records)or not plain(keys)
+        or not plain(locations)or not plain(map)or not plain(map.MWI)or not plain(map.NTMI)
+        or not plain(q)or q.UnO~=unpackObject or q.ULPO~=unpackPoint then
+        self.input=nil;self.rowsToken=nil;return
+    end
+    local available,accepted,completed=db.available,db.accepted,db.completed
+    local proof=db.availabilityInput
+    if not plain(available)or accepted~=nil and not plain(accepted)or not plain(completed)
+        or not plain(proof)or proof.abi~=1 or proof.available~=available or proof.accepted~=accepted
+        or proof.records~=records or proof.keys~=keys or proof.revision~=db.revision
+        or proof.nameKey~=keys.name or proof.levelKey~=keys.questLevel then
+        self.input=nil;self.rowsToken=nil;return
+    end
+    local phase=rawget(completed,12685)
+    local input=self.input
+    if not input or input.database~=db or input.revision~=db.revision or input.available~=available
+        or input.accepted~=accepted or input.completed~=completed or input.phase~=phase
+        or input.records~=records or input.keys~=keys or input.locations~=locations or input.map~=map
+        or input.world~=map.MWI or input.native~=map.NTMI or input.quest~=q
+        or input.nameKey~=keys.name or input.levelKey~=keys.questLevel or input.startedByKey~=keys.startedBy
+        or input.faction~=UnitFactionGroup then
+        input={database=db,revision=db.revision,available=available,accepted=accepted,completed=completed,
+            phase=phase,records=records,keys=keys,locations=locations,map=map,world=map.MWI,native=map.NTMI,
+            quest=q,nameKey=keys.name,levelKey=keys.questLevel,startedByKey=keys.startedBy,faction=UnitFactionGroup}
+        self.input=input;self.rowsToken=nil
+    end
+    if not self.unstable or forQuery then return input end
+end
+local nativeInputToken=Q.InputToken
 
 -- Visit each original entity separately. The old row.s union can associate one
 -- giver's name with another giver's coordinates and can contain item drops.
 function Q:Candidates()
     local db=MCR.Database
-    if not db or not db.completionReady then return {} end
-    if self.revision==db.revision and self.rows then return self.rows end
+    if not MCR.ready or not db or not db.completionReady then return {} end
+    local input=self==Q and nativeInputToken(self,true)
+    if self.revision==db.revision and self.rows and(self~=Q or input and self.rowsToken==input)then return self.rows end
     local keys=MCR.QuestieKeys
     local enemy=UnitFactionGroup('player')=='Horde' and 'A' or 'H'
     local rows={}
@@ -52,6 +90,11 @@ function Q:Candidates()
         end
     end
     self.revision,self.rows=db.revision,rows
+    if self==Q then
+        local current=nativeInputToken(self,true)
+        self.rowsToken=input and current==input and input or nil
+        self.unstable=input~=current and true or nil
+    end
     self.builds=(self.builds or 0)+1
     return rows
 end

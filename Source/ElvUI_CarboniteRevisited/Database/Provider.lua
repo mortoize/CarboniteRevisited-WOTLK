@@ -3,12 +3,39 @@ if not MCR or MCR.blocked then return end
 local DB = { state="not-ready",completed = {}, bound = {}, completionReady = false,metrics={giverRebuilds=0,bindingCacheHits=0},watchedItems={} }
 MCR.Database = DB
 local frame
+local nativeCanOffer,nativeScheduleFunction,scheduleScope,retainedEligibility
+local sameInput
+-- Only an original native producer may preserve private domain work. Public
+-- ScheduleRefresh/RebuildGivers remain force-refresh entry points.
+local function scheduleNative(self,...)
+    if self~=DB or self.ScheduleRefresh~=nativeScheduleFunction then return self:ScheduleRefresh(...) end
+    local previous=scheduleScope;scheduleScope=self
+    local ok,err=pcall(self.ScheduleRefresh,self,...)
+    scheduleScope=previous
+    if not ok then error(err,0) end
+end
 local keys, records = MCR.QuestieKeys, MCR.QuestieRecords
 local floor, min = math.floor, math.min
 local raceMasks={Human=1,Orc=2,Dwarf=4,NightElf=8,Scourge=16,Tauren=32,Gnome=64,Troll=128,BloodElf=512,Draenei=1024}
 local classMasks={WARRIOR=1,PALADIN=2,HUNTER=4,ROGUE=8,PRIEST=16,DEATHKNIGHT=32,SHAMAN=64,MAGE=128,WARLOCK=256,DRUID=1024}
 local skillSpells = {[129]=3273,[164]=2018,[165]=2108,[171]=2259,[182]=2366,[185]=2550,
     [186]=2575,[197]=3908,[202]=4036,[333]=7411,[356]=7620,[393]=8613,[755]=25229,[773]=45357}
+
+-- Optional module-local RAM proof for the Bridge's published availability view.
+-- Requirement changes withdraw it until the corresponding map is committed.
+local function publishAvailabilityInput(self)
+    if self.available and self.accepted and self.completionReady then
+        local input=self.availabilityInput
+        if type(input)=='table'and getmetatable(input)==nil and getmetatable(keys)==nil
+            and input.abi==1 and input.available==self.available and input.accepted==self.accepted
+            and input.records==records and input.keys==keys and input.nameKey==keys.name
+            and input.levelKey==keys.questLevel and input.revision==self.revision
+            and input.epoch==(self.availableEpoch or 0)then return end
+        self.availabilityInput={abi=1,available=self.available,accepted=self.accepted,
+            records=records,keys=keys,nameKey=keys.name,levelKey=keys.questLevel,
+            revision=self.revision,epoch=self.availableEpoch or 0}
+    else self.availabilityInput=nil end
+end
 
 --- Reads player requirement state once per refresh, using localized 3.3.5 faction names.
 function DB:ReadPlayerContext()
@@ -33,6 +60,14 @@ function DB:ReadPlayerContext()
             if id then context.reputations[id] = value end
         end
     end
+    if self==DB and self.job then
+        local previous=self.job.work.context
+        -- Items/spells are captured separately by StartRefresh/ScanBags.
+        local observed=type(previous)=="table" and getmetatable(previous)==nil and {
+            race=rawget(previous,"race"),class=rawget(previous,"class"),level=rawget(previous,"level"),
+            skills=rawget(previous,"skills"),reputations=rawget(previous,"reputations")}
+        if not sameInput(observed,context,{n=0},0) then scheduleNative(self,0,"requirements") end
+    end
     self.context = context
     return context
 end
@@ -51,7 +86,12 @@ function DB:ReadAccepted()
     else
         for id in pairs(Nx.Que.QId1 or {}) do accepted[id]=true end
     end
+    if self==DB and self.job and not sameInput(self.job.work.accepted,accepted,{n=0},0) then
+        scheduleNative(self,0,"accepted")
+    end
+    if self==DB and sameInput(self.accepted,accepted,{n=0},0)then accepted=self.accepted end
     self.accepted=accepted
+    if self==DB then publishAvailabilityInput(self) end
     return accepted
 end
 
@@ -189,7 +229,7 @@ function DB:BindLogQuest(id, logIndex)
     local inserted
     -- A log binding can change the table identities used by a pending snapshot.
     if Nx.Que.ITQ and not Nx.Que.ITQ[id] then
-        if self.job then self:ScheduleRefresh(0, "accepted") end
+        if self.job then scheduleNative(self,0, "accepted") end
         Nx.Que.ITQ[id] = native
         Nx.Que1[(id + 7) * 2 - 3] = native
         inserted=true
@@ -197,7 +237,7 @@ function DB:BindLogQuest(id, logIndex)
     local count = GetNumQuestLeaderBoards(logIndex) or 0
     if count == 0 then
         if not self.bound[id] and not inserted then return end
-        if self.job then self:ScheduleRefresh(0, "accepted") end
+        if self.job then scheduleNative(self,0, "accepted") end
         self.bound[id]=nil;self:UpdateRecord(id,native);return
     end
     local signature={tostring(count)}
@@ -209,7 +249,7 @@ function DB:BindLogQuest(id, logIndex)
     if self.bound[id] and self.bound[id].signature==signature then
         self.metrics.bindingCacheHits=self.metrics.bindingCacheHits+1;return
     end
-    if self.job then self:ScheduleRefresh(0, "accepted") end
+    if self.job then scheduleNative(self,0, "accepted") end
     local binding, used = { count = count, text = {} }, {}
     binding.signature=signature
     for index = 1, count do
@@ -347,6 +387,7 @@ function DB:CanOffer(id, availableOnly)
     if maximum and maximum[1] and maximum[2] and (context.reputations[maximum[1]] or 0) >= maximum[2] then return false end
     return true
 end
+nativeCanOffer=DB.CanOffer
 
 --- Public invalidation entry; the previous complete snapshot stays readable.
 function DB:RebuildGivers()
@@ -355,6 +396,149 @@ end
 
 local function copy(t)
     local result={};for k,v in pairs(t or {}) do result[k]=v end;return result
+end
+
+-- A bounded immutable value proof, never an alias of public context/history.
+-- Unsupported custom data keeps the original single-worker path.
+local function inputCopy(value,budget,depth)
+    budget.n=budget.n+1
+    if budget.n>32768 or depth>8 then return nil,false end
+    local kind=type(value)
+    if kind~="table" then
+        if kind=="number" then
+            if value~=value or value==math.huge or value==-math.huge then return nil,false end
+        elseif kind~="nil" and kind~="string" and kind~="boolean" then return nil,false end
+        return value,true
+    end
+    if getmetatable(value)~=nil then return nil,false end
+    local result={}
+    for key,item in pairs(value) do
+        local keyType=type(key)
+        if keyType~="string" and keyType~="number" and keyType~="boolean" then return nil,false end
+        local copied,ok=inputCopy(item,budget,depth+1)
+        if not ok then return nil,false end
+        result[key]=copied
+    end
+    return result,true
+end
+sameInput=function(a,b,budget,depth)
+    budget.n=budget.n+1
+    if budget.n>32768 or depth>8 or type(a)~=type(b) then return false end
+    if type(a)~="table" then return a==b end
+    if getmetatable(a)~=nil or getmetatable(b)~=nil then return false end
+    for key,value in pairs(a) do
+        if not sameInput(value,rawget(b,key),budget,depth+1) then return false end
+    end
+    for key in pairs(b) do if rawget(a,key)==nil then return false end end
+    return true
+end
+local function eligibilityOwner(e)
+    return getmetatable(DB)==nil and MCR.Database==DB and MCR.QuestieRecords==records and MCR.QuestieKeys==keys
+        and type(records)=="table" and getmetatable(records)==nil and DB.CanOffer==nativeCanOffer
+        and (not e or e.records==records and e.band==bit.band
+            and sameInput(e.input.keys,keys,{n=0},0)
+            and sameInput(e.input.specializations,MCR.QuestSpecializations,{n=0},0))
+end
+-- Native history is a flat numeric-ID/boolean map. Build the public copy and
+-- private immutable proof in the same pass, without recursive per-ID calls.
+local function completionSnapshot(source,proof)
+    if not proof or type(source)~="table" or getmetatable(source)~=nil then return copy(source) end
+    local previous=retainedEligibility and retainedEligibility.completed
+    if type(previous)~="table" or getmetatable(previous)~=nil then previous=nil end
+    local published,frozen={},not previous and {} or nil;local count=0
+    local valid,equal=true,previous~=nil
+    for id,value in pairs(source) do
+        published[id]=value
+        count=count+1
+        if valid then
+            if count>32768 or type(id)~="number" or type(value)~="boolean" then valid=false;frozen=nil;equal=false
+            elseif frozen then frozen[id]=value
+            elseif equal and rawget(previous,id)~=value then equal=false end
+        end
+    end
+    if not valid then return published,nil,count end
+    if previous then
+        if equal and count==retainedEligibility.completedCount then frozen=previous
+        else frozen=copy(published) end
+    end
+    return published,frozen,count
+end
+local function sameCompleted(e,work)
+    -- completionSnapshot checked every key/value and the exact cardinality.
+    return e.completed==work.completedProof and e.completedCount==work.completedCount
+end
+-- Current-job proofs only: no decoded location or native partial work survives
+-- cancellation. Plain string/nil headers permit raw, bounded final validation.
+local function nativeProof(index)
+    if type(index)~="table"or getmetatable(index)~=nil then return end
+    return {index=index,entries={},count=0}
+end
+local function rememberNative(proof,id,native,include)
+    if not proof then return end
+    proof.visited=(proof.visited or 0)+1
+    if proof.visited>16384 or type(id)~="number"or type(native)~="table"or getmetatable(native)~=nil then return end
+    local wire=rawget(native,2)
+    if wire~=nil and type(wire)~="string"then return end
+    if include==false then return proof end
+    local entries=proof.entries;local offset=proof.count*3
+    entries[offset+1]=id;entries[offset+2]=native;entries[offset+3]=wire or false
+    proof.count=proof.count+1;return proof
+end
+local function nativeUnchanged(proof)
+    local index=proof.index
+    if getmetatable(index)~=nil then return false end
+    local entries=proof.entries
+    for offset=1,proof.count*3,3 do
+        local native=entries[offset+1]
+        local wire=rawget(native,2);local expected=entries[offset+2]
+        if rawget(index,entries[offset])~=native or getmetatable(native)~=nil
+            or(expected==false and wire~=nil or expected~=false and wire~=expected)then return false end
+    end
+    local count,visited=0,0
+    for id in pairs(index)do
+        visited=visited+1;if visited>16384 then return false end
+        if not proof.eligible or id>0 and records[id]and proof.eligible[id]then
+            count=count+1;if count>proof.count then return false end
+        end
+    end
+    return count==proof.count
+end
+local function mappedUnchanged(live,staged,source,replacement,encoded)
+    if type(live)~="table"or getmetatable(live)~=nil then return false end
+    local count=0
+    for key,native in pairs(live)do
+        if type(key)~="number"then return false end
+        local id=encoded and(key+3)/2-7 or key
+        local expected=rawget(source,id)==native and rawget(replacement,id)or native
+        if rawget(staged,key)~=expected then return false end
+        count=count+1;if count>16384 then return false end
+    end
+    local stagedCount=0;for _ in pairs(staged)do stagedCount=stagedCount+1;if stagedCount>count then return false end end
+    return count==stagedCount
+end
+local function eligibilityWorker(work)
+    if not eligibilityOwner() or not work.completedProof then retainedEligibility=nil;return end
+    local input={completionReady=work.completionReady,accepted=work.accepted,
+        context=work.context,keys=keys,specializations=MCR.QuestSpecializations}
+    local e=retainedEligibility
+    if e and eligibilityOwner(e) and sameCompleted(e,work) and sameInput(e.input,input,{n=0},0) then return e end
+    local frozen,ok=inputCopy(input,{n=work.completedCount+1},0)
+    if not ok then retainedEligibility=nil;return end
+    e={input=frozen,completed=work.completedProof,completedCount=work.completedCount,
+        records=records,band=bit.band,offerable={},available={}}
+    retainedEligibility=e
+    -- This closure captures no native index, current main job or location task.
+    e.thread=coroutine.create(function()
+        for id in pairs(records) do
+            if work:CanOffer(id) then
+                e.offerable[id]=true
+                if work.completionReady and not work.completed[id] and not work.accepted[id] then e.available[id]=true end
+            end
+            coroutine.yield()
+        end
+        e.done=true
+    end)
+    return e
 end
 
 --- Capture native API state once; no native queries are repeated per quest.
@@ -366,7 +550,9 @@ function DB:StartRefresh()
     local requirements=self.dirtyGivers or self.phaseChanged or not self.offerable
     self.refreshDue=nil
     if not dirty then return end
-    local work=setmetatable({completed=copy(self.pendingCompleted or self.completed),
+    local completed,completedProof,completedCount=completionSnapshot(self.pendingCompleted or self.completed,
+        requirements and eligibilityOwner())
+    local work=setmetatable({completed=completed,completedProof=completedProof,completedCount=completedCount,
         completionReady=self.pendingCompletionReady or self.completionReady,
         bound=self.bound,locationContext={zone=zone},accepted={},metrics=self.metrics}, {__index=self})
     local map=Nx.Map.GeM and Nx.Map:GeM(1)
@@ -385,14 +571,24 @@ function DB:StartRefresh()
     end
     local generation=self.generation or 0
     local job={generation=generation,work=work,zone=zone,native={},itq={},que1={},groups={},locations=locations}
+    if locations then
+        job.nativeProof=nativeProof(self.native);job.inputITQ=Nx.Que.ITQ;job.inputQue1=Nx.Que1
+        if type(job.inputITQ)~="table"or getmetatable(job.inputITQ)~=nil
+            or type(job.inputQue1)~="table"or getmetatable(job.inputQue1)~=nil then job.nativeProof=nil end
+    end
     if not locations then job.native=self.native;job.itq=Nx.Que.ITQ;job.que1=Nx.Que1 end
     job.offerable=requirements and {} or self.offerable
     job.available=requirements and {} or self.available
+    if requirements then
+        job.eligibility=eligibilityWorker(work)
+        if job.eligibility then job.offerable=job.eligibility.offerable;job.available=job.eligibility.available end
+    end
     self.job=job;self.state="loading"
     job.thread=coroutine.create(function()
         -- Construct complete replacement indexes off to the side. Legacy CuQ
         -- references are rebound at the atomic commit, never half-updated.
         if locations then for id,native in pairs(self.native) do
+            job.nativeProof=rememberNative(job.nativeProof,id,native)
             if locations and Nx.Que.ITQ[id]==native and records[id] then
                 local staged=copy(native);work:UpdateRecord(id,staged);job.native[id]=staged
             else job.native[id]=native end
@@ -402,28 +598,63 @@ function DB:StartRefresh()
             job.itq[id]=self.native[id]==native and job.native[id] or native
             coroutine.yield()
         end
+        local encodedCount=0
         for key,native in pairs(Nx.Que1) do
+            encodedCount=encodedCount+1;if encodedCount>16384 then job.nativeProof=nil end
             local id=(key+3)/2-7
             job.que1[key]=self.native[id]==native and job.native[id] or native
             coroutine.yield()
         end end
-        if requirements then for id in pairs(records) do
+        job.locationsDone=true
+        if job.eligibility then
+            while not job.eligibility.done do coroutine.yield() end
+        elseif requirements then for id in pairs(records) do
             if work:CanOffer(id) then
                 job.offerable[id]=true
                 if work.completionReady and not work.completed[id] and not work.accepted[id] then job.available[id]=true end
             end
             coroutine.yield()
         end end
+        local proof=nativeProof(job.itq)
+        if type(records)~="table"or getmetatable(records)~=nil or getmetatable(job.offerable)~=nil
+            or locations and not job.nativeProof then proof=nil end
+        if proof then proof.eligible=job.offerable end
+        local quest=Nx.Que;local fixes=MCR.Fixes
+        local gop,uno,ulpo,ulpr,ulr=quest.GOP,quest.UnO,quest.ULPO,quest.ULPR,quest.ULR
+        local finite=fixes and fixes.IsFinite;local skipped=0
         for id,native in pairs(job.itq) do
-            if id>0 and records[id] and job.offerable[id] then
+            local eligible=id>0 and records[id] and job.offerable[id]
+            -- Ineligible members contribute no decoded output. Count/admit
+            -- every input, but retain headers only for actual GOP calls.
+            proof=rememberNative(proof,id,native,eligible and true or false);job.giverProof=proof
+            if eligible then
                 local name,z,x,y=Nx.Que:GOP(native,native[2])
                 if z and x and y then
                     local group=job.groups[z] or {};job.groups[z]=group
                     local key=string.format("%s=%.2f:%.2f",name,x,y)
                     group[key]=(group[key] or "")..string.format("%4x",id)
                 end
+                skipped=0;coroutine.yield()
+            else
+                -- Every original condition is still evaluated, in pairs order.
+                -- Eligible rows retain their original GOP call and yield.
+                skipped=skipped+1
+                if not proof or skipped>=32 then skipped=0;coroutine.yield()end
             end
-            coroutine.yield()
+        end
+        if proof then
+            -- Do not yield between validation and atomic publication: public
+            -- native indexes may change at any cooperative scheduling boundary.
+            local current=quest==Nx.Que and gop==quest.GOP and uno==quest.UnO and ulpo==quest.ULPO
+                and ulpr==quest.ULPR and ulr==quest.ULR and fixes==MCR.Fixes and finite==(fixes and fixes.IsFinite)
+                and nativeUnchanged(proof)
+            if locations then
+                current=current and self.native==job.nativeProof.index and nativeUnchanged(job.nativeProof)
+                    and Nx.Que.ITQ==job.inputITQ and Nx.Que1==job.inputQue1
+                    and mappedUnchanged(Nx.Que.ITQ,job.itq,self.native,job.native)
+                    and mappedUnchanged(Nx.Que1,job.que1,self.native,job.native,true)
+            else current=current and Nx.Que.ITQ==job.itq and Nx.Que1==job.que1 and self.native==job.native end
+            if not current then scheduleNative(self,0,locations and"locations"or"requirements");return end
         end
     end)
 end
@@ -432,14 +663,27 @@ end
 function DB:StepRefresh()
     local job=self.job;if not job then return end
     if job.generation~=(self.generation or 0) then self.job=nil;return end
+    if job.eligibility and not eligibilityOwner(job.eligibility) then
+        retainedEligibility=nil;self:ScheduleRefresh(0);return
+    end
     local started=debugprofilestop and debugprofilestop()
     for _=1,512 do
-        local ok,err=coroutine.resume(job.thread)
+        local e=job.eligibility
+        local eligibility=e and not e.done and (job.locationsDone or not job.eligibilityTurn)
+        local thread=eligibility and e.thread or job.thread
+        job.eligibilityTurn=eligibility and true or false
+        local ok,err=coroutine.resume(thread)
         if not ok then
-            self.job=nil;self.state="error";self.lastError=tostring(err)
+            if self.job==job then
+                retainedEligibility=nil
+                self.job=nil;self.state="error";self.lastError=tostring(err)
+            end
             if geterrorhandler then geterrorhandler()(err) end
             return
         end
+        if eligibility and coroutine.status(thread)=="dead" then e.thread=nil end
+        if self.job~=job then return end
+        if job.generation~=(self.generation or 0)then self.job=nil;return end
         if coroutine.status(job.thread)=="dead" then
             if job.generation~=(self.generation or 0) then self.job=nil;return end
             self.native=job.native;Nx.Que.ITQ=job.itq;Nx.Que1=job.que1
@@ -452,6 +696,8 @@ function DB:StepRefresh()
             self.pendingCompleted=nil;self.pendingCompletionReady=nil
             Nx.Que.QGi=job.groups
             self.revision=(self.revision or 0)+1
+            self.availableEpoch=self.availabilityEpoch or 0
+            publishAvailabilityInput(self)
             self.metrics.giverRebuilds=self.metrics.giverRebuilds+1
             self.lastZone=job.zone;self.phaseChanged=nil;self.dirtyLocations=nil;self.dirtyGivers=nil
             self.job=nil;self.state="ready";self.lastError=nil
@@ -465,7 +711,11 @@ end
 
 --- Coalesces events without moving an already scheduled refresh into the future.
 function DB:ScheduleRefresh(delay, domain)
+    local native=scheduleScope==self and self==DB and self.ScheduleRefresh==nativeScheduleFunction
+    scheduleScope=nil
+    if not native then retainedEligibility=nil end
     self.generation=(self.generation or 0)+1
+    if domain~="zone" then self.availabilityEpoch=(self.availabilityEpoch or 0)+1 end
     if domain=="locations" then self.dirtyLocations=true
     elseif domain~="zone" then self.dirtyGivers=true end
     self.job=nil
@@ -473,10 +723,11 @@ function DB:ScheduleRefresh(delay, domain)
     if not self.refreshDue or due<self.refreshDue then self.refreshDue=due end
     if frame then frame:Show() end
 end
+nativeScheduleFunction=DB.ScheduleRefresh
 
 --- Ignores ordinary objective counter changes when the accepted quest set is unchanged.
 function DB:QuestLogChanged()
-    if not GetNumQuestLogEntries or not GetQuestLogTitle then self:ScheduleRefresh();return end
+    if not GetNumQuestLogEntries or not GetQuestLogTitle then scheduleNative(self);return end
     local signature={}
     for index=1,GetNumQuestLogEntries() do
         local title,_,_,_,header,_,complete,_,id=GetQuestLogTitle(index)
@@ -487,7 +738,7 @@ function DB:QuestLogChanged()
     end
     table.sort(signature)
     signature=table.concat(signature,"|")
-    if signature~=self.logSignature then self.logSignature=signature;self:ScheduleRefresh(nil,"accepted") end
+    if signature~=self.logSignature then self.logSignature=signature;scheduleNative(self,nil,"accepted") end
 end
 
 --- Refreshes item-conditioned availability only when a relevant bag count changes.
@@ -503,7 +754,7 @@ function DB:ScanBags()
         local count=GetItemCount(id,false)
         if count~=self.itemCounts[id] then self.itemCounts[id]=count;changed=true end
     end
-    if changed then self:ScheduleRefresh(0,"requirements") end
+    if changed then scheduleNative(self,0,"requirements") end
 end
 
 --- Unrelated spellbook notifications must not rescan the whole quest catalog.
@@ -514,12 +765,12 @@ function DB:SpellsChanged(initialize)
         local known=(IsSpellKnown and IsSpellKnown(id) or IsPlayerSpell and IsPlayerSpell(id)) and true or false
         if self.knownRequirements[id]~=known then self.knownRequirements[id]=known;changed=true end
     end
-    if changed and not initialize then self:ScheduleRefresh() end
+    if changed and not initialize then scheduleNative(self) end
 end
 
 --- Refreshes selected zones and native pin/route caches outside the render loop.
 function DB:RefreshLocations()
-    self:ScheduleRefresh(0,"zone")
+    scheduleNative(self,0,"zone")
 end
 
 --- Completion is published with the corresponding records and giver groups.
@@ -530,13 +781,13 @@ function DB:ReadCompleted()
     self.pendingCompletionReady=true
     local phase=not self.completionReady or self.pendingCompleted[12685]~=self.completed[12685]
     if phase then self.phaseChanged=true end
-    self:ScheduleRefresh(0,phase and "locations" or "requirements")
+    scheduleNative(self,0,phase and "locations" or "requirements")
 end
 function DB:SetCompleted(id,value)
     self.pendingCompleted=self.pendingCompleted or copy(self.completed)
     self.pendingCompleted[id]=value and true or nil
     if id==12685 then self.phaseChanged=true end
-    self:ScheduleRefresh(nil,id==12685 and "locations" or "requirements")
+    scheduleNative(self,nil,id==12685 and "locations" or "requirements")
 end
 
 frame = CreateFrame("Frame");DB.frame=frame;frame:Hide()
@@ -553,8 +804,8 @@ frame:SetScript("OnEvent", function(_, event)
     elseif event=="QUEST_LOG_UPDATE" then DB:QuestLogChanged()
     elseif event=="BAG_UPDATE" then DB:BagChanged()
     elseif event=="SPELLS_CHANGED" then DB:SpellsChanged()
-    elseif event=="ZONE_CHANGED" or event=="ZONE_CHANGED_NEW_AREA" then DB:ScheduleRefresh(nil,"zone")
-    else DB:ScheduleRefresh() end
+    elseif event=="ZONE_CHANGED" or event=="ZONE_CHANGED_NEW_AREA" then scheduleNative(DB,nil,"zone")
+    else scheduleNative(DB) end
 end)
 frame:SetScript("OnUpdate", function()
     if not MCR.ready then return end

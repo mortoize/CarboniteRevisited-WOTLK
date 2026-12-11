@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.7",
-  "previous_version": "0.4.6-RC8",
+  "version": "0.4.8-RC1",
+  "previous_version": "0.4.7",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
@@ -686,11 +686,47 @@
       "Development",
       "-p",
       "test_minimap_design.py"
+    ],
+    [
+      "Development/test_resource_filtering.py",
+      "-v"
+    ],
+    [
+      "Development/test_static_geometry.py",
+      "-v"
+    ],
+    [
+      "Development/test_route_graph.py",
+      "-v"
+    ],
+    [
+      "Development/test_route_heap.py",
+      "-v"
+    ],
+    [
+      "Development/test_quest_availability.py",
+      "-v"
+    ],
+    [
+      "Development/test_rebuild_lifetime.py",
+      "-v"
+    ],
+    [
+      "Development/test_completion_proof.py",
+      "-v"
+    ],
+    [
+      "Development/test_giver_chain.py",
+      "-v"
+    ],
+    [
+      "Development/test_giver_budget.py",
+      "-v"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Reduces owned gathering scans and static geometry rebuilding, builds sparse route graphs with an indexed shortest-path heap, and improves Quest published-input/cache/Guide freshness and rebuild progress. Native Quest indexes, original GOP calls, current-generation publication, history/accepted/phase/floor state and waypoint ownership remain intact. Dense host sequences finish more current work, with higher host CPU/peak and transient allocation costs in the final freshness guard; quantitative native CPU/frame/heap and raid/combat/taint acceptance remain pending. RC release of the previously installed performance candidate PerformanceS53_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,

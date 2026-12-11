@@ -2,6 +2,24 @@
 local M=MortoizeCarboniteRevisited
 if not M or M.blocked then return end
 local B={apiVersion=1};M.CharacterBridge=B
+local nativeAvailable,nativeInvalidate,rawInputScope
+local provedInputs=setmetatable({},{__mode='k'})
+local function publishedInput(self,db)
+    if self~=B or M.CharacterBridge~=B or self.AvailableQuests~=nativeAvailable or not M.ready
+        or type(db)~='table' or getmetatable(db)~=nil then return end
+    local input=rawget(db,'availabilityInput')
+    if type(input)~='table' or getmetatable(input)~=nil or rawget(input,'abi')~=1 then return end
+    local available,accepted=rawget(db,'available'),rawget(db,'accepted')
+    local records,keys=M.QuestieRecords,M.QuestieKeys
+    if type(available)~='table' or getmetatable(available)~=nil or type(accepted)~='table' or getmetatable(accepted)~=nil
+        or type(records)~='table' or getmetatable(records)~=nil or type(keys)~='table' or getmetatable(keys)~=nil then return end
+    if rawget(input,'available')~=available or rawget(input,'accepted')~=accepted
+        or rawget(input,'records')~=records or rawget(input,'keys')~=keys
+        or rawget(input,'nameKey')~=rawget(keys,'name') or rawget(input,'levelKey')~=rawget(keys,'questLevel')
+        or rawget(input,'revision')~=rawget(db,'revision') or rawget(input,'epoch')~=(rawget(db,'availabilityEpoch')or 0)
+        or not rawget(db,'completionReady') then return end
+    return input
+end
 function B:QuestName(id)
     local row=M.QuestieRecords and M.QuestieRecords[tonumber(id)]
     return row and row.r and row.r[M.QuestieKeys.name]
@@ -45,23 +63,39 @@ function B:AvailableQuests()
     local db=M.Database;if not M.ready or not db or not db.completionReady then return nil,'history'end
     local revision=self.availableRevision or 0
     local generation=db.revision
-    if self.availableCache and self.availableCache.revision==revision and self.availableCache.generation==generation and self.availableCache.database==db then return self.availableCache.rows end
+    local request=self.availableRequestRevision or 0
+    local input=publishedInput(self,db)
+    local records,keys=M.QuestieRecords,M.QuestieKeys
+    if self.availableCache and self.availableCache.revision==revision and self.availableCache.generation==generation
+        and self.availableCache.database==db and self.availableCache.input==input
+        and (self.availableCache.request or 0)==request then return self.availableCache.rows end
+    if input then provedInputs[input]=request end
     local snapshot=setmetatable({context=db.context,accepted=db.accepted,completed=db.completed,
         completionReady=db.completionReady},{__index=db})
     local availability=db.available
     local rows={};local count=0
-    for id,row in pairs(M.QuestieRecords or {})do
+    for id,row in pairs(records or {})do
         local available
         if availability then available=availability[id]and not(snapshot.accepted and snapshot.accepted[id])
         else available=snapshot:CanOffer(id,true)end
-        if available then rows[#rows+1]={id=id,name=row.r[M.QuestieKeys.name],level=row.r[M.QuestieKeys.questLevel]}end
-        count=count+1;if count%64==0 and coroutine.running()then coroutine.yield()end
-        if generation~=db.revision or revision~=(self.availableRevision or 0)then return nil,'changed'end
+        if available then rows[#rows+1]={id=id,name=row.r[keys.name],level=row.r[keys.questLevel]}end
+        count=count+1;if count%64==0 and coroutine.running()then
+            coroutine.yield()
+            if M.Database~=db or M.QuestieRecords~=records or M.QuestieKeys~=keys or not M.ready
+                or input and publishedInput(self,db)~=input then return nil,'changed'end
+        end
+        if generation~=db.revision or request~=(self.availableRequestRevision or 0)
+            or not input and revision~=(self.availableRevision or 0)then return nil,'changed'end
     end
     table.sort(rows,function(a,b)return tostring(a.name)<tostring(b.name)end)
-    if revision==(self.availableRevision or 0)and generation==db.revision then self.availableCache={revision=revision,generation=generation,database=db,rows=rows}end
+    if M.Database~=db or M.QuestieRecords~=records or M.QuestieKeys~=keys or not M.ready
+        or input and publishedInput(self,db)~=input or generation~=db.revision
+        or request~=(self.availableRequestRevision or 0) or not input and revision~=(self.availableRevision or 0)then return nil,'changed'end
+    self.availableCache={revision=input and(self.availableRevision or 0)or revision,generation=generation,database=db,
+        rows=rows,input=input,request=request}
     return rows
 end
+nativeAvailable=B.AvailableQuests
 local changes=CreateFrame('Frame')
 function B:RegisterCallback(owner,callback)
     if owner==nil or type(callback)~='function'then return false end
@@ -69,11 +103,30 @@ function B:RegisterCallback(owner,callback)
 end
 function B:UnregisterCallback(owner)if self.listeners then self.listeners[owner]=nil end end
 function B:InvalidateQuests(published)
-    self.availableRevision=(self.availableRevision or 0)+1;self.availableCache=nil
+    local raw=rawInputScope==self and self.InvalidateQuests==nativeInvalidate and self.AvailableQuests==nativeAvailable
+    rawInputScope=nil
+    local input=raw and not published and publishedInput(self,M.Database)
+    self.availableRevision=(self.availableRevision or 0)+1
+    if input and provedInputs[input]==(self.availableRequestRevision or 0) then
+        local cache=self.availableCache
+        if type(cache)=='table' and getmetatable(cache)==nil and cache.database==M.Database
+            and cache.input==input and cache.generation==M.Database.revision
+            and (cache.request or 0)==(self.availableRequestRevision or 0) then cache.revision=self.availableRevision
+        else self.availableCache=nil end
+    else
+        self.availableRequestRevision=(self.availableRequestRevision or 0)+1;self.availableCache=nil
+    end
     if published then for owner,callback in pairs(self.listeners or {})do
         local ok,err=pcall(callback,owner,M.Database.revision)
         if not ok and geterrorhandler then geterrorhandler()(err)end
     end end
 end
+nativeInvalidate=B.InvalidateQuests
 for _,event in ipairs({'QUEST_LOG_UPDATE','QUEST_QUERY_COMPLETE','PLAYER_LEVEL_UP','SKILL_LINES_CHANGED','UPDATE_FACTION','SPELLS_CHANGED','BAG_UPDATE','PLAYER_ENTERING_WORLD'})do changes:RegisterEvent(event)end
-changes:SetScript('OnEvent',function()B:InvalidateQuests()end)
+changes:SetScript('OnEvent',function(_,event)
+    if event~='BAG_UPDATE' and event~='SPELLS_CHANGED' then B:InvalidateQuests();return end
+    local previous=rawInputScope;rawInputScope=B
+    local ok,err=pcall(B.InvalidateQuests,B)
+    rawInputScope=previous
+    if not ok then error(err,0)end
+end)

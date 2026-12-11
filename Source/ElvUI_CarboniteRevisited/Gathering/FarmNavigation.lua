@@ -251,7 +251,7 @@ function nav:Resource(kind,key,options)
             end
             local best=consider(ctx,id,point,point.x,point.y)
             if best then best.resourceKind=category;best.resourceKey=point.resourceKey;best.observed=point.observed;best.source=point.source;best.cloudKey=cloudKey end
-        end,{maps=options.maps,keys=options.keys,checkpoint=checkpoint})
+        end,{maps=options.maps,keys=options.keys,checkpoint=checkpoint,stableFilters=options.stableFilters})
     end
     if ctx.best then
         local best=ctx.best

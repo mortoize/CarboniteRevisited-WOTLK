@@ -54,11 +54,29 @@ end
 
 -- A shared streaming reader. Summary mode emits one existing coordinate per
 -- source/map; navigation visits the complete point sets, including extra spawns.
+local decode,decodeGatherMate,decodeBuiltIn,valid,match=G.Decode,G.DecodeGatherMate,G.DecodeBuiltIn,G.Valid,R.Match
 function A:VisitResources(kind,key,visit,options)
     options=options or {};R:Catalog()
     local settings=M:GatherSettings();local state=G:State();local checked=options.checkpoint or function()end
     local summary,seen=options.summary,{}
     if settings.skillFilter and not G.skills then G:ReadSkills() end
+    -- Only our Guide worker and synchronous zone summary opt in: their filters
+    -- stay fixed for this query. Extension callbacks and dynamic filters retain
+    -- the original per-point reads and decoder calls. Recheck owners after yields.
+    local function stableFilters()
+        return getmetatable(options)==nil and options.stableFilters==true
+            and (not options.maps or type(options.maps)=='table' and getmetatable(options.maps)==nil)
+            and (not options.keys or type(options.keys)=='table' and getmetatable(options.keys)==nil)
+            and G.Decode==decode and G.DecodeGatherMate==decodeGatherMate and G.DecodeBuiltIn==decodeBuiltIn
+            and G.Valid==valid and R.Match==match
+    end
+    local function selectedMap(mapID)
+        return not stableFilters() or not options.maps or options.maps[mapID]
+    end
+    local function selectedRow(row)
+        return not stableFilters() or not options.keys or getmetatable(row)~=nil
+            or type(row.key)~='string' or options.keys[kind..':'..row.key]
+    end
     local function emit(row,mapID,x,y,id,rank,source,observed)
         if not row or key and row.key~=key or type(mapID)~='number' or mapID<=0 or not G:Valid(mapID,x,y) then return end
         if options.keys and not options.keys[kind..':'..row.key] then return end
@@ -73,65 +91,76 @@ function A:VisitResources(kind,key,visit,options)
             floor=map.MaL1 or 0,mapID=mapID,x=x/100,y=y/100,source=source,observed=observed,loot=row.loot})
     end
     for mapID,entries in pairs(state.observed[kind] or {}) do
+        if selectedMap(mapID) then
         for id,points in pairs(entries) do
             local row=R:Match(kind,key,id)
-            if row then for _,point in pairs(points) do
+            if row and selectedRow(row) then for _,point in pairs(points) do
                 if type(point)=='table' then emit(row,mapID,point.x,point.y,id,row.gather[id].skill or 0,'Observed',true) end
                 checked()
-            end end
+            end elseif row then checked() end
         end
+        else checked() end
     end
     if settings.observedOnly then return end
     local native=kind=='H' and 'NXHerb' or kind=='M' and 'NXMine' or (kind=='G' or kind=='T') and 'Misc'
     for mapID,entries in pairs(native and MCRLegacyData.NXGather and MCRLegacyData.NXGather[native] or {}) do
+        if selectedMap(mapID) then
         for id,points in pairs(entries) do
             local row
             for _,candidate in pairs(R.catalog[kind]) do if candidate.legacy[id] then row=candidate;break end end
             if id=='Gas' and kind=='G' and not key and not settings.skillFilter then row={key='gas',name='Gas cloud',kind='G'} end
-            if row and (not key or row.key==key) and type(points)=='table' then for _,point in ipairs(points) do
+            if row and (not key or row.key==key) and type(points)=='table' then
+                if selectedRow(row) then for _,point in ipairs(points) do
                 local x,y=G:Decode(point)
                 local rank=type(row.legacy and row.legacy[id])=='table' and row.legacy[id].skill or row.skill or 0
                 if x then emit(row,mapID,x,y,0,rank,'Saved Carbonite location',false) end
                 checked()
-            end end
+                end else checked() end
+            end
         end
+        else checked() end
     end
     if not settings.builtin then return end
     for mapID,entries in pairs(state.imported[kind] or {}) do
+        if selectedMap(mapID) then
         for id,points in pairs(entries) do
             local row=R:Match(kind,key,id)
-            if row then for packed in pairs(points) do
+            if row and selectedRow(row) then for packed in pairs(points) do
                 local x,y=G:DecodeGatherMate(packed);if x then emit(row,mapID,x,y,id,row.gather[id].skill or 0,'Imported reference',false) end
                 checked()
-            end end
+            end elseif row then checked() end
         end
+        else checked() end
     end
     for mapID,entries in pairs(M.GatherDatabase.nodes[kind] or {}) do
+        if selectedMap(mapID) then
         for id,points in pairs(entries) do
             local row=R:Match(kind,key,id)
-            if row then for _,packed in ipairs(points) do
+            if row and selectedRow(row) then for _,packed in ipairs(points) do
                 local x,y=G:DecodeBuiltIn(packed);if x then emit(row,mapID,x,y,id,row.gather[id].skill or 0,'Built-in reference',false) end
                 checked();if summary and seen[mapID..':'..row.key..':'] then break end
-            end end
+            end elseif row then checked() end
         end
+        else checked() end
     end
     for mapID,map in pairs(Nx.Map.MWI) do
         if type(mapID)=='number' and mapID>0 and map.Con and (map.MaL1 or 0)==0 and type(map.Ove1)=='string' then
+            if selectedMap(mapID) then
             local zone=map.Ove1:lower();local records=self.mapSources[zone];local data=records and records[kind]
             if data and kind=='W' then
                 for _,id in ipairs(data) do
                     local row=R:Match(kind,key,id,true)
-                    if row then for token,x,y in self.fishingAreas[id][2]:gmatch('([^,;]+),(%d+),(%d+)') do
+                    if row and selectedRow(row) then for token,x,y in self.fishingAreas[id][2]:gmatch('([^,;]+),(%d+),(%d+)') do
                         if token:lower()==zone then emit(row,mapID,x/100,y/100,id,1,'Mapped shoreline',false) end
                         checked();if summary and seen[mapID..':'..row.key..':'] then break end
-                    end end
+                    end elseif row then checked() end
                 end
             elseif data then
                 local extra=kind=='D' and self.farmDropPoints[records.zone] or self.farmNodePoints[records.zone]
                 local expanded={}
                 for id,x,y in data:gmatch('(%d+),(%d+),(%d+)') do
                     id=tonumber(id);local row=R:Match(kind,key,id,true)
-                    if row then
+                    if row and selectedRow(row) then
                         local rank=row.farm[id][2] or 0
                         emit(row,mapID,x/100,y/100,id,rank,'Farm atlas reference',false)
                         local packed=not summary and not expanded[id] and extra and extra[kind=='S' and -id or id]
@@ -143,6 +172,7 @@ function A:VisitResources(kind,key,visit,options)
                     checked()
                 end
             end
+            else checked() end
         end
     end
 end
@@ -155,7 +185,7 @@ function R:Zones(kind,key,options)
                 groups=0,key=kind..':'..key..':'..point.mapID};byMap[point.mapID]=row;rows[#rows+1]=row
         end
         row.groups=row.groups+1
-    end,{summary=true,maps=options and options.maps})
+    end,{summary=true,maps=options and options.maps,stableFilters=true})
     if #rows==0 and self:AreaOnly(kind,key) then
         local spec=self.catalog.W[key]
         if spec then rows[1]={kind=kind,resourceKey=key,resource=true,name=spec.name,zone=spec.name,areaOnly=true,

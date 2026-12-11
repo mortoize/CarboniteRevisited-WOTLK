@@ -4,6 +4,22 @@ if not MCR or MCR.blocked then return end
 local G={owner={}}
 MCR.Guide=G
 local U=MCR.UI
+local questNonce=0
+local function questInput()
+    local q=MCR.QuestGivers
+    if not q or q.queryInputVersion~=1 or type(q.InputToken)~='function'then return nil,false end
+    local ok,input=pcall(q.InputToken,q)
+    if ok and type(input)=='table'and getmetatable(input)==nil then return input,true end
+    return nil,true
+end
+local function questJobChanged(job)
+    local db=MCR.Database
+    return db~=job.questDatabase or job.questRevision~=(db and db.revision)
+        or job.questContext~=(db and db.context)or job.questOffer~=(db and db.CanOffer)
+        or job.questAccepted~=(db and db.accepted)or job.questAvailable~=(db and db.available)
+        or job.questCompleted~=(db and db.completed)or job.questReady~=(db and db.completionReady)
+        or job.questInput and questInput()~=job.questInput
+end
 local function finite(value) return type(value)=='number' and value==value and value>-math.huge and value<math.huge end
 local function filterFor(guide,folder)
     if type(folder)=='table' and folder.MCRVendorKind then return '@vendor/'..folder.MCRVendorKind end
@@ -22,10 +38,13 @@ local function context(guide)
     local skills=MCR.Gathering and MCR.Gathering.skills or {}
     local resource=guide.MCRGuideFilter=='@resource' or guide.MCRGuideGroup
     local quests=guide.MCRGuideFilter=='@quests'
+    local input,known
+    if quests then input,known=questInput()end
+    if known and not input then questNonce=questNonce+1;input=questNonce end
     return table.concat({tostring(map.RMI),tostring(map.MCRPositionReady),tostring(map.MCRPositionIssue),
         tostring(age and age>=0 and age<=3),tostring(Nx.Tra.GOp and Nx.Tra.GOp.MapRouteUse),
         tostring(resource and MCR.Gathering and MCR.Gathering.revision),tostring(quests and MCR.Database and MCR.Database.revision),
-        tostring(quests and MCR.Database and MCR.Database.completionReady),tostring(resource and policy.builtin),tostring(resource and policy.observedOnly),tostring(resource and policy.skillFilter),
+        tostring(quests and MCR.Database and MCR.Database.completionReady),tostring(input),tostring(resource and policy.builtin),tostring(resource and policy.observedOnly),tostring(resource and policy.skillFilter),
         tostring(resource and skills.H),tostring(resource and skills.M),tostring(resource and skills.F),tostring(resource and skills.S),tostring(resource and skills.G)},':')
 end
 local function continentMaps(guide)
@@ -304,8 +323,10 @@ end
 function G:Step(guide)
     local job=guide.MCRGuideJob
     if not job then return end
+    if job.candidates and questJobChanged(job)then guide.MCRGuideJob=nil;return end
     local ok,result=coroutine.resume(job.thread)
-    if not ok then guide.MCRGuideJob=nil;error(result,0) end
+    if not ok then if guide.MCRGuideJob==job then guide.MCRGuideJob=nil end;error(result,0) end
+    if guide.MCRGuideJob~=job then return end
     if result=='abort' then
         guide.MCRGuideJob=nil
         return self:Complete(guide,{state='failed',message='Position or gathering filters changed; choose the destination again.'})
@@ -342,7 +363,7 @@ function G:NavigateResource(guide,row)
     guide.MCRGuideJob=job
     job.thread=coroutine.create(function()
         local started=debugprofilestop and debugprofilestop() or 0;local chunk=0
-        return MCR.Navigation:Resource(folder.MCRResourceKind,folder.MCRResourceKey,{owner=self.owner,maps=maps,keys=keys,checkpoint=function()
+        return MCR.Navigation:Resource(folder.MCRResourceKind,folder.MCRResourceKey,{owner=self.owner,maps=maps,keys=keys,stableFilters=true,checkpoint=function()
             job.work=job.work+1;chunk=chunk+1
             if guide.Map.RMI~=job.map or MCR.Gathering.revision~=job.revision then coroutine.yield('abort') end
             if chunk>=4096 or debugprofilestop and debugprofilestop()-started>=4 then
@@ -377,7 +398,11 @@ function G:Navigate(guide,row)
     if not guide.MCRGuideCategory or #candidates==0 then return false end
     if not MCR.Navigation then self:Status(guide,'Navigation is not ready.');return false end
     if #candidates>100 then
-        local job={candidates=candidates,work=0,map=guide.Map.RMI,questRevision=MCR.Database and MCR.Database.revision,
+        local db=MCR.Database
+        local job={candidates=candidates,work=0,map=guide.Map.RMI,questRevision=db and db.revision,
+            questDatabase=db,questContext=db and db.context,questOffer=db and db.CanOffer,questInput=questInput(),
+            questAccepted=db and db.accepted,questAvailable=db and db.available,
+            questCompleted=db and db.completed,questReady=db and db.completionReady,
             search=guide.EdB:GetText(),continents=guide.SAC}
         guide.MCRGuideJob=job
         job.thread=coroutine.create(function()
@@ -385,7 +410,9 @@ function G:Navigate(guide,row)
             return MCR.Navigation:NPC(candidates,{owner=self.owner,checkpointEvery=1,checkpoint=function()
                 job.work=job.work+1;chunk=chunk+1
                 if guide.Map.RMI~=job.map or (MCR.Database and MCR.Database.revision)~=job.questRevision then coroutine.yield('abort') end
-                if chunk>=32 or debugprofilestop and debugprofilestop()-started>=4 then
+                local pause=chunk>=32 or debugprofilestop and debugprofilestop()-started>=4
+                if (pause or job.work>=#candidates)and questJobChanged(job)then coroutine.yield('abort')end
+                if pause then
                     coroutine.yield();chunk=0;started=debugprofilestop and debugprofilestop() or 0
                 end
             end})
@@ -516,7 +543,7 @@ local update=Nx.Map.Gui.Upd
 function Nx.Map.Gui:Upd(...)
     local job=self.MCRGuideJob
     if job and (job.search~=self.EdB:GetText() or job.continents~=self.SAC
-        or job.candidates and job.questRevision~=(MCR.Database and MCR.Database.revision)
+        or job.candidates and questJobChanged(job)
         or not job.candidates and job.revision~=(MCR.Gathering and MCR.Gathering.revision)) then G:Cancel(self) end
     if MCR.Resources then MCR.Resources:Install(self) end
     if MCR.GuideVendors then MCR.GuideVendors:Install(self)end
