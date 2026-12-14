@@ -41,7 +41,7 @@
 <!-- installer-download:start -->
 **Download the installable RC ZIP:** [CarboniteRevisited-WOTLK-0.4.9-RC1.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.9-RC1/CarboniteRevisited-WOTLK-0.4.9-RC1.zip)
 
-Current candidate: **0.4.9-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.9-RC1). GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current candidate: **0.4.9-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.9-RC1). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

@@ -1,8 +1,8 @@
+## 0.4.9-RC1 - 2026-12-14
+
+Loads the unchanged Quest database through compiler-bounded functions on Lua 5.1 and LuaJIT 2.1, publishes it only when complete, blocks native startup on missing data, and preserves legacy string values with portable escapes. The user tested and accepted the compatibility fix on both WowClient64 and the original WoW 3.3.5a client on 2026-12-14. This is a compatibility smoke test; no new quantitative performance or full raid/combat acceptance is claimed.
+
 ## 0.4.8-RC1 - 2026-12-11
-
-## 0.4.9-RC1
-
-Loads the unchanged Quest database through compiler-bounded functions on Lua 5.1 and LuaJIT 2.1, publishes it only when complete, blocks native startup on missing data, and preserves legacy string values with portable escapes. Native acceptance on both game clients remains pending.
 
 Reduces owned gathering scans and static geometry rebuilding, builds sparse route graphs with an indexed shortest-path heap, and improves Quest published-input/cache/Guide freshness and rebuild progress. Native Quest indexes, original GOP calls, current-generation publication, history/accepted/phase/floor state and waypoint ownership remain intact. Dense host sequences finish more current work, with higher host CPU/peak and transient allocation costs in the final freshness guard; quantitative native CPU/frame/heap and raid/combat/taint acceptance remain pending. RC release of the previously installed performance candidate PerformanceS53_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
 
