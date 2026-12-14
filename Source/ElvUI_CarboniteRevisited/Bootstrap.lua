@@ -4,10 +4,12 @@ local addonName, private = ...
 MortoizeCarboniteRevisited = private
 private.name = addonName
 private.title = "|cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r"
-private.version = "0.4.8-RC1"
+private.version = "0.4.9-RC1"
 private.databaseVersion = "Questie-335 9.9.4-335"
 private.E = ElvUI and ElvUI[1]
 private.blocked = IsAddOnLoaded("Carbonite") or not private.E
+private.ready = false
+private.questieSnapshotReady = false
 private.stats = { boundQuests = 0, unmatchedObjectives = 0 }
 
 --- Prints a message in the standard addon accent color.
@@ -15,8 +17,25 @@ function private:Print(message)
     DEFAULT_CHAT_FRAME:AddMessage("|cff1784d1MCR:|r " .. tostring(message))
 end
 
+--- Withdraw initialization before any native frame/event owner is started.
+function private:FailInitialization(message)
+    self.initializationError = self.initializationError or message
+    self.ready = false
+    self.blocked = true
+    self.questieSnapshotReady = false
+    self.pendingOptions, self.pendingOptionsPage = nil, nil
+    self.pendingHelp, self.pendingHelpTopic = nil, nil
+end
+
+function private:ReportInitializationError()
+    if not self.initializationError or self.initializationErrorReported then return end
+    self.initializationErrorReported = true
+    self:Print(__m(self.initializationError))
+end
+
 --- Opens the ElvUI configuration section or reports a load conflict.
 function private:OpenOptions(page)
+    if self.initializationError then self:ReportInitializationError(); return end
     if self.blocked then
         self:Print(__m("Disable the original Carbonite, enable ElvUI, then reload the UI."))
         return
@@ -122,7 +141,9 @@ eventFrame:SetScript("OnEvent", function(_,event)
         elseif private.pendingOptions then local page=private.pendingOptionsPage;private.pendingOptions=nil;private.pendingOptionsPage=nil;private:OpenOptions(page) end
         return
     end
-    if private.blocked then
+    if private.initializationError then
+        private:ReportInitializationError()
+    elseif private.blocked then
         private:Print(__m("Original Carbonite is active or ElvUI is missing. Revisited has not started."))
     elseif IsAddOnLoaded("Questie-335") then
         private:Print(__m("Questie is also enabled. Disable it for testing; Revisited already embeds its database."))

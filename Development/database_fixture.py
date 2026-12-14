@@ -10,7 +10,7 @@ from lupa.lua51 import LuaRuntime
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'Source/ElvUI_CarboniteRevisited'
 
-def setup(faction=b'Alliance',provider=None,before_provider=None,source=None,archive=None,before_prepare=None):
+def setup(faction=b'Alliance',provider=None,before_provider=None,source=None,archive=None,before_prepare=None,backend="lua51"):
     source=Path(source or os.environ.get('MCR_QUEST_TEST_SOURCE') or SOURCE)
     archive=archive or os.environ.get('MCR_QUEST_TEST_ARCHIVE')
     def data(name):
@@ -18,7 +18,9 @@ def setup(faction=b'Alliance',provider=None,before_provider=None,source=None,arc
         if archive:
             with zipfile.ZipFile(archive)as z:return z.read('ElvUI_CarboniteRevisited/'+name)
         return (source/name).read_bytes()
-    l=LuaRuntime(encoding=None,unpack_returned_tuples=True)
+    from importlib import import_module
+    runtime=import_module("lupa."+backend).LuaRuntime
+    l=runtime(encoding=None,unpack_returned_tuples=True)
     l.globals().FACTION=faction
     l.execute(br'''
       MCR={ready=true};MortoizeCarboniteRevisited=MCR;Nx={Que={QId1={}},Map={NTMI={},MWI={}},MITN1={[4003]=2}}

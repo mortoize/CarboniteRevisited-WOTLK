@@ -700,6 +700,10 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/lua_compat.py",
+    "Development/questie_snapshot.py",
+    "Development/test_lua_compat.py",
+    "Development/test_snapshot_compat.py"
   ]
 }

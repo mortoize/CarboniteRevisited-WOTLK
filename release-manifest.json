@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.8-RC1",
-  "previous_version": "0.4.7",
+  "version": "0.4.9-RC1",
+  "previous_version": "0.4.8-RC1",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
@@ -722,11 +722,29 @@
     [
       "Development/test_giver_budget.py",
       "-v"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lua_compat.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_snapshot_compat.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Reduces owned gathering scans and static geometry rebuilding, builds sparse route graphs with an indexed shortest-path heap, and improves Quest published-input/cache/Guide freshness and rebuild progress. Native Quest indexes, original GOP calls, current-generation publication, history/accepted/phase/floor state and waypoint ownership remain intact. Dense host sequences finish more current work, with higher host CPU/peak and transient allocation costs in the final freshness guard; quantitative native CPU/frame/heap and raid/combat/taint acceptance remain pending. RC release of the previously installed performance candidate PerformanceS53_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
+  "release_notes": "Loads the unchanged Quest database through compiler-bounded functions on Lua 5.1 and LuaJIT 2.1, publishes it only when complete, blocks native startup on missing data, and preserves legacy string values with portable escapes. Native acceptance on both game clients remains pending.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,

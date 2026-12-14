@@ -394,13 +394,9 @@ def export_database(output):
     alliance,keys,manifest,report=convert_snapshot('Alliance')
     horde,_,_,horde_report=convert_snapshot('Horde')
     differences={key:value for key,value in horde.items() if value!=alliance.get(key)}
-    content=b'-- Questie-335 9.9.4-335; generated from the supplied source and its own correction pipeline.\n'
-    content+=b'local MCR=MortoizeCarboniteRevisited; if not MCR or MCR.blocked then return end\n'
-    content+=b'MCR.QuestieKeys='+lua_literal(keys)+b'\nMCR.QuestieRecords='+lua_literal(alliance)+b'\n'
-    content+=b'if UnitFactionGroup("player")=="Horde" then\n'
-    for key,value in differences.items():
-        content+=b'MCR.QuestieRecords['+str(key).encode()+b']='+lua_literal(value)+b'\n'
-    content+=b'end\n'
+    sys.path.insert(0,str(ROOT.parent/'Development'))
+    from questie_snapshot import serialize_snapshot
+    content=serialize_snapshot(keys,alliance,differences,literal=lua_literal)
     (output/'QuestieSnapshot.lua').write_bytes(content)
     report.update({'source':'Questie-335','version':'9.9.4-335','horde_different_records':len(differences),
                    'horde':horde_report,'source_hashes':manifest,'generated_bytes':len(content)})

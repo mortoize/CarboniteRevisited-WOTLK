@@ -6984,6 +6984,18 @@
       "koKR": "Shift-왼쪽: 애드온 버튼 | Alt-왼쪽: Quest tracker",
       "zhCN": "Shift-左键：插件按钮 | Alt-左键：Quest tracker",
       "zhTW": "Shift-左鍵：插件按鈕 | Alt-左鍵：Quest tracker"
+    },
+    "QUEST_DATABASE_LOAD_FAILED": {
+      "enUS": "The Quest database did not load completely. Check the first Lua error.",
+      "huHU": "A Quest-adatbázis nem töltődött be teljesen. Ellenőrizd az első Lua-hibát.",
+      "deDE": "The Quest database did not load completely. Check the first Lua error.",
+      "frFR": "The Quest database did not load completely. Check the first Lua error.",
+      "esES": "The Quest database did not load completely. Check the first Lua error.",
+      "esMX": "The Quest database did not load completely. Check the first Lua error.",
+      "ruRU": "The Quest database did not load completely. Check the first Lua error.",
+      "koKR": "The Quest database did not load completely. Check the first Lua error.",
+      "zhCN": "The Quest database did not load completely. Check the first Lua error.",
+      "zhTW": "The Quest database did not load completely. Check the first Lua error."
     }
   },
   "sourceIndex": {
@@ -7644,7 +7656,8 @@
     "Tools and shortcuts": "DESIGN_TOOLS_AND_SHORTCUTS",
     "Eszközök és gyorsműveletek": "DESIGN_TOOLS_AND_SHORTCUTS",
     "Shift-left: button dock | Alt-left: Quest tracker": "DESIGN_DOCK_MODIFIERS",
-    "Shift-bal: addongombok | Alt-bal: Quest tracker": "DESIGN_DOCK_MODIFIERS"
+    "Shift-bal: addongombok | Alt-bal: Quest tracker": "DESIGN_DOCK_MODIFIERS",
+    "The Quest database did not load completely. Check the first Lua error.": "QUEST_DATABASE_LOAD_FAILED"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
   "reviewed_hungarian": [
@@ -7695,6 +7708,7 @@
     "DESIGN_85B83902CA",
     "DESIGN_92438C0DAF",
     "DESIGN_TOOLS_AND_SHORTCUTS",
-    "DESIGN_DOCK_MODIFIERS"
+    "DESIGN_DOCK_MODIFIERS",
+    "QUEST_DATABASE_LOAD_FAILED"
   ]
 }

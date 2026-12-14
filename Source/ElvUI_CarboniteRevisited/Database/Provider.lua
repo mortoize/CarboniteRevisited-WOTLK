@@ -1,5 +1,16 @@
 local MCR = MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
+local keys, records = MCR.QuestieKeys, MCR.QuestieRecords
+local complete = MCR.questieSnapshotReady == true and type(keys) == "table" and type(records) == "table" and next(records) ~= nil
+if complete then
+    for _, key in ipairs({"availableStartingWith","availableUntilCompleted","breadcrumbForQuestId","breadcrumbs","disabledByQuest","exclusiveTo","name","parentQuest","preQuestGroup","preQuestSingle","questFlags","questLevel","requiredClasses","requiredItemConditions","requiredLevel","requiredMaxLevel","requiredMaxRep","requiredMinRep","requiredRaces","requiredRanks","requiredSkill","requiredSpecialization","requiredSpell","specialFlags"}) do
+        if type(keys[key]) ~= "number" then complete = false; break end
+    end
+end
+if not complete then
+    MCR:FailInitialization("The Quest database did not load completely. Check the first Lua error.")
+    return
+end
 local DB = { state="not-ready",completed = {}, bound = {}, completionReady = false,metrics={giverRebuilds=0,bindingCacheHits=0},watchedItems={} }
 MCR.Database = DB
 local frame
@@ -14,7 +25,6 @@ local function scheduleNative(self,...)
     scheduleScope=previous
     if not ok then error(err,0) end
 end
-local keys, records = MCR.QuestieKeys, MCR.QuestieRecords
 local floor, min = math.floor, math.min
 local raceMasks={Human=1,Orc=2,Dwarf=4,NightElf=8,Scourge=16,Tauren=32,Gnome=64,Troll=128,BloodElf=512,Draenei=1024}
 local classMasks={WARRIOR=1,PALADIN=2,HUNTER=4,ROGUE=8,PRIEST=16,DEATHKNIGHT=32,SHAMAN=64,MAGE=128,WARLOCK=256,DRUID=1024}
