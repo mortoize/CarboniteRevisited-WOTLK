@@ -1,6 +1,6 @@
 <div align="center">
 
-Development candidate **0.4.11-RC1** restores native minimap services and gather-layer recovery on Lua 5.1/LuaJIT. Native user acceptance is pending; the download below remains the published 0.4.10-RC2 release.
+**0.4.11-RC1**: Native difficulty/tracking controls above the launcher tray and recoverable gather layers. Lua 5.1/LuaJIT compatibility is preserved.
 
 # Mortoize's Carbonite Revisited
 
@@ -16,7 +16,7 @@ Development candidate **0.4.11-RC1** restores native minimap services and gather
 
 **Explore maps, Quest objectives, gathering routes and character tools in an ElvUI-integrated Carbonite fork.**
 
-[Download](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.10-RC2/CarboniteRevisited-WOTLK-0.4.10-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.11-RC1/CarboniteRevisited-WOTLK-0.4.11-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -41,7 +41,7 @@ Development candidate **0.4.11-RC1** restores native minimap services and gather
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [CarboniteRevisited-WOTLK-0.4.10-RC2.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.10-RC2/CarboniteRevisited-WOTLK-0.4.10-RC2.zip)
+**Download the installable RC ZIP:** [CarboniteRevisited-WOTLK-0.4.10-RC2.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.11-RC1/CarboniteRevisited-WOTLK-0.4.11-RC1.zip)
 
 Latest published installer: **0.4.10-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.10-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->

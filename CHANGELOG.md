@@ -1,3 +1,7 @@
+## 2026-12-16: RC publication closure
+
+Native difficulty/tracking controls above the launcher tray and recoverable gather layers. Current installer links and RC publication metadata now identify 0.4.11-RC1. Tested Lua/XML/TOC bytes are unchanged.
+
 ## 0.4.11-RC1
 
 Native difficulty and tracking controls now occupy a service header above the launcher tray; collapse does not hide them. Recover tracking/clock visibility after ElvUI hides them, preserve child events and native callbacks, defer combat geometry and restore native owner requests on release. Gather cache commits only after a successful build and detects reset/replaced layers, data owners and zoom-threshold changes. `/mcr gather status` reports layer/filter/zoom counts; `/mcr gather refresh` rebuilds without changing settings. Both client engines are supported; native user acceptance is pending. No legacy Engine/database/SavedVariables/schema/wire changes.
