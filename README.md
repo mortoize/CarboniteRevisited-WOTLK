@@ -1,6 +1,6 @@
 <div align="center">
 
-Development candidate **0.4.10-RC1**: Optional LuaJIT table preallocation for private Dijkstra workspace; unchanged graph, tie order, routes and Lua-table result API. Native client acceptance pending.
+Accepted Lua 5.1/LuaJIT optimization **0.4.10-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
 
 # Mortoize's Carbonite Revisited
 
@@ -16,7 +16,7 @@ Development candidate **0.4.10-RC1**: Optional LuaJIT table preallocation for pr
 
 **Explore maps, Quest objectives, gathering routes and character tools in an ElvUI-integrated Carbonite fork.**
 
-[Download](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.9-RC1/CarboniteRevisited-WOTLK-0.4.9-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.10-RC2/CarboniteRevisited-WOTLK-0.4.10-RC2.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -41,9 +41,9 @@ Development candidate **0.4.10-RC1**: Optional LuaJIT table preallocation for pr
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable RC ZIP:** [CarboniteRevisited-WOTLK-0.4.9-RC1.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.9-RC1/CarboniteRevisited-WOTLK-0.4.9-RC1.zip)
+**Download the installable RC ZIP:** [CarboniteRevisited-WOTLK-0.4.10-RC2.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.10-RC2/CarboniteRevisited-WOTLK-0.4.10-RC2.zip)
 
-Latest published installer: **0.4.9-RC1** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.9-RC1). Use the installer ZIP; GitHub's automatic source archive is for development.
+Latest published installer: **0.4.10-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.10-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

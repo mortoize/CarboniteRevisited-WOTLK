@@ -1,7 +1,7 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.10-RC1",
+  "version": "0.4.10-RC2",
   "previous_version": "0.4.9-RC1",
   "roots": [
     "ElvUI_CarboniteRevisited",
@@ -747,7 +747,7 @@
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Optional LuaJIT table preallocation for private Dijkstra workspace; unchanged graph, tie order, routes and Lua-table result API. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
+  "release_notes": "Optional LuaJIT table preallocation for private Dijkstra workspace; unchanged graph, tie order, routes and Lua-table result API. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,
