@@ -56,3 +56,5 @@ function Clock()
  ElvUIKill(f);return f
 end
 function Tick()Now=Now+6;MCR.MinimapDock:Tick(Map)end
+
+function W:GetNumChildren()return select("#",self:GetChildren())end

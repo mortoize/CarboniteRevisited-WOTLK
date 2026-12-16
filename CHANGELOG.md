@@ -1,3 +1,7 @@
+## 0.4.12-RC1
+
+ElvUI7 cohort adapters and compatibility documentation. Ingame acceptance pending.
+
 ## 2026-12-16: RC publication closure
 
 Native difficulty/tracking controls above the launcher tray and recoverable gather layers. Current installer links and RC publication metadata now identify 0.4.11-RC1. Tested Lua/XML/TOC bytes are unchanged.

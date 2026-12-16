@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local E=MCR.E
@@ -268,12 +273,12 @@ end
 -- pooling. Shared EditBox constructors and other addons are left untouched.
 function U:RegisterInputWidgets()
     local gui=E.Libs and E.Libs.AceGUI or LibStub and LibStub('AceGUI-3.0',true)
-    if not gui or not gui.GetWidgetVersion or not gui.RegisterWidgetType or not gui:GetWidgetVersion('EditBox') then return end
+    if not gui or not gui.GetWidgetVersion or not gui.RegisterWidgetType or not gui:GetWidgetVersion(MortoizeNativeWidget(gui,'EditBox')) then return end
     for _,spec in ipairs({{'MCRInput','EditBox'},{'MCRMultilineInput','MultiLineEditBox'},{'MCRSlider','Slider'}}) do
         local name,base=spec[1],spec[2]
-        if not gui:GetWidgetVersion(name) and gui:GetWidgetVersion(base) then
+        if not gui:GetWidgetVersion(name) and gui:GetWidgetVersion(MortoizeNativeWidget(gui,base)) then
             gui:RegisterWidgetType(name,function()
-                local widget=gui:Create(base);widget.type=name
+                local widget=gui:Create(MortoizeNativeWidget(gui,base));widget.type=name
                 local box=widget.editbox or widget.editBox
                 local acquire,release,setParent,setDisabled=widget.OnAcquire,widget.OnRelease,widget.SetParent,widget.SetDisabled
                 local function style()
@@ -389,7 +394,7 @@ end
 if hooksecurefunc and E.UpdateNudgeFrame then hooksecurefunc(E,'UpdateNudgeFrame',function()U:MoverInputs()end)end
 local inputLoader=CreateFrame('Frame');inputLoader:RegisterEvent('ADDON_LOADED')
 inputLoader:SetScript('OnEvent',function(_,_,name)
-    if name=='ElvUI_OptionsUI' then U:RegisterInputWidgets();if MCR.ready then MCR:BuildOptions()end end
+    if name=='ElvUI_Options' then U:RegisterInputWidgets();if MCR.ready then MCR:BuildOptions()end end
 end)
 local window=Nx.Win.Cre
 Nx.Win.Cre=function(self,...)

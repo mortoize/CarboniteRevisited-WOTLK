@@ -1,6 +1,7 @@
 local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
+local Lease=MCR.E and MCR.E.Mortoize and MCR.E.Mortoize.MinimapLease
 local D={items={},ordered={},expanded=true};MCR.MinimapDock=D
 local native={MCR_NXMiniMapBut=true,GameTimeFrame=true,TimeManagerClockButton=true,MiniMapWorldMapButton=true,
     MiniMapMailFrame=true,MiniMapTracking=true,MiniMapInstanceDifficulty=true,MiniMapVoiceChatFrame=true,MiniMapBattlefieldFrame=true,MiniMapLFGFrame=true}
@@ -149,33 +150,40 @@ end
 function D:Place(item)
     if not item.target then return end
     local frame= item.frame;local target=item.target
+    if Lease then
+        if not(item.lease and item.lease.active)then item.lease=Lease:Acquire(frame,'CarboniteDock',100)end
+        if not item.lease then self.dirty=true;return end
+    end
     frame:SetParent(target.parent);frame:ClearAllPoints();frame:SetScale(target.scale)
     frame:SetPoint('CENTER',target.parent,'TOPLEFT',target.x/target.scale,-target.y/target.scale)
     frame:SetFrameStrata('HIGH');frame:SetFrameLevel(target.parent:GetFrameLevel()+1)
+    if Lease then Lease:Commit(item.lease)end
 end
 function D:RegisterButton(frame,key)
     if combat() or self.items[frame] then return end
     key=key or frame:GetName();if not key then return end
-    local item={frame=frame,key=key,priority=self:LauncherPriority(key),parent=frame:GetParent(),scale=frame:GetScale(),strata=frame:GetFrameStrata(),level=frame:GetFrameLevel(),shown=frame:IsShown(),points={}}
+    local lease
+    if Lease and Nx:GGO().MapMMButOwn then lease=Lease:Acquire(frame,'CarboniteDock',100);if not lease then return end end
+    local item={lease=lease,frame=frame,key=key,priority=self:LauncherPriority(key),parent=frame:GetParent(),scale=frame:GetScale(),strata=frame:GetFrameStrata(),level=frame:GetFrameLevel(),shown=frame:IsShown(),points={}}
     if key=='TimeManagerClockButton' then item.width,item.height=frame:GetWidth(),frame:GetHeight() end
     for i=1,frame:GetNumPoints() do item.points[i]={frame:GetPoint(i)} end
     self.items[frame]=item;self.ordered[#self.ordered+1]=item
     local function defend()
-        if not D.busy and D.enabled and item.target and not combat() then D.busy=true;D:Place(item);D.busy=false end
+        if not D.busy and D.enabled and item.target and(not Lease or item.lease and item.lease.active)and not combat() then D.busy=true;D:Place(item);D.busy=false end
     end
     if hooksecurefunc then
         hooksecurefunc(frame,'SetPoint',function()
-            if services[key] and not D.busy then
+            if services[key] and not D.busy and(not Lease or item.lease and item.lease.active)then
                 item.points={};for i=1,frame:GetNumPoints()do item.points[i]={frame:GetPoint(i)}end
             end
             defend()
         end)
         hooksecurefunc(frame,'SetParent',function(_,parent)
-            if services[key] and not D.busy then item.parent=parent end
+            if services[key] and not D.busy and(not Lease or item.lease and item.lease.active)then item.parent=parent end
             defend()
         end)
         hooksecurefunc(frame,'SetScale',function(_,scale)
-            if services[key] and not D.busy then item.scale=scale end
+            if services[key] and not D.busy and(not Lease or item.lease and item.lease.active)then item.scale=scale end
             defend()
         end)
         if persistent[key] then
@@ -192,19 +200,37 @@ function D:RegisterButton(frame,key)
     end
     self.dirty=true
 end
-function D:Scan()
-    if combat() or not Minimap then return end
-    local candidates={}
-    for name in pairs(native) do if _G[name] then candidates[#candidates+1]=_G[name] end end
-    for _,frame in ipairs({Minimap:GetChildren()}) do
-        if self:IsLauncher(frame) then candidates[#candidates+1]=frame end
-        if frame.GetChildren and not self:IsLauncher(frame) then
-            for _,child in ipairs({frame:GetChildren()}) do if self:IsLauncher(child) then candidates[#candidates+1]=child end end
-        end
+local function children(parent)
+    if parent:GetNumChildren()<=1024 then
+        local ok,list=pcall(function()return {parent:GetChildren()}end);if ok then return list end
     end
-    table.sort(candidates,function(a,b)return (a:GetName() or '')<(b:GetName() or '')end)
-    for _,frame in ipairs(candidates) do self:RegisterButton(frame) end
+    return nil -- vararg overflow is completed by the sliced scanner below.
 end
+function D:Scan()
+    if combat()or not Minimap then return end
+    local candidates,seen={},{}
+    local function add(frame)if frame and not seen[frame]then seen[frame]=true;candidates[#candidates+1]=frame end end
+    for name in pairs(native)do add(_G[name])end
+    local direct=children(Minimap);local overflow=not direct
+    for _,frame in ipairs(direct or{})do
+        if self:IsLauncher(frame)then add(frame)
+        elseif frame.GetChildren then local nested=children(frame);overflow=overflow or not nested;for _,child in ipairs(nested or{})do if self:IsLauncher(child)then add(child)end end end
+    end
+    table.sort(candidates,function(a,b)return(a:GetName()or'')<(b:GetName()or'')end)
+    for _,frame in ipairs(candidates)do self:RegisterButton(frame)end
+    if overflow and not self.treeScan and MCR.E.Mortoize then
+        self.treeScan=MCR.E.Mortoize:NewTreeScan('CarboniteDock.children',{Minimap},2,function(frame)
+            local parent=frame:GetParent()
+            if self:IsLauncher(frame)and(parent==Minimap or not self:IsLauncher(parent))then self:RegisterButton(frame)end
+        end)
+        self.scanFrame=self.scanFrame or CreateFrame('Frame')
+        self.scanFrame:SetScript('OnUpdate',function(frame)
+            if combat()then return end
+            if not Nx:GGO().MapMMButOwn or D.treeScan:Step()then D.treeScan=nil;frame:SetScript('OnUpdate',nil)end
+        end)
+    end
+end
+
 function D:Release()
     self.enabled=false;if combat() then return end
     self.busy=true
@@ -218,7 +244,8 @@ function D:Release()
                 MCR.UI.fonts[item.clockFont]=nil;item.clockFont:SetFont(unpack(item.originalFont))
             end
             if persistent[item.key] then if item.shown then frame:Show()else frame:Hide()end end
-            item.owned=nil;item.target=nil
+            if Lease and item.lease and item.lease.active then Lease:Release(item.lease)end
+            item.lease=nil;item.owned=nil;item.target=nil
         end
     end
     if self.frame then self.frame:Hide() end

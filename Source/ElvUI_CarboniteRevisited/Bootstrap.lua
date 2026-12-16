@@ -4,7 +4,7 @@ local addonName, private = ...
 MortoizeCarboniteRevisited = private
 private.name = addonName
 private.title = "|cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r"
-private.version = "0.4.11-RC1"
+private.version = "0.4.12-RC1"
 private.databaseVersion = "Questie-335 9.9.4-335"
 private.E = ElvUI and ElvUI[1]
 private.blocked = IsAddOnLoaded("Carbonite") or not private.E
@@ -49,7 +49,7 @@ function private:OpenOptions(page)
     -- after opening; other addons' standard AceConfig has a separate registry.
     local dialog = self.E.Libs and self.E.Libs.AceConfigDialog
     if not dialog or not dialog.OpenFrames or not dialog.OpenFrames.ElvUI then
-        self.E:ToggleOptionsUI()
+        self.E:MortoizeOpenOptions()
         dialog = self.E.Libs and self.E.Libs.AceConfigDialog
     end
     local registry = self.E.Libs and self.E.Libs.AceConfigRegistry
