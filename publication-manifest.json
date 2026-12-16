@@ -26,9 +26,12 @@
     "Development/integration_contracts.py",
     "Development/lazy_localization.py",
     "Development/localization.py",
+    "Development/lua_compat.py",
+    "Development/luajit_reference/Travel.lua",
     "Development/publication.py",
     "Development/publish_release.py",
     "Development/quest_availability_fixture.py",
+    "Development/questie_snapshot.py",
     "Development/rebuild_fixture.py",
     "Development/regression.py",
     "Development/release_integration.py",
@@ -44,6 +47,8 @@
     "Development/test_lazy_documentation.py",
     "Development/test_localization.py",
     "Development/test_localization_safety.py",
+    "Development/test_lua_compat.py",
+    "Development/test_luajit_runtime.py",
     "Development/test_minimap_design.py",
     "Development/test_peer_cache.py",
     "Development/test_publication.py",
@@ -53,6 +58,7 @@
     "Development/test_resource_filtering.py",
     "Development/test_route_graph.py",
     "Development/test_route_heap.py",
+    "Development/test_snapshot_compat.py",
     "Development/test_static_geometry.py",
     "Development/test_terminology_layout.py",
     "Development/tests/attacker_tests.lua",
@@ -700,10 +706,6 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/lua_compat.py",
-    "Development/questie_snapshot.py",
-    "Development/test_lua_compat.py",
-    "Development/test_snapshot_compat.py"
+    "requirements-ci.txt"
   ]
 }

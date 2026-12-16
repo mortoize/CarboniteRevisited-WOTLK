@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.9-RC1",
-  "previous_version": "0.4.8-RC1",
+  "version": "0.4.10-RC1",
+  "previous_version": "0.4.9-RC1",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
@@ -740,11 +740,14 @@
       "Development",
       "-p",
       "test_snapshot_compat.py"
+    ],
+    [
+      "Development/test_luajit_runtime.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Loads the unchanged Quest database through compiler-bounded functions on Lua 5.1 and LuaJIT 2.1, publishes it only when complete, blocks native startup on missing data, and preserves legacy string values with portable escapes. The user tested and accepted the compatibility fix on both WowClient64 and the original WoW 3.3.5a client on 2026-12-14. This is a compatibility smoke test; no new quantitative performance or full raid/combat acceptance is claimed.",
+  "release_notes": "Optional LuaJIT table preallocation for private Dijkstra workspace; unchanged graph, tie order, routes and Lua-table result API. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,

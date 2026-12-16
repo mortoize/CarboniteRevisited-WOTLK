@@ -48,3 +48,9 @@ S52 giver published-input chain: `python -B Development/test_giver_chain.py -v`,
 S53 current giver budget: `python -B Development/test_giver_budget.py -v`, same MCR_QUEST source/ZIP selectors. Actual shipped original GOP calls/args/pairs order remain; only up to32 skipped plain rows share one resume. Current-job numeric member/string-or-nil header proofs admit at most16384entries each; unknown/opaque/oversize input returns to original per-entry traversal when encountered. No decoded-result/native-index cache or CoreFixes/Legacy changes. Bounded synchronous final source/member/header/decoder/root/mapped-index validation precedes atomic publication; it is not a hard1ms limit. Actual native SBQDZ late insertion and all three index aliases, replacements/removal/header, current decoder/root recovery, dense12-callback progress and newer-job/error ownership are checked. Host whole callbacks/heap are separate from native StabilityMonitor/frame/raid/combat/taint acceptance.
 
 Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.
+
+## 0.4.10-RC1 development candidate
+
+Optional LuaJIT table preallocation for private Dijkstra workspace; unchanged graph, tie order, routes and Lua-table result API.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

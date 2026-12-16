@@ -5,6 +5,15 @@ if not MCR or MCR.blocked then return end
 local Travel, Map = {}, Nx.Map
 MCR.Travel = Travel
 local graph, search, vendorSearch
+-- Preallocation is optional: results remain ordinary Lua tables on both VMs.
+local newArray
+do
+    if type(jit)=="table" and type(require)=="function" then
+        local ok,make=pcall(require,"table.new")
+        if ok and type(make)=="function" then newArray=function(n)return make(n,0)end end
+    end
+    if not newArray then newArray=function()return {}end end
+end
 local icons = {
     Stairs="Spell_Nature_FarSight",
     Border="Spell_Nature_FarSight", Boat="Spell_Shadow_DemonBreath",
@@ -277,8 +286,9 @@ end
 -- Indexed decrease-key heap: exact cost/node-ID order preserves native ties,
 -- with no per-relaxation queue entry allocation or retained scratch buffers.
 local function shortestTree(g,goal,forward)
-    local costs,steps,settled={},{},{}
-    local heap,positions={},{}
+    local n=#g.nodes
+    local costs,steps,settled=newArray(n),newArray(n),newArray(n)
+    local heap,positions=newArray(n),newArray(n)
     local size=0
     local function before(a,b)
         return costs[a]<costs[b] or costs[a]==costs[b] and a<b

@@ -731,3 +731,7 @@
 !/Development/test_lua_compat.py
 !/Development/questie_snapshot.py
 !/Development/test_snapshot_compat.py
+
+!/Development/test_luajit_runtime.py
+!/Development/luajit_reference/
+!/Development/luajit_reference/Travel.lua
