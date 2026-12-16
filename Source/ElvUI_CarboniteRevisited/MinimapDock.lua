@@ -3,7 +3,9 @@ local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local D={items={},ordered={},expanded=true};MCR.MinimapDock=D
 local native={MCR_NXMiniMapBut=true,GameTimeFrame=true,TimeManagerClockButton=true,MiniMapWorldMapButton=true,
-    MiniMapMailFrame=true,MiniMapTracking=true,MiniMapVoiceChatFrame=true,MiniMapBattlefieldFrame=true,MiniMapLFGFrame=true}
+    MiniMapMailFrame=true,MiniMapTracking=true,MiniMapInstanceDifficulty=true,MiniMapVoiceChatFrame=true,MiniMapBattlefieldFrame=true,MiniMapLFGFrame=true}
+local services={MiniMapTracking=true,MiniMapInstanceDifficulty=true,TimeManagerClockButton=true}
+local persistent={MiniMapTracking=true,TimeManagerClockButton=true}
 -- Actual launcher/broker names in the maintained Mortoize addon family.
 -- Do not promote every ElvUI plugin or infer ownership from its tooltip.
 local ownLaunchers={grm335minimapbutton=true,deathrollmateminimapbutton=true,
@@ -154,14 +156,40 @@ end
 function D:RegisterButton(frame,key)
     if combat() or self.items[frame] then return end
     key=key or frame:GetName();if not key then return end
-    local item={frame=frame,key=key,priority=self:LauncherPriority(key),parent=frame:GetParent(),scale=frame:GetScale(),strata=frame:GetFrameStrata(),level=frame:GetFrameLevel(),points={}}
+    local item={frame=frame,key=key,priority=self:LauncherPriority(key),parent=frame:GetParent(),scale=frame:GetScale(),strata=frame:GetFrameStrata(),level=frame:GetFrameLevel(),shown=frame:IsShown(),points={}}
     if key=='TimeManagerClockButton' then item.width,item.height=frame:GetWidth(),frame:GetHeight() end
     for i=1,frame:GetNumPoints() do item.points[i]={frame:GetPoint(i)} end
     self.items[frame]=item;self.ordered[#self.ordered+1]=item
     local function defend()
         if not D.busy and D.enabled and item.target and not combat() then D.busy=true;D:Place(item);D.busy=false end
     end
-    if hooksecurefunc then hooksecurefunc(frame,'SetPoint',defend);hooksecurefunc(frame,'SetParent',defend);hooksecurefunc(frame,'SetScale',defend) end
+    if hooksecurefunc then
+        hooksecurefunc(frame,'SetPoint',function()
+            if services[key] and not D.busy then
+                item.points={};for i=1,frame:GetNumPoints()do item.points[i]={frame:GetPoint(i)}end
+            end
+            defend()
+        end)
+        hooksecurefunc(frame,'SetParent',function(_,parent)
+            if services[key] and not D.busy then item.parent=parent end
+            defend()
+        end)
+        hooksecurefunc(frame,'SetScale',function(_,scale)
+            if services[key] and not D.busy then item.scale=scale end
+            defend()
+        end)
+        if persistent[key] then
+            hooksecurefunc(frame,'Show',function()if not D.busy then item.shown=true end end)
+        end
+    end
+    if services[key] and frame.HookScript then
+        local function visibility()
+            if D.busy then return end
+            if persistent[key] then item.shown=frame:IsShown() end
+            D:RequestLayout()
+        end
+        frame:HookScript('OnShow',visibility);frame:HookScript('OnHide',visibility)
+    end
     self.dirty=true
 end
 function D:Scan()
@@ -189,6 +217,7 @@ function D:Release()
             if item.clockFont and item.originalFont then
                 MCR.UI.fonts[item.clockFont]=nil;item.clockFont:SetFont(unpack(item.originalFont))
             end
+            if persistent[item.key] then if item.shown then frame:Show()else frame:Hide()end end
             item.owned=nil;item.target=nil
         end
     end
@@ -205,18 +234,28 @@ function D:Layout()
     local size,gap=self:Value('dockIconSize'),self:Value('dockGap')
     local mainSize,trayGap=self:Value('dockMainSize'),self:Value('dockTrayGap')
     local clock=self.items[TimeManagerClockButton]
+    -- ElvUI hides these native controls in favour of its own minimap menu.
+    -- Only while owning the dock do we expose the original controls again.
+    for frame,item in pairs(self.items)do if persistent[item.key] then frame:Show()end end
     local clockHeight=clock and clock.frame:IsShown() and math.max(20,(MCR.E.db.general.fontSize or 11)+8) or 0
-    local headerHeight=mainSize+clockHeight
+    local serviceItems={}
+    for _,key in ipairs({'MiniMapInstanceDifficulty','MiniMapTracking'})do
+        local frame=_G[key];local item=frame and self.items[frame]
+        if item and frame:IsShown()then serviceItems[#serviceItems+1]=item end
+    end
+    local serviceHeight=#serviceItems>0 and size or 0
+    local headerWidth=math.max(mainSize,#serviceItems*size)
+    local headerHeight=mainSize+clockHeight+serviceHeight
     local spacing,half=size+gap,size/2
-    self.frame:SetWidth(mainSize);self.frame:SetHeight(headerHeight)
+    self.frame:SetWidth(headerWidth);self.frame:SetHeight(headerHeight)
     local screenW,screenH=UIParent:GetWidth(),UIParent:GetHeight()
     local left,bottom
     if self.frame.GetLeft then left,bottom=self.frame:GetLeft(),self.frame:GetBottom() end
-    left=left or screenW-6-mainSize;bottom=bottom or screenH-6-headerHeight
-    local centerX,centerY=left+mainSize/2,bottom+headerHeight/2
+    left=left or screenW-6-headerWidth;bottom=bottom or screenH-6-headerHeight
+    local centerX,centerY=left+headerWidth/2,bottom+headerHeight/2
     local growRight,growUp=centerX<screenW/2,centerY<screenH/2
     local side=growRight and 'LEFT' or 'RIGHT'
-    local anchorX=(size-mainSize)/2*(growRight and -1 or 1)
+    local anchorX=(size-headerWidth)/2*(growRight and -1 or 1)
     self.tray:ClearAllPoints();self.tray:SetPoint((growUp and 'BOTTOM' or 'TOP')..side,self.frame,
         (growUp and 'TOP' or 'BOTTOM')..side,anchorX,growUp and trayGap or -trayGap)
     self.toggle:ClearAllPoints()
@@ -228,7 +267,7 @@ function D:Layout()
     for frame,item in pairs(self.items) do
         item.owned=true
         if item.key=='MCR_NXMiniMapBut' then
-            item.target={parent=self.frame,x=mainSize/2,y=mainSize/2,scale=mainSize/math.max(frame:GetWidth(),frame:GetHeight(),1)}
+            item.target={parent=self.frame,x=headerWidth/2,y=mainSize/2,scale=mainSize/math.max(frame:GetWidth(),frame:GetHeight(),1)}
             self:Place(item)
         elseif item==clock and clockHeight>0 then
             local font=TimeManagerClockTicker or frame.GetFontString and frame:GetFontString()
@@ -239,7 +278,13 @@ function D:Layout()
                 MCR.UI:Font(font,11)
             end
             frame:SetWidth(math.max(mainSize,font and font.GetStringWidth and font:GetStringWidth()+8 or mainSize));frame:SetHeight(clockHeight)
-            item.target={parent=self.frame,x=mainSize/2,y=mainSize+clockHeight/2,scale=1}
+            item.target={parent=self.frame,x=headerWidth/2,y=mainSize+clockHeight/2,scale=1}
+            self:Place(item)
+        elseif services[item.key] then
+            item.target={parent=self.frame,x=headerWidth/2,y=mainSize+clockHeight+serviceHeight/2,scale=size/math.max(frame:GetWidth(),frame:GetHeight(),1)}
+            for i,service in ipairs(serviceItems)do
+                if item==service then item.target.x=(headerWidth-#serviceItems*size)/2+(i-.5)*size end
+            end
             self:Place(item)
         elseif frame:IsShown() then active[#active+1]=item
         else item.target=nil;frame:SetParent(self.tray) end

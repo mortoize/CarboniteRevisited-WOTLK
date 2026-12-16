@@ -735,3 +735,7 @@
 !/Development/test_luajit_runtime.py
 !/Development/luajit_reference/
 !/Development/luajit_reference/Travel.lua
+
+!/Development/minimap_services_fixture.lua
+!/Development/test_minimap_services.py
+!/Development/test_gather_recovery.py

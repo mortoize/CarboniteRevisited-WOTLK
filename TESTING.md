@@ -54,3 +54,9 @@ Required compiler compatibility: the exact installer payload and inline XML scri
 Optional LuaJIT table preallocation for private Dijkstra workspace; unchanged graph, tie order, routes and Lua-table result API.
 
 `python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.
+
+## Native minimap services and gather recovery
+
+`python -B -m unittest discover -s Development -p test_minimap_services.py` exercises native Frame/child Button structure, the installed ElvUI Kill semantics, early/late hiding, difficulty events, tracking callbacks, collapse, combat, profile changes, late clock and reversible native geometry. Both real Lua5.1/LuaJIT backends run. `MCR_SERVICES_TEST_ARCHIVE` selects actual installer bytes.
+
+`python -B -m unittest discover -s Development -p test_gather_recovery.py` uses shipped data and native icon-layer storage to verify draw-error retries, in-place wipes, replacement, source readiness, filters, threshold changes, invalid maps and diagnostics. `MCR_RESOURCE_TEST_ARCHIVE` selects actual installer bytes. Host frame/clipping/calibration models do not certify live pixels, combat taint or FPS.

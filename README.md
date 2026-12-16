@@ -1,6 +1,6 @@
 <div align="center">
 
-Accepted Lua 5.1/LuaJIT optimization **0.4.10-RC2**. Normal operation accepted by the user; broader native/performance claims remain separate.
+Development candidate **0.4.11-RC1** restores native minimap services and gather-layer recovery on Lua 5.1/LuaJIT. Native user acceptance is pending; the download below remains the published 0.4.10-RC2 release.
 
 # Mortoize's Carbonite Revisited
 

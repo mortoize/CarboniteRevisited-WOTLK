@@ -6996,6 +6996,42 @@
       "koKR": "The Quest database did not load completely. Check the first Lua error.",
       "zhCN": "The Quest database did not load completely. Check the first Lua error.",
       "zhTW": "The Quest database did not load completely. Check the first Lua error."
+    },
+    "GATHER_DIAGNOSTIC_STATE": {
+      "enUS": "Gather state: ",
+      "huHU": "Gather állapot: ",
+      "deDE": "Gather state: ",
+      "frFR": "Gather state: ",
+      "esES": "Gather state: ",
+      "esMX": "Gather state: ",
+      "ruRU": "Gather state: ",
+      "koKR": "Gather state: ",
+      "zhCN": "Gather state: ",
+      "zhTW": "Gather state: "
+    },
+    "GATHER_DIAGNOSTIC_FILTERS": {
+      "enUS": "Gather filters: ",
+      "huHU": "Gather szűrők: ",
+      "deDE": "Gather filters: ",
+      "frFR": "Gather filters: ",
+      "esES": "Gather filters: ",
+      "esMX": "Gather filters: ",
+      "ruRU": "Gather filters: ",
+      "koKR": "Gather filters: ",
+      "zhCN": "Gather filters: ",
+      "zhTW": "Gather filters: "
+    },
+    "GATHER_DIAGNOSTIC_COUNTS": {
+      "enUS": "Gather counts: ",
+      "huHU": "Gather pontszámok: ",
+      "deDE": "Gather counts: ",
+      "frFR": "Gather counts: ",
+      "esES": "Gather counts: ",
+      "esMX": "Gather counts: ",
+      "ruRU": "Gather counts: ",
+      "koKR": "Gather counts: ",
+      "zhCN": "Gather counts: ",
+      "zhTW": "Gather counts: "
     }
   },
   "sourceIndex": {
@@ -7709,6 +7745,9 @@
     "DESIGN_92438C0DAF",
     "DESIGN_TOOLS_AND_SHORTCUTS",
     "DESIGN_DOCK_MODIFIERS",
-    "QUEST_DATABASE_LOAD_FAILED"
+    "QUEST_DATABASE_LOAD_FAILED",
+    "GATHER_DIAGNOSTIC_STATE",
+    "GATHER_DIAGNOSTIC_FILTERS",
+    "GATHER_DIAGNOSTIC_COUNTS"
   ]
 }

@@ -17,3 +17,5 @@ Back up SavedVariables with the client closed before an update. Primary stored v
 Downloads and issues: https://github.com/mortoize/CarboniteRevisited-WOTLK. If these addons help you, you can support their development on [Buy Me a Coffee](https://buymeacoffee.com/mortoize). Thank you! Donations are optional.
 
 Additional language setting: `MortoizeLocale_ElvUI_CarboniteRevisited`. It is stored by this addon alongside its original SavedVariables; the original data format and native client locale are retained.
+
+The difficulty indicator and tracking control stay in the header above addon launchers, including with a collapsed tray. The original tracking menu and native instance difficulty remain authoritative. `/mcr gather status` reports effective mode, filters, map, layer count and zoom threshold; `/mcr gather refresh` retries the layer without changing saved settings. Pins below the configured zoom threshold remain hidden.

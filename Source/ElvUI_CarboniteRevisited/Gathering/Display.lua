@@ -1,3 +1,4 @@
+local function __m(value)local L=_G['ElvUI_CarboniteRevisited_DocumentationLocale'];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
 local G=MCR.Gathering
@@ -224,18 +225,36 @@ function G:Render(guide)
     if not map or not MCR.ready then return end
     local mapId=map:GCMI()
     if not mapId or mapId<=0 or not Nx.Map.MWI[mapId] then
-        if guide.MCRGatherSignature then map:IIT("!MCRGather","WP","",12,12);guide.MCRGatherSignature=nil end
+        if guide.MCRGatherSignature or map.Dat and map.Dat['!MCRGather'] then map:IIT("!MCRGather","WP","",12,12) end
+        guide.MCRGatherSignature,guide.MCRGatherLayer=nil,nil
+        guide.MCRGatherNodes,guide.MCRGatherCatalog,guide.MCRGatherState=nil,nil,nil
+        guide.MCRGatherDiagnostics={status='invalid-map',map=mapId}
         return
     end
     local settings=MCR:GatherSettings();local state=self.state or self:State()
+    local nodes=MCR.GatherDatabase and MCR.GatherDatabase.nodes
+    if settings.builtin and not settings.observedOnly and type(nodes)~='table' or type(MCR.GatherCatalog)~='table' then
+        guide.MCRGatherSignature=nil
+        if map.Dat and map.Dat['!MCRGather']then map:IIT('!MCRGather','WP','',12,12)end
+        guide.MCRGatherDiagnostics={status='waiting',map=mapId}
+        return
+    end
+    nodes=nodes or empty
     local selectedKeys={}
     for key in pairs(guide.ShF or {}) do selectedKeys[#selectedKeys+1]=key end
     table.sort(selectedKeys)
     local flags={}
     for _,key in ipairs({"builtin","mode","observedOnly","skillFilter","showH","showM","showF","showG","showT","showS","showW","showD","allCreatures"}) do flags[#flags+1]=tostring(settings[key]) end
-    local signature=mapId..":"..(self.revision or 0)..":"..table.concat(selectedKeys,",")..":"..table.concat(flags,",")
-    if guide.MCRGatherSignature==signature then return end
-    guide.MCRGatherSignature=signature
+    local signature=mapId..":"..(self.revision or 0)..":"..table.concat(selectedKeys,",")..":"..table.concat(flags,",")..":"..tostring(map.GOp.MapIconGatherAtScale)
+    local layer=map.Dat and map.Dat['!MCRGather']
+    if guide.MCRGatherSignature==signature and guide.MCRGatherLayer==layer
+        and guide.MCRGatherCount==(layer and layer.Num)
+        and guide.MCRGatherNodes==nodes and guide.MCRGatherCatalog==MCR.GatherCatalog
+        and guide.MCRGatherState==state then return end
+    -- Publish only a completed build. A native error leaves the next call retryable.
+    guide.MCRGatherSignature=nil
+    local diagnostics={status='building',map=mapId,considered=0,emitted=0,category=0,skill=0,invalid=0,duplicate=0,builtin=0}
+    guide.MCRGatherDiagnostics=diagnostics
     map:IIT("!MCRGather","WP","",12,12)
     map.MCRGatherAreas={}
     map:SITC("!MCRGather",true)
@@ -247,17 +266,18 @@ function G:Render(guide)
     end
     local emitted={}
     local function draw(kind,id,x,y,label,alpha,entry,detailOnly,area)
+        diagnostics.considered=diagnostics.considered+1
         entry=entry or (MCR.GatherCatalog[kind] and MCR.GatherCatalog[kind][id])
         if not entry then entry=self:FarmMapEntry(kind,id) end
-        if not entry or not self:Valid(mapId,x,y) then return end
+        if not entry or not self:Valid(mapId,x,y) then diagnostics.invalid=diagnostics.invalid+1;return end
         local nativeSelected=entry.legacy and selected[kind] and selected[kind][entry.legacy]
-        if not self:Enabled(kind,settings) and not nativeSelected then return end
+        if not self:Enabled(kind,settings) and not nativeSelected then diagnostics.category=diagnostics.category+1;return end
         if settings.skillFilter and (entry.skill>0 or skillSpells[kind]) then
             if not self.skills then self:ReadSkills() end
-            if (self.skills[kind] or 0)<math.max(1,entry.skill) then return end
+            if (self.skills[kind] or 0)<math.max(1,entry.skill) then diagnostics.skill=diagnostics.skill+1;return end
         end
         local key=kind..":"..id..":"..Nx:CMXY(x,y)
-        if emitted[key] then return end
+        if emitted[key] then diagnostics.duplicate=diagnostics.duplicate+1;return end
         emitted[key]=true
         local nativeKind=kind=="H" and "NXHerb" or kind=="M" and "NXMine"
         if nativeSelected and nativeKind then
@@ -268,6 +288,7 @@ function G:Render(guide)
         local wx,wy=map:GWP(mapId,x,y)
         local icon=map:AIP("!MCRGather",wx,wy,nil,entry.texture)
         if not icon then return end
+        diagnostics.emitted=diagnostics.emitted+1
         icon.MCRDetailOnly=detailOnly
         icon.MCRFarmRegion=area
         if icon.tex then icon.tex:SetVertexColor(1,1,1,alpha) end
@@ -295,15 +316,38 @@ function G:Render(guide)
                 for coord in pairs(points) do local x,y=self:DecodeGatherMate(coord);if x then draw(kind,id,x,y,"Saved location - possible spawn",.65) end end
             end
         end
-        for kind,maps in pairs(MCR.GatherDatabase.nodes) do
+        for kind,maps in pairs(nodes) do
             for id,points in pairs(maps[mapId] or {}) do
-                for _,packed in ipairs(points) do local x,y=self:DecodeBuiltIn(packed);if x then draw(kind,id,x,y,"Built-in location - possible spawn",.5) end end
+                for _,packed in ipairs(points) do diagnostics.builtin=diagnostics.builtin+1;local x,y=self:DecodeBuiltIn(packed);if x then draw(kind,id,x,y,"Built-in location - possible spawn",.5) end end
             end
         end
         self:DrawFarmMap(mapId,settings,draw,function(region,tip)
             map.MCRGatherAreas[#map.MCRGatherAreas+1]={region=region,tip=tip,map=mapId}
         end)
     end
+    diagnostics.status='ready'
+    guide.MCRGatherLayer=map.Dat and map.Dat['!MCRGather']
+    guide.MCRGatherCount=guide.MCRGatherLayer and guide.MCRGatherLayer.Num
+    guide.MCRGatherNodes,guide.MCRGatherCatalog,guide.MCRGatherState=nodes,MCR.GatherCatalog,state
+    guide.MCRGatherSignature=signature
+end
+
+--- Explicit operator diagnostics; no source mutation or forced filter/zoom changes.
+function G:PrintStatus()
+    local map=Nx.Map:GeM(1)
+    local guide=map and map.Gui
+    local d=guide and guide.MCRGatherDiagnostics or {}
+    local settings=MCR:GatherSettings()
+    local layer=map and map.Dat and map.Dat['!MCRGather']
+    MCR:Print(__m('Gather state: ')..tostring(d.status or 'not-built')..'; map='..tostring(map and map:GCMI())
+        ..'; nodes='..tostring(layer and layer.Num or 0)..'; zoom='..tostring(map and map.ScD)
+        ..'; threshold='..tostring(map and map.GOp and map.GOp.MapIconGatherAtScale))
+    MCR:Print(__m('Gather filters: ')..tostring(settings.mode)..'; builtin='..tostring(settings.builtin)
+        ..'; observedOnly='..tostring(settings.observedOnly)..'; skillFilter='..tostring(settings.skillFilter)
+        ..'; H='..tostring(settings.showH)..'; M='..tostring(settings.showM))
+    MCR:Print(__m('Gather counts: ')..'builtin='..(d.builtin or 0)..'; considered='..(d.considered or 0)
+        ..'; emitted='..(d.emitted or 0)..'; category='..(d.category or 0)..'; skill='..(d.skill or 0)
+        ..'; invalid='..(d.invalid or 0)..'; duplicate='..(d.duplicate or 0))
 end
 
 --- Rebuilds visible resource layers after a change, never on every render frame.

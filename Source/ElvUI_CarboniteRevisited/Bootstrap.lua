@@ -4,7 +4,7 @@ local addonName, private = ...
 MortoizeCarboniteRevisited = private
 private.name = addonName
 private.title = "|cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r"
-private.version = "0.4.10-RC2"
+private.version = "0.4.11-RC1"
 private.databaseVersion = "Questie-335 9.9.4-335"
 private.E = ElvUI and ElvUI[1]
 private.blocked = IsAddOnLoaded("Carbonite") or not private.E
@@ -120,7 +120,12 @@ SlashCmdList.MCR = function(message)
     elseif (command=='favorites' or command=='favourites' or command=='fav') and private.FavoritesWindow then private.FavoritesWindow:Open()
     elseif command == "quests" and Nx and Nx.Que and Nx.Que.Lis then ShowUIPanel(QuestLogFrame)
     elseif command == "original" then private:OpenOptions()
-    elseif command == "gather" then private:OpenOptions("Gathering")
+    elseif command == "gather" then
+        local sub=(message or ''):match('^%s*%S+%s+(%S+)')
+        if private.ready and private.Gathering and (sub=='status' or sub=='refresh') then
+            if sub=='refresh' then private.Gathering:Refresh() end
+            private.Gathering:PrintStatus()
+        else private:OpenOptions("Gathering") end
     elseif command == "buttons" then private:OpenOptions("Buttons")
     elseif command == "quest" and private.ready then
         local id=tonumber((message or ""):match("^%s*%S+%s+(%d+)"))

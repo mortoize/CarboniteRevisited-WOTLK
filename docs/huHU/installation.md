@@ -17,3 +17,5 @@ Frissítés előtt bezárt kliens mellett mentsd a SavedVariables-fájlokat. A f
 Letöltés és hibajelentés: https://github.com/mortoize/CarboniteRevisited-WOTLK. Ha hasznosak az addonok, a fejlesztést a [Buy Me a Coffee](https://buymeacoffee.com/mortoize) oldalon támogathatod. Köszönöm! A támogatás önkéntes.
 
 További nyelvi beállítás: `MortoizeLocale_ElvUI_CarboniteRevisited`. Az addon az eredeti SavedVariables mellett tárolja; az eredeti adatformátum és a kliens natív nyelve megmarad.
+
+A difficulty jelzés és a tracking vezérlő az addongombok feletti fejlécben marad, összecsukott tálcánál is. A tracking eredeti menüje és a natív instance-állapot változatlan. A `/mcr gather status` kiírja az aktív módot, szűrőket, térképet, pontszámot és zoomküszöböt; a `/mcr gather refresh` a mentett beállítások módosítása nélkül újraépíti a réteget. A beállított zoomküszöb alatti pontok továbbra is rejtve maradnak.

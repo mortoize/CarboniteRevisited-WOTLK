@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.10-RC2",
-  "previous_version": "0.4.9-RC1",
+  "version": "0.4.11-RC1",
+  "previous_version": "0.4.10-RC2",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
@@ -743,11 +743,29 @@
     ],
     [
       "Development/test_luajit_runtime.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_minimap_services.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_gather_recovery.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Optional LuaJIT table preallocation for private Dijkstra workspace; unchanged graph, tie order, routes and Lua-table result API. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
+  "release_notes": "Restore native difficulty and tracking controls in a separate minimap header, including ElvUI hide recovery and reversible native ownership. Retry failed/reset gather layers; add /mcr gather status and refresh without changing saved filters or data. Lua5.1/LuaJIT offline validation; native user acceptance pending.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,

@@ -1,3 +1,7 @@
+## 0.4.11-RC1
+
+Native difficulty and tracking controls now occupy a service header above the launcher tray; collapse does not hide them. Recover tracking/clock visibility after ElvUI hides them, preserve child events and native callbacks, defer combat geometry and restore native owner requests on release. Gather cache commits only after a successful build and detects reset/replaced layers, data owners and zoom-threshold changes. `/mcr gather status` reports layer/filter/zoom counts; `/mcr gather refresh` rebuilds without changing settings. Both client engines are supported; native user acceptance is pending. No legacy Engine/database/SavedVariables/schema/wire changes.
+
 ## 0.4.9-RC1 - 2026-12-14
 
 Loads the unchanged Quest database through compiler-bounded functions on Lua 5.1 and LuaJIT 2.1, publishes it only when complete, blocks native startup on missing data, and preserves legacy string values with portable escapes. The user tested and accepted the compatibility fix on both WowClient64 and the original WoW 3.3.5a client on 2026-12-14. This is a compatibility smoke test; no new quantitative performance or full raid/combat acceptance is claimed.

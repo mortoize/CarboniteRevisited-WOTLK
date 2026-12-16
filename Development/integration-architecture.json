@@ -59,7 +59,16 @@
       "responsibility": "Térkép/Quest/gathering/navigáció és saját karakterablakok gazdája.",
       "module_responsibilities": "Legacy/Engine és map/guide: natív működés; Database/Quest-adatok: kész generációk; CharacterBridge: readonly karakter/Quest API; MCR_Items/Nodes/IndoorData: saját adatmodulok; Social/Spellbook és launcherdock: felület.",
       "storage_semantics": "MCRMapOpts/MCRCombatOpts/MCRGatherDB/MCRLegacyData account; MCRCharacterData és MCRPunkAttackers karakterhelyi. Statikus adatmodulnak nincs önálló személyes DB-je.",
-      "absence_and_takeover": "Hiányában a GRM nem navigál és nem gyárt Quest-célokat; a többi nézete működhet. InspectData nélküli tooltip nem indít másik inspectet. Idegen karakterre nem alkalmazható a player Quest-állapota."
+      "absence_and_takeover": "Hiányában a GRM nem navigál és nem gyárt Quest-célokat; a többi nézete működhet. InspectData nélküli tooltip nem indít másik inspectet. Idegen karakterre nem alkalmazható a player Quest-állapota.",
+      "native_minimap_adapter": {
+        "producer": "Native FrameXML instance/tracking/TimeManager state; ElvUI native hide/geometry requests",
+        "consumer": "Carbonite minimap header while MapMMButOwn=true",
+        "storage": "Existing ElvUI profile dock settings; no new SavedVariables or schema",
+        "capabilities": "Native Frame and child Button methods/events; native dropdown and difficulty state; no LuaJIT requirement",
+        "freshness": "Current native visibility events and profile; combat geometry deferred",
+        "absence": "Missing native control omitted and rediscovered by normal scan/events",
+        "return_of_owner": "Release restores native/ElvUI requested parent/anchors/scale/visibility; child callbacks/events untouched"
+      }
     },
     "ElvUI_GearLens": {
       "repository": "mortoize/GearLens-WOTLK",

@@ -1,6 +1,6 @@
 # ElvUI_CarboniteRevisited
 
-> Documentation for version `0.4.9-RC1` (RC prerelease).
+> Documentation for version `0.4.11-RC1` (RC prerelease).
 
 ## Support development
 
