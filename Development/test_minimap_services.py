@@ -12,6 +12,20 @@ def game(engine):
  for name in ['design_popup_fixture.lua','minimap_services_fixture.lua']:v.execute((ROOT/'Development'/name).read_bytes())
  v.execute(data('MinimapDock.lua'));return v
 class NativeServiceTests(unittest.TestCase):
+ def test_gather_commands_preserve_options_and_loading_guard(self):
+  for engine in ('lua51','luajit21'):
+   v=importlib.import_module('lupa.'+engine).LuaRuntime(encoding=None,unpack_returned_tuples=True)
+   v.execute(b'''ElvUI={{}};SlashCmdList={};function IsAddOnLoaded()return false end
+    function CreateFrame()return{RegisterEvent=function()end,SetScript=function()end}end''')
+   private=v.table();v.execute(data('Bootstrap.lua'),b'ElvUI_CarboniteRevisited',private)
+   v.execute(b'''local M=MortoizeCarboniteRevisited
+    M.OpenOptions=function(_,page)OptionsPage=page end
+    M.Gathering={PrintStatus=function()StatusCalls=(StatusCalls or 0)+1 end,Refresh=function()RefreshCalls=(RefreshCalls or 0)+1 end}
+    SlashCmdList.MCR('gather status');assert(OptionsPage=='Gathering'and not StatusCalls)
+    M.ready=true;SlashCmdList.MCR('gather status');assert(StatusCalls==1 and not RefreshCalls)
+    SlashCmdList.MCR('gather refresh');assert(StatusCalls==2 and RefreshCalls==1)
+    OptionsPage=nil;SlashCmdList.MCR('gather');assert(OptionsPage=='Gathering')
+    M.blocked=true;SlashCmdList.MCR('gather refresh');assert(RefreshCalls==1)''')
  def test_header_tracking_dropdown_difficulty_events_and_collapsed_tray(self):
   for engine in ('lua51','luajit21'):
    v=game(engine);v.execute(b'''ElvUIKill(MiniMapTracking);Nx.Map.Doc:MOI();Tick()
