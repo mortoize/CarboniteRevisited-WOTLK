@@ -1,10 +1,19 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 -- Mortoize's Carbonite Revisited. Original Carbonite notices remain in Legacy/.
 local addonName, private = ...
 MortoizeCarboniteRevisited = private
 private.name = addonName
 private.title = "|cff76b8e7Mortoize's|r |cffd7b56dCarbonite Revisited|r"
-private.version = "0.4.12-RC1"
+private.version = "0.4.13-RC1"
 private.databaseVersion = "Questie-335 9.9.4-335"
 private.E = ElvUI and ElvUI[1]
 private.blocked = IsAddOnLoaded("Carbonite") or not private.E
@@ -57,9 +66,9 @@ function private:OpenOptions(page)
         or not registry or not registry:GetOptionsTable("ElvUI") then return end
     if not self.E.Options.args.carboniteRevisited then self:BuildOptions() end
     local key=page and self.optionPages and self.optionPages[page]
-    if type(key)=="table" then dialog:SelectGroup("ElvUI", "carboniteRevisited",unpack(key))
-    elseif key then dialog:SelectGroup("ElvUI", "carboniteRevisited",key)
-    else dialog:SelectGroup("ElvUI", "carboniteRevisited") end
+    if type(key)=="table" then MortoizeSelectGroup(dialog, "ElvUI", "carboniteRevisited",unpack(key))
+    elseif key then MortoizeSelectGroup(dialog, "ElvUI", "carboniteRevisited",key)
+    else MortoizeSelectGroup(dialog, "ElvUI", "carboniteRevisited") end
 end
 
 --- Reports the actual embedded database and runtime state.

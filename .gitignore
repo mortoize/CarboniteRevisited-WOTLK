@@ -739,3 +739,5 @@
 !/Development/minimap_services_fixture.lua
 !/Development/test_minimap_services.py
 !/Development/test_gather_recovery.py
+
+!/Development/test_ec_navigation.py

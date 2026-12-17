@@ -1,7 +1,7 @@
 ## X-Mortoize-Cohort: 2026.12.16-Mortoize-ElvUI7-RC1
 ## Interface: 30300
 ## Title: |cffd7b56dMCR_Items|r
-## Version: 0.4.12-RC1
+## Version: 0.4.13-RC1
 ## Author: Carbon Based Creations, LLC
 ## Notes: Copyright 2010 Carbon Based Creations, LLC.  Item data.
 ## DefaultState: Enabled

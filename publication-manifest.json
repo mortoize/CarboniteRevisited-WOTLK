@@ -19,6 +19,7 @@
     "Development/IntegrationPatches/CellPullInteger.json",
     "Development/database_fixture.py",
     "Development/design_popup_fixture.lua",
+    "Development/elvui7_gate.py",
     "Development/geometry_fixture.py",
     "Development/giver_fixture.py",
     "Development/indoor_index.py",
@@ -42,6 +43,7 @@
     "Development/test_database_budget.py",
     "Development/test_design_identity.py",
     "Development/test_display_labels.py",
+    "Development/test_ec_navigation.py",
     "Development/test_gather_recovery.py",
     "Development/test_giver_budget.py",
     "Development/test_giver_chain.py",
@@ -710,7 +712,6 @@
     "docs/zhTW/localization.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/elvui7_gate.py"
+    "requirements-ci.txt"
   ]
 }

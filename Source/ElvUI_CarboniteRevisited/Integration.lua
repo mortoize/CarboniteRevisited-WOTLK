@@ -235,11 +235,13 @@ function MCR:BuildOptions()
         intro = {type="description",order=1,fontSize="medium",name=self.title .. "\n"
             .. self.version .. " | " .. self.databaseVersion
             .. "\nMaps, quests, gathering and social tools."},
-        appearance = {type="group",name=function() return __m("ElvUI") end,order=2,inline=true,args={
+        appearance = {type="group",name=function() return __m("ElvUI") end,order=2,inline=false,args={
             theme={type='description',order=1,name=function() return __m('Uses the active ElvUI profile theme, fonts and controls.') end},
             status={type="execute",name=function() return __m("Print diagnostic status") end,order=4,func=function() self:PrintStatus() end},
         }},
     }
+    args.overview={type="group",name=self.title,order=0,args={intro=args.intro}}
+    args.intro=nil
     args.minimapButtons=self:MinimapButtonOptions()
     if self.LauncherToolsOptions then args.launcherTools=self:LauncherToolsOptions() end
     if self.ListOptions then args.lists=self:ListOptions() end

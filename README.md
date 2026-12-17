@@ -1,3 +1,5 @@
+> Current development candidate: `0.4.13-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+
 <div align="center">
 
 **0.4.12-RC1**: Native difficulty/tracking controls above the launcher tray and recoverable gather layers. Lua 5.1/LuaJIT compatibility is preserved.

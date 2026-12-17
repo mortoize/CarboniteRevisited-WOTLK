@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local function __m(value) local L=_G["ElvUI_CarboniteRevisited_DocumentationLocale"];return L and L:Source(value)or value end
 local MCR=MortoizeCarboniteRevisited
 if not MCR or MCR.blocked then return end
@@ -104,12 +113,12 @@ function MCR:OpenHelp(topic)
     if InCombatLockdown() then self.pendingHelp=true;self.pendingHelpTopic=topic;return end
     self:OpenOptions('Help')
     local dialog=self.E.Libs and self.E.Libs.AceConfigDialog
-    if dialog and dialog.SelectGroup then dialog:SelectGroup('ElvUI','carboniteRevisited','help',self:HelpTopic()) end
+    if dialog and dialog.SelectGroup then MortoizeSelectGroup(dialog, 'ElvUI','carboniteRevisited','help',self:HelpTopic()) end
 end
 function MCR:HelpOptions()
     local function select()
         local dialog=MCR.E.Libs and MCR.E.Libs.AceConfigDialog
-        if dialog and dialog.SelectGroup then dialog:SelectGroup('ElvUI','carboniteRevisited','help',MCR:HelpTopic()) end
+        if dialog and dialog.SelectGroup then MortoizeSelectGroup(dialog, 'ElvUI','carboniteRevisited','help',MCR:HelpTopic()) end
         MCR:RefreshConfig()
     end
     local function chapter(id,order,isParent)
