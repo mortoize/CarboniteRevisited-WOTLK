@@ -39,7 +39,7 @@
       "category": "meaning_or_operation"
     },
     "ENABLE_USE_ENHANCED_SOCIAL_WINDOW_UNDER_SOCIAL_AND_S_E52393F5": {
-      "enUS": "Enable \"Use enhanced social window\" under Social and sharing, then reload. / Kapcsold be az enhanced social ablakot a Social and sharing oldalon, majd reload.",
+      "enUS": "Enable \"Use enhanced social window\" under Social and sharing, then reload.",
       "huHU": "A Közösség és megosztás oldalon kapcsold be a Jobb közösségi ablak használata beállítást, majd töltsd újra a UI-t.",
       "audit_id": "HU-029",
       "category": "meaning_or_operation"
@@ -694,6 +694,12 @@
       "huHU": "Tároló Item-feliratának betűtípusa",
       "audit_id": "HU-297",
       "category": "protected_name_or_term"
+    },
+    "USE_ENHANCED_SOCIAL_WINDOW_80FD629C": {
+      "enUS": "Use enhanced social window",
+      "huHU": "Jobb közösségi ablak használata",
+      "audit_id": "HU-029_caption_context",
+      "category": "instruction_target_caption"
     }
   },
   "excluded_source_literals": {

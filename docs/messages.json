@@ -1010,7 +1010,7 @@
       "zhTW": "ElvUI 移動器"
     },
     "ENABLE_USE_ENHANCED_SOCIAL_WINDOW_UNDER_SOCIAL_AND_S_E52393F5": {
-      "enUS": "Enable \"Use enhanced social window\" under Social and sharing, then reload. / Kapcsold be az enhanced social ablakot a Social and sharing oldalon, majd reload.",
+      "enUS": "Enable \"Use enhanced social window\" under Social and sharing, then reload.",
       "huHU": "A Közösség és megosztás oldalon kapcsold be a Jobb közösségi ablak használata beállítást, majd töltsd újra a UI-t.",
       "deDE": "Aktivieren Sie \"Verwenden Sie erweiterte soziale Fenster\" unter Social und Teilen, dann neu laden. / Kapcsold az enhanced social ablakot a Social und teilen Oldalon, majd reload.",
       "frFR": "Activer \"Utiliser la fenêtre sociale améliorée\" sous Social et partage, puis recharger. / Kapcsold être az amélioré social ablakot un Social et partage oldalon, majd recharge.",
@@ -5343,7 +5343,7 @@
     },
     "USE_ENHANCED_SOCIAL_WINDOW_80FD629C": {
       "enUS": "Use enhanced social window",
-      "huHU": "Jobb szociális ablak használata",
+      "huHU": "Jobb közösségi ablak használata",
       "deDE": "Verbessertes soziales Fenster nutzen",
       "frFR": "Utiliser une fenêtre sociale améliorée",
       "esES": "Utilizar una ventana social mejorada",
@@ -7805,7 +7805,8 @@
     "TomTom emulálása": "EMULATE_TOMTOM_320B3B91",
     "Hang lejátszása a Quest teljesítésekor": "PLAY_SOUND_WHEN_QUEST_IS_COMPLETED_3B0CDCC9",
     "Itemgomb átlátszósága": "ITEM_BUTTON_TRANSPARENCY_5B0CA422",
-    "Tároló Item-feliratának betűtípusa": "WAREHOUSE_ITEM_FONT_046B31A2"
+    "Tároló Item-feliratának betűtípusa": "WAREHOUSE_ITEM_FONT_046B31A2",
+    "Enable \"Use enhanced social window\" under Social and sharing, then reload.": "ENABLE_USE_ENHANCED_SOCIAL_WINDOW_UNDER_SOCIAL_AND_S_E52393F5"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
   "reviewed_hungarian": [
@@ -7973,6 +7974,7 @@
     "UPDATE_COMPLETED_QUEST_HISTORY_ON_LOGIN_GETS_FROM_SE_04AE31DD",
     "USAGE_MCR_FARM_ITEMID_NEAREST_SCHOOLS_C0E1885F",
     "USAGE_MCR_QUEST_QUEST_ID_EA406715",
+    "USE_ENHANCED_SOCIAL_WINDOW_80FD629C",
     "USE_ONE_COLOR_PER_QUEST_A9B49973",
     "WAREHOUSE_ITEM_FONT_046B31A2",
     "WATCH_WINDOW_OPTIONS_7664C6EF"
