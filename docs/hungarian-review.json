@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "SHOWN_137C0B87": {
+      "enUS": " shown / ",
+      "huHU": " megjelenítve / ",
+      "audit_id": "HU-023",
+      "category": "meaning_or_operation"
+    },
+    "BUILDS_FED4BFA7": {
+      "enUS": "; builds=",
+      "huHU": "; builds=",
+      "audit_id": "HU-024",
+      "category": "meaning_or_operation"
+    },
+    "NATIVE_VISIBLE_179C3A5A": {
+      "enUS": "; native visible=",
+      "huHU": "; natív látható=",
+      "audit_id": "HU-025",
+      "category": "meaning_or_operation"
+    },
+    "CHOOSE_CATEGORIES_TO_EDIT_THESE_SWITCHES_FISHING_WAT_6C898B34": {
+      "enUS": "Choose categories to edit these switches. Fishing waters include mapped shorelines. Material drops mark creatures that drop crafting supplies. Herbs and ore selected individually in the Carbonite Guide can also appear.",
+      "huHU": "A kategóriák kiválasztása után állíthatók a kapcsolók. A Fishing vizek feltérképezett partszakaszokat is tartalmaznak. Az alapanyagdropok az alapanyagot adó lényeket jelölik. A Carbonite Guide-ban külön kiválasztott növények és ércek is megjelenhetnek.",
+      "audit_id": "HU-026",
+      "category": "meaning_or_operation"
+    },
+    "CLICK_TO_EXPAND_OR_COLLAPSE_THE_LAUNCHER_TRAY_C5E66FB8": {
+      "enUS": "Click to expand or collapse the launcher tray.",
+      "huHU": "Kattints az addongombok tálcájának kinyitásához vagy összecsukásához.",
+      "audit_id": "HU-027",
+      "category": "meaning_or_operation"
+    },
+    "DETECT_IN_SANCTUARY_AREAS_TOO_SANCTUARY_TESZT_74502125": {
+      "enUS": "Detect in sanctuary areas too / Sanctuary teszt",
+      "huHU": "Észlelés sanctuary területeken is / Sanctuary-teszt",
+      "audit_id": "HU-028",
+      "category": "meaning_or_operation"
+    },
+    "ENABLE_USE_ENHANCED_SOCIAL_WINDOW_UNDER_SOCIAL_AND_S_E52393F5": {
+      "enUS": "Enable \"Use enhanced social window\" under Social and sharing, then reload. / Kapcsold be az enhanced social ablakot a Social and sharing oldalon, majd reload.",
+      "huHU": "A Közösség és megosztás oldalon kapcsold be a Jobb közösségi ablak használata beállítást, majd töltsd újra a UI-t.",
+      "audit_id": "HU-029",
+      "category": "meaning_or_operation"
+    },
+    "EXPIRE_AFTER_INACTIVITY_SECONDS_CFB734E8": {
+      "enUS": "Expire after inactivity (seconds)",
+      "huHU": "Törlés ennyi inaktivitás után (másodperc)",
+      "audit_id": "HU-030",
+      "category": "meaning_or_operation"
+    },
+    "FONT_FACE_AND_SIZE_FOLLOW_THE_ELVUI_PROFILE_THE_OLD_BD13A60A": {
+      "enUS": "Font face and size follow the ElvUI profile. The old face/size values below are read-only; line spacing remains available for legacy lists.",
+      "huHU": "A betűtípus és méret az ElvUI profilját követi. Az alábbi régi értékek csak olvashatók; a régi listák sorköze továbbra is állítható.",
+      "audit_id": "HU-031",
+      "category": "meaning_or_operation"
+    },
+    "INSTANCE_NATIVE_24BE1843": {
+      "enUS": "Instance: native=",
+      "huHU": "Instance: natív=",
+      "audit_id": "HU-032",
+      "category": "meaning_or_operation"
+    },
+    "KERES_MEGJEGYZ_SE_KARAKTERENK_NT_REMEMBER_SEARCH_PER_5A58D46F": {
+      "enUS": "Remember search per character",
+      "huHU": "Keresés megjegyzése karakterenként",
+      "audit_id": "HU-033",
+      "category": "meaning_or_operation"
+    },
+    "KOMPAKT_EGYOSZLOPOS_LISTA_COMPACT_SINGLE_COLUMN_AD986095": {
+      "enUS": "Kompakt, egyoszlopos lista / Compact single column",
+      "huHU": "Kompakt, egyoszlopos lista",
+      "audit_id": "HU-034",
+      "category": "meaning_or_operation"
+    },
+    "LAUNCHER_GRID_COLUMNS_5CEAF078": {
+      "enUS": "Launcher grid columns",
+      "huHU": "Addongombrács oszlopai",
+      "audit_id": "HU-035",
+      "category": "meaning_or_operation"
+    },
+    "LAUNCHER_LAYOUT_94B9C052": {
+      "enUS": "Launcher layout",
+      "huHU": "Addongombok elrendezése",
+      "audit_id": "HU-036",
+      "category": "meaning_or_operation"
+    },
+    "LISTS_AND_PAGING_A6099F96": {
+      "enUS": "Lists and paging",
+      "huHU": "Listák és lapozás",
+      "audit_id": "HU-037",
+      "category": "meaning_or_operation"
+    },
+    "LOCK_WINDOW_712698D4": {
+      "enUS": "Lock window",
+      "huHU": "Ablak rögzítése",
+      "audit_id": "HU-038",
+      "category": "meaning_or_operation"
+    },
+    "MOVE_6ECC3DF6": {
+      "enUS": "Move",
+      "huHU": "Mozgatás",
+      "audit_id": "HU-039",
+      "category": "meaning_or_operation"
+    },
+    "MOVE_BUTTONS_OPENS_THE_ELVUI_ANCHOR_DRAG_CARBONITE_B_7DC43938": {
+      "enUS": "Move buttons opens the ElvUI anchor. Drag Carbonite buttons, then use the ElvUI lock button. Position, sizes and spacing are saved in the ElvUI profile. Clock stays below Carbonite; tray order: Calendar, Map, Mail, Dungeon Finder, Mortoize addons, other launchers. Hidden indicators leave no gaps; existing order is kept within each group.",
+      "huHU": "A Gombok mozgatása megnyitja az ElvUI mozgatóját. Húzd a Carbonite gombjait a kívánt helyre, majd használd az ElvUI rögzítőgombját. A pozíció, méret és térköz az ElvUI profiljába mentődik. Az óra a Carbonite alatt marad. A tálca sorrendje: Calendar, Map, Mail, Dungeon Finder, Mortoize addonok, egyéb gyorsgombok. A rejtett jelzők nem hagynak rést; a csoportokon belüli sorrend megmarad.",
+      "audit_id": "HU-040",
+      "category": "meaning_or_operation"
+    },
+    "NO_DAMAGE_RECORDED_DEAL_DAMAGE_TO_START_THE_GRAPH_4958D88E": {
+      "enUS": "No damage recorded\nDeal damage to start the graph.",
+      "huHU": "Nincs rögzített sebzés.\nA grafikon elindításához sebezz.",
+      "audit_id": "HU-041",
+      "category": "meaning_or_operation"
+    },
+    "NO_KNOWN_ROUTE_TO_184CF9E3": {
+      "enUS": "No known route to ",
+      "huHU": "Nincs ismert útvonal ide: ",
+      "audit_id": "HU-042",
+      "category": "meaning_or_operation"
+    },
+    "NUMBERS_MINIMUM_MAXIMUM_DATES_YYYY_MM_DD_HH_MM_935FD048": {
+      "enUS": "Numbers: minimum / maximum. Dates: YYYY-MM-DD HH:MM.",
+      "huHU": "Számok: minimum / maximum. Dátumok: YYYY-MM-DD HH:MM.",
+      "audit_id": "HU-043",
+      "category": "meaning_or_operation",
+      "verbatim_tokens": [
+        "YYYY-MM-DD HH:MM"
+      ]
+    },
+    "ORIGINAL_CARBONITE_IS_ACTIVE_OR_ELVUI_IS_MISSING_REV_95736C86": {
+      "enUS": "Original Carbonite is active or ElvUI is missing. Revisited has not started.",
+      "huHU": "Az eredeti Carbonite aktív, vagy hiányzik az ElvUI. A Revisited nem indult el.",
+      "audit_id": "HU-044",
+      "category": "meaning_or_operation"
+    },
+    "PREV_NEXT_PAGES_APPLY_TO_BROWSING_LISTS_THE_NUMBER_B_E3EFF5D1": {
+      "enUS": "Prev / Next pages apply to browsing lists. The number button cycles page size. Filter opens context-specific column controls. Headings cycle ascending / descending / source order; right-click opens filters, Shift-drag resizes columns. Queries cover every page; Navigate nearest searches all filtered results. Quest watch and Info HUD stay compact.",
+      "huHU": "Az Előző / Következő a böngészési listák lapjai között vált. A számgomb az oldalméretet váltja, a Szűrő az adott nézet oszlopszűrőit nyitja. A fejlécre kattintás növekvő, csökkenő, majd eredeti sorrendre vált; a jobb kattintás szűrőt nyit, a Shift + húzás átméretezi az oszlopot. A lekérdezés minden oldalra kiterjed; a Legközelebbi cél az összes szűrt találatban keres. A Questkövető és az Info HUD kompakt marad.",
+      "audit_id": "HU-045",
+      "category": "meaning_or_operation"
+    },
+    "QUESTIE_IS_ALSO_ENABLED_DISABLE_IT_FOR_TESTING_REVIS_387E4A90": {
+      "enUS": "Questie is also enabled. Disable it for testing; Revisited already embeds its database.",
+      "huHU": "A Questie is be van kapcsolva. A teszt idejére kapcsold ki; a Revisited már tartalmazza az adatbázisát.",
+      "audit_id": "HU-046",
+      "category": "meaning_or_operation"
+    },
+    "RAID_WARNING_FOR_SAVED_ATTACKERS_90664FAE": {
+      "enUS": "Raid Warning for saved attackers",
+      "huHU": "Raid Warning a mentett támadókról",
+      "audit_id": "HU-047",
+      "category": "meaning_or_operation"
+    },
+    "RESET_BUTTON_LAYOUT_D1F42835": {
+      "enUS": "Reset button layout",
+      "huHU": "Gombelrendezés visszaállítása",
+      "audit_id": "HU-048",
+      "category": "meaning_or_operation"
+    },
+    "RESET_BUTTON_POSITION_75DB7330": {
+      "enUS": "Reset button position",
+      "huHU": "Gombpozíció visszaállítása",
+      "audit_id": "HU-049",
+      "category": "meaning_or_operation"
+    },
+    "ROWS_PER_PAGE_141B69F9": {
+      "enUS": "Rows per page",
+      "huHU": "Sorok oldalanként",
+      "audit_id": "HU-050",
+      "category": "meaning_or_operation"
+    },
+    "USAGE_MCR_QUEST_QUEST_ID_EA406715": {
+      "enUS": "Usage: /mcr quest <quest ID>",
+      "huHU": "Használat: /mcr quest <quest ID>",
+      "audit_id": "HU-051",
+      "category": "meaning_or_operation"
+    },
+    "NORESULTS_86AC49AA": {
+      "enUS": "No results",
+      "huHU": "Nincs találat",
+      "audit_id": "HU-052",
+      "category": "meaning_or_operation"
+    },
+    "EVERY_CREATURE_SPAWN_29413738": {
+      "enUS": "Every creature spawn",
+      "huHU": "Minden lény megjelenési pontja",
+      "audit_id": "HU-053",
+      "category": "meaning_or_operation"
+    },
+    "MY_OBSERVATIONS_ONLY_C2F3DF66": {
+      "enUS": "My observations only",
+      "huHU": "Csak saját megfigyelések",
+      "audit_id": "HU-054",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_GATHERING_LOCATIONS_YOU_HAVE_PERSONALLY_CONFIRM_858C8E1D": {
+      "enUS": "Show gathering locations you have personally confirmed on this realm.",
+      "huHU": "Az ezen a realmen személyesen igazolt gyűjtőhelyek megjelenítése.",
+      "audit_id": "HU-055",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_INDIVIDUAL_SKINNING_AND_MATERIAL_DROP_SPAWNS_IN_DC3E8345": {
+      "enUS": "Show individual Skinning and material-drop spawns in addition to possible spawn areas. Separate camps remain separate; areas do not guarantee a live spawn.",
+      "huHU": "A Skinning és alapanyagdrop egyedi megjelenési pontjainak megjelenítése a lehetséges területek mellett. A külön táborok külön maradnak; a terület nem garantál jelen lévő lényt.",
+      "audit_id": "HU-056",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_LOCATIONS_WITHIN_YOUR_CURRENT_GATHERING_SKILL_F_11EDD2FE": {
+      "enUS": "Show locations within your current gathering skill. For Skinning, use the highest creature level at that spawn.",
+      "huHU": "A gyűjtési Skill szintjén elérhető helyek. Skinning esetén az adott megjelenési pont legmagasabb lényszintje számít.",
+      "audit_id": "HU-057",
+      "category": "meaning_or_operation"
+    },
+    "LEFT_CLICK_TOGGLE_MAP_44DE831F": {
+      "enUS": "Left click toggle Map",
+      "huHU": "Bal kattintás: térkép ki/be",
+      "audit_id": "HU-058",
+      "category": "meaning_or_operation"
+    },
+    "SHIFT_LEFT_CLICK_TOGGLE_MINIMIZE_26D10CA2": {
+      "enUS": "Shift left click toggle minimize",
+      "huHU": "Shift + bal kattintás: minimalizálás ki/be",
+      "audit_id": "HU-059",
+      "category": "meaning_or_operation"
+    },
+    "MIDDLE_CLICK_TOGGLE_GUIDE_C2D58B07": {
+      "enUS": "Middle click toggle Guide",
+      "huHU": "Középső kattintás: Guide ki/be",
+      "audit_id": "HU-060",
+      "category": "meaning_or_operation"
+    },
+    "RIGHT_CLICK_FOR_MENU_176DF5FD": {
+      "enUS": "Right click for Menu",
+      "huHU": "Jobb kattintás: menü",
+      "audit_id": "HU-061",
+      "category": "meaning_or_operation"
+    },
+    "SHIFT_DRAG_TO_MOVE_F8715360": {
+      "enUS": "Shift drag to move",
+      "huHU": "Shift + húzás: mozgatás",
+      "audit_id": "HU-062",
+      "category": "meaning_or_operation"
+    },
+    "ME_D30AF076": {
+      "enUS": "Me",
+      "huHU": "Én",
+      "audit_id": "HU-063",
+      "category": "meaning_or_operation"
+    },
+    "CARBONITE_DEMO_PRESS_ESCAPE_KEY_TO_CANCEL_7D7299E2": {
+      "enUS": "CARBONITE demo. Press escape key to cancel",
+      "huHU": "CARBONITE-bemutató. Megszakítás: Escape.",
+      "audit_id": "HU-064",
+      "category": "meaning_or_operation"
+    },
+    "SPACING_62A822A5": {
+      "enUS": "Spacing",
+      "huHU": "Térköz",
+      "audit_id": "HU-065",
+      "category": "meaning_or_operation"
+    },
+    "FORCE_MAX_CAMERA_DISTANCE_SETTING_HIGHER_THAN_SLIDER_C98789A3": {
+      "enUS": "Force 'Max Camera Distance' setting higher than slider allows",
+      "huHU": "A Max Camera Distance értékének növelése a csúszka határa fölé",
+      "audit_id": "HU-066",
+      "category": "meaning_or_operation"
+    },
+    "MAXIMUM_VENDORS_TO_RECORD_24CB65E9": {
+      "enUS": "Maximum vendors to record",
+      "huHU": "Legfeljebb ennyi vendor mentése",
+      "audit_id": "HU-067",
+      "category": "meaning_or_operation"
+    },
+    "DELETE_HERBALISM_GATHER_LOCATIONS_4380C398": {
+      "enUS": "Delete Herbalism gather locations",
+      "huHU": "Herbalism gyűjtőhelyek törlése",
+      "audit_id": "HU-068",
+      "category": "meaning_or_operation"
+    },
+    "DELETE_MINING_GATHER_LOCATIONS_1E16C02E": {
+      "enUS": "Delete Mining gather locations",
+      "huHU": "Mining gyűjtőhelyek törlése",
+      "audit_id": "HU-069",
+      "category": "meaning_or_operation"
+    },
+    "IMPORT_CARBONITE_NODES_HERBALISM_LOCATIONS_A1C0CF4B": {
+      "enUS": "Import Carbonite Nodes Herbalism locations",
+      "huHU": "Carbonite Nodes Herbalism-helyek importálása",
+      "audit_id": "HU-070",
+      "category": "meaning_or_operation"
+    },
+    "IMPORT_CARBONITE_NODES_MINING_LOCATIONS_A9623C88": {
+      "enUS": "Import Carbonite Nodes Mining locations",
+      "huHU": "Carbonite Nodes Mining-helyek importálása",
+      "audit_id": "HU-071",
+      "category": "meaning_or_operation"
+    },
+    "IMPORT_CARTOGRAPHER_HERBALISM_LOCATIONS_2C166191": {
+      "enUS": "Import Cartographer Herbalism locations",
+      "huHU": "Cartographer Herbalism-helyek importálása",
+      "audit_id": "HU-072",
+      "category": "meaning_or_operation"
+    },
+    "IMPORT_CARTOGRAPHER_MINING_LOCATIONS_A93E7FC8": {
+      "enUS": "Import Cartographer Mining locations",
+      "huHU": "Cartographer Mining-helyek importálása",
+      "audit_id": "HU-073",
+      "category": "meaning_or_operation"
+    },
+    "LOCK_ALL_WINDOWS_441CD1CB": {
+      "enUS": "Lock all windows",
+      "huHU": "Összes ablak rögzítése",
+      "audit_id": "HU-074",
+      "category": "meaning_or_operation"
+    },
+    "RESTORE_MAP_SCALE_AFTER_TRACKING_CLEARED_D083EE81": {
+      "enUS": "Restore map scale after tracking cleared",
+      "huHU": "Térképméretarány visszaállítása a követés törlésekor",
+      "audit_id": "HU-075",
+      "category": "meaning_or_operation"
+    },
+    "PLAYER_MOVEMENT_TRAIL_DOT_SEPARATION_A2E94E27": {
+      "enUS": "Player movement trail dot separation",
+      "huHU": "A mozgásnyomvonal pontjainak távolsága",
+      "audit_id": "HU-076",
+      "category": "meaning_or_operation"
+    },
+    "PLAYER_MOVEMENT_TRAIL_MAX_DOT_COUNT_D9012FD6": {
+      "enUS": "Player movement trail max dot count",
+      "huHU": "A mozgásnyomvonal pontjainak legnagyobb száma",
+      "audit_id": "HU-077",
+      "category": "meaning_or_operation"
+    },
+    "LOCATION_TIP_ANCHOR_3FC91023": {
+      "enUS": "Location tip anchor",
+      "huHU": "Helyinformációs tooltip rögzítési pontja",
+      "audit_id": "HU-078",
+      "category": "meaning_or_operation"
+    },
+    "LOCATION_TIP_ANCHOR_TO_MAP_82540EA1": {
+      "enUS": "Location tip anchor to map",
+      "huHU": "Helyinformációs tooltip rögzítése a térképhez",
+      "audit_id": "HU-079",
+      "category": "meaning_or_operation"
+    },
+    "ICON_SCALE_MINIMUM_SIZE_1_DISABLES_SCALING_FOR_GUIDE_36F45187": {
+      "enUS": "Icon scale minimum size. -1 disables scaling for Guide and Favorite Icons",
+      "huHU": "Ikonok legkisebb mérete. -1: Guide- és kedvencikonok méretezése kikapcsolva.",
+      "audit_id": "HU-080",
+      "category": "meaning_or_operation"
+    },
+    "ICON_HEALTH_BAR_THICKNESS_0_HIDES_74A78632": {
+      "enUS": "Icon health bar thickness (0 hides)",
+      "huHU": "Ikon HP-sávjának vastagsága (0: elrejtés)",
+      "audit_id": "HU-081",
+      "category": "meaning_or_operation"
+    },
+    "MOVE_MINIMAP_BUTTONS_INTO_CARBONITE_BUTTON_WINDOW_RE_D8681C12": {
+      "enUS": "Move Minimap buttons into Carbonite button window (reload required)",
+      "huHU": "Minimapgombok a Carbonite gombablakába (UI-újratöltés szükséges)",
+      "audit_id": "HU-082",
+      "category": "meaning_or_operation"
+    },
+    "MINIMAP_HERB_ORE_DOT_GLOW_DELAY_0_IS_OFF_3CBEF03F": {
+      "enUS": "Minimap herb/ore dot glow delay (0 is off)",
+      "huHU": "Minimap növény-/ércpontok fényének késleltetése (0: kikapcsolva)",
+      "audit_id": "HU-083",
+      "category": "meaning_or_operation"
+    },
+    "MINIMAP_DOCKS_TO_BOTTOM_DB1432C1": {
+      "enUS": "Minimap docks to bottom",
+      "huHU": "Minimap dokkolása alulra",
+      "audit_id": "HU-084",
+      "category": "meaning_or_operation"
+    },
+    "MINIMAP_TOGGLES_FULL_SIZE_FOR_INSTANCES_F18DFDA0": {
+      "enUS": "Minimap toggles full size for instances",
+      "huHU": "Minimap teljes méretre váltása instance esetén",
+      "audit_id": "HU-085",
+      "category": "meaning_or_operation"
+    },
+    "LOCK_BUTTON_WINDOW_6F89B19E": {
+      "enUS": "Lock button window",
+      "huHU": "Gombablak rögzítése",
+      "audit_id": "HU-086",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_CARBONITE_MINIMAP_BUTTON_1499E2C0": {
+      "enUS": "Show 'Carbonite' minimap button",
+      "huHU": "Carbonite minimapgomb megjelenítése",
+      "audit_id": "HU-087",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_CALENDAR_MINIMAP_BUTTON_140D5023": {
+      "enUS": "Show 'Calendar' minimap button",
+      "huHU": "Calendar minimapgomb megjelenítése",
+      "audit_id": "HU-088",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_WORLD_MAP_MINIMAP_BUTTON_FE07C6B5": {
+      "enUS": "Show 'World Map' minimap button",
+      "huHU": "World Map minimapgomb megjelenítése",
+      "audit_id": "HU-089",
+      "category": "meaning_or_operation"
+    },
+    "BROADCAST_AFTER_NUMBER_OF_OBJECTIVES_ARE_COMPLETED_08E71D98": {
+      "enUS": "Broadcast after number of objectives are completed",
+      "huHU": "Állapot megosztása ennyi cél teljesítése után",
+      "audit_id": "HU-090",
+      "category": "meaning_or_operation"
+    },
+    "AUTO_WATCH_NEW_QUESTS_41DBD894": {
+      "enUS": "Auto watch new quests",
+      "huHU": "Új Questek automatikus követése",
+      "audit_id": "HU-091",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_OBJECTIVE_PERCENT_DONE_COLOR_C07A812A": {
+      "enUS": "Show objective percent done color",
+      "huHU": "Cél teljesítési százalékához tartozó szín megjelenítése",
+      "audit_id": "HU-092",
+      "category": "meaning_or_operation"
+    },
+    "OBJECTIVE_TEXT_LENGTH_TO_WRAP_LINES_3F830BBC": {
+      "enUS": "Objective text length to wrap lines",
+      "huHU": "Célszöveg tördelési hossza",
+      "audit_id": "HU-093",
+      "category": "meaning_or_operation"
+    },
+    "ITEM_BUTTON_SCALE_0_HIDES_CBD2FF98": {
+      "enUS": "Item button scale (0 hides)",
+      "huHU": "Itemgomb méretaránya (0: elrejtés)",
+      "audit_id": "HU-094",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_QUESTING_ACHIEVEMENT_FOR_ZONE_4BF219FE": {
+      "enUS": "Show questing achievement for zone",
+      "huHU": "A zónához tartozó Quest Achievement megjelenítése",
+      "audit_id": "HU-095",
+      "category": "meaning_or_operation"
+    },
+    "RESET_WINDOW_LAYOUTS_OF_CURRENT_CHARACTER_3349BB40": {
+      "enUS": "Reset window layouts of current character",
+      "huHU": "Aktuális karakter ablakelrendezéseinek visszaállítása",
+      "audit_id": "HU-096",
+      "category": "meaning_or_operation"
+    },
+    "RESET_WATCH_WINDOW_LAYOUT_A11D44D4": {
+      "enUS": "Reset Watch Window layout",
+      "huHU": "Questkövető ablak elrendezésének visszaállítása",
+      "audit_id": "HU-097",
+      "category": "meaning_or_operation"
+    },
+    "BACKGROUND_COLOR_OF_SIZABLE_WINDOWS_50576123": {
+      "enUS": "Background color of sizable windows",
+      "huHU": "Átméretezhető ablakok háttérszíne",
+      "audit_id": "HU-098",
+      "category": "meaning_or_operation"
+    },
+    "LOCK_PUNK_TARGET_BUTTON_WINDOW_F307A950": {
+      "enUS": "Lock punk target button window",
+      "huHU": "Támadócélpontok gombablakának rögzítése",
+      "audit_id": "HU-099",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_ALERT_TEXT_ON_MATCH_C6694104": {
+      "enUS": "Show alert text on match",
+      "huHU": "Figyelmeztető szöveg egyezéskor",
+      "audit_id": "HU-100",
+      "category": "meaning_or_operation"
+    },
+    "PLAY_ALERT_SOUND_ON_MATCH_4D22DEF2": {
+      "enUS": "Play alert sound on match",
+      "huHU": "Figyelmeztető hang egyezéskor",
+      "audit_id": "HU-101",
+      "category": "meaning_or_operation"
+    },
+    "SHOW_ON_MAP_33BCD6D4": {
+      "enUS": "Show on map",
+      "huHU": "Megjelenítés a térképen",
+      "audit_id": "HU-102",
+      "category": "meaning_or_operation"
+    },
+    "MATCH_AREA_COLOR_A89E4858": {
+      "enUS": "Match area color",
+      "huHU": "Egyezés területszíne",
+      "audit_id": "HU-103",
+      "category": "meaning_or_operation"
+    },
+    "MATCH_AREA_SIZE_3102109E": {
+      "enUS": "Match area size",
+      "huHU": "Egyezés területmérete",
+      "audit_id": "HU-104",
+      "category": "meaning_or_operation"
+    },
+    "PLAY_TARGET_REACHED_SOUND_C684154F": {
+      "enUS": "Play target reached sound",
+      "huHU": "Hang lejátszása a cél elérésekor",
+      "audit_id": "HU-105",
+      "category": "meaning_or_operation"
+    },
+    "CHECK_ONE_OR_MORE_SOUNDS_THEY_WILL_BE_RANDOMLY_PLAYE_84942502": {
+      "enUS": "Check one or more sounds. They will be randomly played",
+      "huHU": "Jelölj ki legalább egy hangot. Véletlenszerű sorrendben szólalnak meg.",
+      "audit_id": "HU-106",
+      "category": "meaning_or_operation"
+    },
+    "CLICK_BELOW_TO_SET_A_SKIN_44933070": {
+      "enUS": "Click below to set a skin",
+      "huHU": "Kattints egy megjelenítési téma beállításához.",
+      "audit_id": "HU-107",
+      "category": "meaning_or_operation"
+    },
+    "INFO_WINDOWS_7981BB2C": {
+      "enUS": "Info Windows",
+      "huHU": "Információs ablakok",
+      "audit_id": "HU-108",
+      "category": "meaning_or_operation"
+    },
+    "MAP_LOCATION_TIP_FONT_9DA22612": {
+      "enUS": "Map Location Tip Font",
+      "huHU": "Térképes helyinformációs tooltip betűtípusa",
+      "audit_id": "HU-109",
+      "category": "meaning_or_operation"
+    },
+    "MAP_AND_MINIMAP_075C5557": {
+      "enUS": "Map and minimap",
+      "huHU": "Térkép és minimap",
+      "audit_id": "HU-110",
+      "category": "meaning_or_operation"
+    },
+    "MAP_LINE_SPACING_F656E4D5": {
+      "enUS": "Map line spacing",
+      "huHU": "Térkép sorköze",
+      "audit_id": "HU-111",
+      "category": "meaning_or_operation"
+    },
+    "MAP_LOCATION_LINE_SPACING_7CBE2AEB": {
+      "enUS": "Map location line spacing",
+      "huHU": "Helyinformáció sorköze",
+      "audit_id": "HU-112",
+      "category": "meaning_or_operation"
+    },
+    "MAP_LOCATION_SIZE_7EF621CD": {
+      "enUS": "Map location size",
+      "huHU": "Helyinformáció szövegmérete",
+      "audit_id": "HU-113",
+      "category": "meaning_or_operation"
+    },
+    "MAP_WINDOW_TITLE_BAR_57C2FF61": {
+      "enUS": "Map window title bar",
+      "huHU": "Térképablak címsora",
+      "audit_id": "HU-114",
+      "category": "meaning_or_operation"
+    },
+    "MOUSE_BUTTON_CLICK_ON_MAP_ACTIONS_00B53CAD": {
+      "enUS": "Mouse button click on map actions",
+      "huHU": "Térképkattintások műveletei",
+      "audit_id": "HU-115",
+      "category": "meaning_or_operation"
+    },
+    "RESET_DAEE7606": {
+      "enUS": "Reset",
+      "huHU": "Visszaállítás",
+      "audit_id": "HU-116",
+      "category": "meaning_or_operation"
+    },
+    "SKIN_1FC91201": {
+      "enUS": "Skin",
+      "huHU": "Megjelenítési téma",
+      "audit_id": "HU-117",
+      "category": "meaning_or_operation"
+    },
+    "SOCIAL_PUNKS_9CDE53A0": {
+      "enUS": "Social & Punks",
+      "huHU": "Közösség és támadók",
+      "audit_id": "HU-118",
+      "category": "meaning_or_operation"
+    },
+    "SOCIAL_WINDOW_TEAM_AND_PUNKS_OPTIONS_7CDF630F": {
+      "enUS": "Social Window, Team and Punks options",
+      "huHU": "Közösségi ablak, csapat és támadók beállításai",
+      "audit_id": "HU-119",
+      "category": "meaning_or_operation"
+    },
+    "SOCIAL_AND_SHARING_D5E91A65": {
+      "enUS": "Social and sharing",
+      "huHU": "Közösség és megosztás",
+      "audit_id": "HU-120",
+      "category": "meaning_or_operation"
+    },
+    "UI_SKINNING_OPTIONS_9A32A196": {
+      "enUS": "UI skinning options",
+      "huHU": "UI megjelenési beállításai",
+      "audit_id": "HU-121",
+      "category": "meaning_or_operation"
+    },
+    "WATCH_WINDOW_OPTIONS_7664C6EF": {
+      "enUS": "Watch window options",
+      "huHU": "Questkövető ablak beállításai",
+      "audit_id": "HU-122",
+      "category": "meaning_or_operation"
+    },
+    "CARBONITE_SIZE_0064C8B5": {
+      "enUS": "; Carbonite size=",
+      "huHU": "; Carbonite mérete=",
+      "audit_id": "HU-123",
+      "category": "protected_name_or_term"
+    },
+    "CARBONITE_VISIBLE_9C7B1DDB": {
+      "enUS": "; Carbonite visible=",
+      "huHU": "; Carbonite látható=",
+      "audit_id": "HU-124",
+      "category": "protected_name_or_term"
+    },
+    "SPELLBOOK_5960A44A": {
+      "enUS": "Spellbook",
+      "huHU": "Spellbook",
+      "audit_id": "HU-125",
+      "category": "protected_name_or_term"
+    },
+    "INCLUDE_CARBONITE_REFERENCE_LOCATIONS_ON_THE_MAP_6A2B2F63": {
+      "enUS": "Include Carbonite reference locations on the map.",
+      "huHU": "Carbonite referenciahelyek megjelenítése a térképen.",
+      "audit_id": "HU-126",
+      "category": "protected_name_or_term"
+    },
+    "CFFE0E0FFCOPYRIGHT_2007_2010_CARBON_BASED_CREATIONS_87C84EAD": {
+      "enUS": "|cffe0e0ffCopyright 2007-2010 Carbon Based Creations, LLC",
+      "huHU": "|cffe0e0ffCopyright 2007-2010 Carbon Based Creations, LLC",
+      "audit_id": "HU-127",
+      "category": "protected_name_or_term"
+    },
+    "IMPORT_CARTOGRAPHER_NOTES_8B5057A2": {
+      "enUS": "Import Cartographer Notes",
+      "huHU": "Cartographer Note-ok importálása",
+      "audit_id": "HU-128",
+      "category": "protected_name_or_term"
+    },
+    "CHAT_WINDOW_FOR_CARBONITE_MESSAGES_11CBA172": {
+      "enUS": "Chat window for Carbonite messages",
+      "huHU": "A Carbonite-üzenetek chatablaka",
+      "audit_id": "HU-129",
+      "category": "protected_name_or_term"
+    },
+    "MAXIMIZE_CARBONITE_MAP_INSTEAD_OF_OPENING_NORMAL_MAP_2D6582C0": {
+      "enUS": "Maximize Carbonite map instead of opening normal map",
+      "huHU": "A Carbonite térképének maximalizálása a normál térkép megnyitása helyett",
+      "audit_id": "HU-130",
+      "category": "protected_name_or_term"
+    },
+    "MOVE_FULLSCREEN_MAP_DATA_INTO_MAXIMIZED_CARBONITE_MA_1F7B90E2": {
+      "enUS": "Move fullscreen map data into maximized Carbonite map",
+      "huHU": "Teljes képernyős térképadatok a maximalizált Carbonite térképre",
+      "audit_id": "HU-131",
+      "category": "protected_name_or_term"
+    },
+    "NO_GUILD_677E9451": {
+      "enUS": "No guild",
+      "huHU": "Nincs guild",
+      "audit_id": "HU-283",
+      "category": "untranslated_operation"
+    },
+    "EMULATE_CARTOGRAPHER_WAYPOINTS_703A4AD2": {
+      "enUS": "Emulate Cartographer Waypoints",
+      "huHU": "Cartographer útvonalpontok emulálása",
+      "audit_id": "HU-284",
+      "category": "untranslated_operation"
+    },
+    "EMULATE_TOMTOM_320B3B91": {
+      "enUS": "Emulate TomTom",
+      "huHU": "TomTom emulálása",
+      "audit_id": "HU-285",
+      "category": "untranslated_operation"
+    },
+    "PLAY_SOUND_WHEN_QUEST_IS_COMPLETED_3B0CDCC9": {
+      "enUS": "Play sound when quest is completed",
+      "huHU": "Hang lejátszása a Quest teljesítésekor",
+      "audit_id": "HU-286",
+      "category": "untranslated_operation"
+    },
+    "ITEM_BUTTON_TRANSPARENCY_5B0CA422": {
+      "enUS": "Item button transparency",
+      "huHU": "Itemgomb átlátszósága",
+      "audit_id": "HU-296",
+      "category": "protected_name_or_term"
+    },
+    "WAREHOUSE_ITEM_FONT_046B31A2": {
+      "enUS": "Warehouse Item Font",
+      "huHU": "Tároló Item-feliratának betűtípusa",
+      "audit_id": "HU-297",
+      "category": "protected_name_or_term"
+    }
+  },
+  "excluded_source_literals": {
+    "noResults": "data_key"
+  },
+  "native_aliases": []
+}

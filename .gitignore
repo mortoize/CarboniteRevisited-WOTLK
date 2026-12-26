@@ -741,3 +741,8 @@
 !/Development/test_gather_recovery.py
 
 !/Development/test_ec_navigation.py
+
+# Reviewed Hungarian localization regression inputs.
+!/Development/hungarian_review.py
+!/Development/test_hungarian_review.py
+!/docs/hungarian-review.json
