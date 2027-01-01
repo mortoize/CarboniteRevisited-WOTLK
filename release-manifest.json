@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.14-RC1",
-  "previous_version": "0.4.13-RC1",
+  "version": "0.4.15-RC1",
+  "previous_version": "0.4.14-RC1",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
@@ -575,6 +575,7 @@
     "ElvUI_CarboniteRevisited/COMPATIBILITY.md": "COMPATIBILITY.md"
   },
   "tests": [
+    ["Development/test_comm_events.py"],
     [
       "-m",
       "unittest",
@@ -793,7 +794,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Hungarian localization repair: reviewed authored labels, original English game names, accurate operations and permissions. Adds regression checks for actual Lua 5.1/LuaJIT locale routes and, where applicable, rejected stale translation/extraction inputs. Native client rendering and live raid/server acceptance remain separate.",
+  "release_notes": "Use current chat event fields for addon and channel messages. Ignore incomplete events without borrowing stale values. Preserve legacy calls and peer updates.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,

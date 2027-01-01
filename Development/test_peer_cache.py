@@ -82,7 +82,7 @@ def machine(old=False,trace=False):
    end
  ''')
  for sig in ['Nx:RegisterEvent(eve,han)','Nx:NXOnEvent(eve,...)','Nx.Com:OF_()',
-             'Nx.Com:OC__1(eve)','Nx.Com:OnU(ela)','Nx.Com:PPS(nam,inf,msg)',
+             'Nx.Com:OC__1(eve)' if old else 'Nx.Com:OC__1(eve,...)','Nx.Com:OnU(ela)','Nx.Com:PPS(nam,inf,msg)',
              'Nx.Com:PLGP(nam,msg)','Nx.Com:UPI(inf,map,icN)','Nx.Map:UpG(plX,plY)']:
   a=engine.index('function '+sig);b=engine.index('\nfunction ',a+1);v.execute(engine[a:b])
  for start,stop in [('function Fixes:IsFinite(value)','local unpackObject'),

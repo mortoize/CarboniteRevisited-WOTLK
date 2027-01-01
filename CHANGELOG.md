@@ -1,3 +1,7 @@
+## 0.4.15-RC1 - 2027-01-01
+
+- Use current chat event fields for addon and channel messages. Ignore incomplete events without borrowing stale values. Preserve legacy calls and peer updates.
+
 ## 0.4.13-RC1 - 2026-12-17
 
 ## 0.4.14-RC1 — 2026-12-26

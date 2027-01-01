@@ -9329,8 +9329,20 @@ self.GUVI=i+1
 return .1
 end
 end
-function Nx.Com:OCE(eve)
+function Nx.Com:OCE(eve,...)
 local self=Nx.Com
+-- Only legacy calls with no payload may use the global event fields.
+local arg1,arg2,arg9
+if select("#",...)==0 then
+arg1,arg2,arg9=_G.arg1,_G.arg2,_G.arg9
+else
+arg1,arg2=...
+arg9=select(9,...)
+end
+if type(arg9)~="string" or arg9=="" then return end
+if eve=="CHAT_MSG_CHANNEL_NOTICE" then
+if type(arg1)~="string" then return end
+elseif type(arg2)~="string" then return end
 if strsub(arg9,1,3)==self.Nam then
 if eve=="CHAT_MSG_CHANNEL_JOIN" then
 self.Lis:AdI("CJ:"..arg9,format("%s",arg2))
@@ -19472,8 +19484,18 @@ local txt="|cffffffff" .. nam
 but1:SetText(txt,0,2)
 end
 end
-function Nx.Com:OC__(eve)
+function Nx.Com:OC__(eve,...)
 local self=Nx.Com
+-- Only legacy calls with no payload may use the global event fields.
+local arg1,arg2,arg9
+if select("#",...)==0 then
+arg1,arg2,arg9=_G.arg1,_G.arg2,_G.arg9
+else
+arg1,arg2=...
+arg9=select(9,...)
+end
+if type(arg9)~="string" or arg9=="" then return end
+if type(arg1)~="string" or type(arg2)~="string" or arg2=="" then return end
 if strsub(arg9,1,3)==self.Nam then
 local nam=arg2
 if nam~=self.PlN then
@@ -19487,7 +19509,7 @@ if self:PPS(nam,pl,msg) then self.ZPI[nam]=pl end
 end
 end
 elseif id==86 then
-self:OMV(nam,msg)
+self:OMV(nam,msg,arg9)
 end
 end
 end
@@ -20737,7 +20759,8 @@ end
 self.Save["ColW"]=str
 end
 end
-function Nx.Com:OMV(nam,enm)
+function Nx.Com:OMV(nam,enm,channel)
+if strfind(enm,"\255",3,true) then return end
 local msg=self:Dec(enm)
 if self:ICOK(msg) then
 local suT=strsub(msg,2,2)
@@ -20756,7 +20779,7 @@ if ver-.0000001>Nx.VERSION and not self.NVM then
 self.NVM=true
 Nx.Tim:Sta("ComShowVer",60,self,self.SVT)
 end
-self.Lis:AdI("C:"..arg9,format("(%s) ver %s",arg2,ver))
+self.Lis:AdI(channel and "C:"..channel or "Addon",format("(%s) ver %s",nam,ver))
 self:RcV(nam,msg)
 end
 elseif suT=="?" then
@@ -25548,8 +25571,18 @@ local g=Nx.Map:GeM(1).Gui
 g:UVV()
 g:Upd()
 end
-function Nx.Com:OC__1(eve)
+function Nx.Com:OC__1(eve,...)
 local self=Nx.Com
+-- Only legacy calls with no payload may use the global event fields.
+local arg1,arg2,arg4
+if select("#",...)==0 then
+arg1,arg2,arg4=_G.arg1,_G.arg2,_G.arg4
+else
+arg1,arg2=...
+arg4=select(4,...)
+end
+if type(arg4)~="string" or arg4=="" then return end
+if type(arg1)~="string" or type(arg2)~="string" or arg2=="" then return end
 if strsub(arg1,1,3)==self.Nam then
 local nam=arg4
 if nam~=self.PlN then
@@ -25561,7 +25594,7 @@ if #msg>=16 and MCR.Fixes:EnsureCommRoster() and self.PaN[nam]~=nil then
 local pal=self.PaI[nam] or {}
 if self:PPS(nam,pal,msg) then self.PaI[nam]=pal end
 end
-elseif id==76 then
+elseif id==76 and #msg>=2 then
 local opt=Nx:GGO()
 if opt["InfoLvlUpShow"] then
 local s=format("%s reached level %d!",nam,strbyte(msg,2)-35)
