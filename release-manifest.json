@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.15",
-  "previous_version": "0.4.15-RC1",
+  "version": "0.4.16-RC1",
+  "previous_version": "0.4.15",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
@@ -576,6 +576,7 @@
   },
   "tests": [
     ["Development/test_comm_events.py"],
+    ["Development/test_extended_zones.py"],
     [
       "-m",
       "unittest",
@@ -794,7 +795,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Stable release based on 0.4.15-RC1. Includes the tested addon behavior with updated version metadata and installation links.",
+  "release_notes": "Skip unknown client zones during map initialization and retain native zone indices, overlays and quest bounds for known maps.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,

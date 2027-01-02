@@ -1,15 +1,15 @@
 # CarboniteRevisited-WOTLK
 
-> A 0.4.15 stabil verzió dokumentációja.
+> A 0.4.16-RC1 kiadásra jelölt verzió dokumentációja.
 
 Carbonite Revisited maps, travel, quests, gathering and guild views.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.4.15.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.4.16-RC1.
 
 <!-- installer-download:start -->
-**Telepíthető stabil ZIP** [CarboniteRevisited-WOTLK-0.4.15.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.15/CarboniteRevisited-WOTLK-0.4.15.zip)
+**Telepíthető stabil ZIP** [CarboniteRevisited-WOTLK-0.4.16-RC1.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.16-RC1/CarboniteRevisited-WOTLK-0.4.16-RC1.zip)
 
-[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.15)
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.16-RC1)
 <!-- installer-download:end -->
 
 

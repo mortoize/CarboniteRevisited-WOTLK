@@ -59,6 +59,7 @@
     "Development/test_minimap_design.py",
     "Development/test_minimap_services.py",
     "Development/test_comm_events.py",
+    "Development/test_extended_zones.py",
     "Development/test_peer_cache.py",
     "Development/test_publication.py",
     "Development/test_quest_availability.py",

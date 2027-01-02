@@ -7507,12 +7507,9 @@ cna=self:GWCI(coN)
 if not cna then
 break
 end
-local zoN1=1
-while true do
+for zoN1=1,#self.MaN[coN] do
 zna,zx,zy,zw,zh=self:GWZI(coN,zoN1)
-if not zx then
-break
-end
+if zx then
 local maI=self:CZ2MI(coN,zoN1)
 local nxz=Nx.MITN1[maI] or 0
 local col,inS=self:GMND(maI)
@@ -7559,7 +7556,7 @@ spo.WX2=wx
 spo.WY2=wy
 spo.NTB=tiS
 end
-zoN1=zoN1+1
+end
 end
 end
 end
@@ -15145,6 +15142,7 @@ local map=Nx.Map:GeM(1)
 local mid=map:GCMI()
 if con1 and zon then
 mid=map:CZ2MI(con1,zon)
+if not mid then return end
 end
 local tar1=map:STXY(mid,zx,zy,nam,true)
 map:CTO(-1,1)
@@ -24470,7 +24468,10 @@ break
 end
 end
 end
-for k,v in ipairs(CZ2I[ci]) do
+-- Extended client zone lists can contain unknown names. Keep native indices across gaps.
+for k=1,#self.MaN[ci] do
+local v=z2i[k]
+if v then
 woI[v].Con=ci
 woI[v].Zon=k
 local ov=woI[v].Ove1
@@ -24479,16 +24480,17 @@ Nx.MOTMI[ov]=v
 end
 end
 end
+end
 for n=1,self.CoC do
 CZ2I[n][0]=n*1000
 end
 for _,ci in ipairs(coN2) do
 for mi,maN in pairs(self.MaN[ci]) do
-Nx.MNTI1[maN]=self.CZ2I[ci][mi]
-if not Nx.MNTI1[maN] then
-Nx.prt("Unknown map name: %s (%s %s)",maN,ci,mi)
+local mid=CZ2I[ci][mi]
+if mid then
+Nx.MNTI1[maN]=mid
+Nx.MITN[mid]=maN
 end
-Nx.MITN[Nx.MNTI1[maN]]=maN
 end
 end
 for id,v in ipairs(Nx.Zon1) do

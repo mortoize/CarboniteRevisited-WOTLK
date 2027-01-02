@@ -1,4 +1,4 @@
-> Stable release 0.4.15.
+> Release candidate 0.4.16-RC1.
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 **Explore maps, Quest objectives, gathering routes and character tools in an ElvUI-integrated Carbonite fork.**
 
-[Download](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.15/CarboniteRevisited-WOTLK-0.4.15.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.16-RC1/CarboniteRevisited-WOTLK-0.4.16-RC1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/CarboniteRevisited-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -43,9 +43,9 @@
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Stable installer** [CarboniteRevisited-WOTLK-0.4.15.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.15/CarboniteRevisited-WOTLK-0.4.15.zip)
+**Stable installer** [CarboniteRevisited-WOTLK-0.4.16-RC1.zip](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.16-RC1/CarboniteRevisited-WOTLK-0.4.16-RC1.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.15)
+[Release notes and SHA256 checksums](https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/tag/v0.4.16-RC1)
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

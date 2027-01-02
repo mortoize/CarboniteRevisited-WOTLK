@@ -708,6 +708,7 @@
 
 # Portable peer-view regressions and frozen original-code reference.
 !/Development/test_comm_events.py
+!/Development/test_extended_zones.py
 !/Development/test_peer_cache.py
 !/Development/tests/peer_roster_rc6.json
 !/Development/test_terminology_layout.py

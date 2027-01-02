@@ -1,3 +1,7 @@
+## 0.4.16-RC1 - 2027-01-02
+
+- Skip unknown client zones during map initialization and retain native zone indices, overlays and quest bounds for known maps.
+
 ## 0.4.15 — 2027-01-02
 
 - Stable release based on 0.4.15-RC1. Includes the tested addon behavior with updated version metadata and installation links.
