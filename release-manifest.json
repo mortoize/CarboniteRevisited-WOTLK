@@ -1,8 +1,8 @@
 {
   "addon": "ElvUI_CarboniteRevisited",
   "repository": "mortoize/CarboniteRevisited-WOTLK",
-  "version": "0.4.15-RC1",
-  "previous_version": "0.4.14-RC1",
+  "version": "0.4.15",
+  "previous_version": "0.4.15-RC1",
   "roots": [
     "ElvUI_CarboniteRevisited",
     "MCR_Items",
@@ -794,7 +794,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Use current chat event fields for addon and channel messages. Ignore incomplete events without borrowing stale values. Preserve legacy calls and peer updates.",
+  "release_notes": "Stable release based on 0.4.15-RC1. Includes the tested addon behavior with updated version metadata and installation links.",
   "previous_local_candidate": "0.4.6-RC6",
   "integration": {
     "required": true,

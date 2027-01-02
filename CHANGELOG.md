@@ -1,3 +1,7 @@
+## 0.4.15 — 2027-01-02
+
+- Stable release based on 0.4.15-RC1. Includes the tested addon behavior with updated version metadata and installation links.
+
 ## 0.4.15-RC1 - 2027-01-01
 
 - Use current chat event fields for addon and channel messages. Ignore incomplete events without borrowing stale values. Preserve legacy calls and peer updates.
