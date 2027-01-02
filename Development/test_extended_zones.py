@@ -11,7 +11,7 @@ def replay(runtime, engine, names):
     vm = runtime.LuaRuntime()
     vm.globals().zones = vm.table_from(names)
     vm.execute("""
-        Nx={V30=true,Map={MWI={},MaI2={},ZoO={lakewintergrasp={}}},Zon1={},ZoC={},
+        Nx={prt=function() end,V30=true,Map={MWI={},MaI2={},ZoO={lakewintergrasp={}}},Zon1={},ZoC={},
             MWH={},MWH2={},Que={ULR=function() return 0,0,1,1 end}}
         NXlMapNames,NXlMapWGOverlayName,NXlMapSubNames={Alpha="AlphaLocal"},"wg",{}
         tinsert,strsub,strfind,format=table.insert,string.sub,string.find,string.format
@@ -61,7 +61,7 @@ class ExtendedZones(unittest.TestCase):
     def test_map_lookup_and_quest_bounds(self):
         for runtime in (lua51, luajit21):
             for names in (["AlphaLocal","Beta"],
-                          ["Hyjal","AlphaLocal","Northshire","Beta","Tempest Keep"]):
+                          ["Hyjal","AlphaLocal","Northshire Valley","Beta","Tempest Keep"]):
                 with self.subTest(runtime=runtime.__name__, names=names):
                     replay(runtime, ENGINE.read_bytes().decode("latin1"), names)
 
